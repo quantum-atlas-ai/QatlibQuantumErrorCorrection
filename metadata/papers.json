@@ -1009,6 +1009,22 @@
     "title": "Sparse Quantum Codes from Quantum Circuits",
     "year": "2014"
   },
+  "StabClassic96": {
+    "arxiv_id": "quant-ph/9612048",
+    "authors": [
+      "Richard Cleve"
+    ],
+    "cited_by": [],
+    "claims": 2,
+    "file": "metadata/papers/StabClassic96.json",
+    "modules": [
+      "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata"
+    ],
+    "supplemental_results": 3,
+    "theorems": 6,
+    "title": "Quantum Stabilizer Codes and Classical Linear Codes",
+    "year": "1996"
+  },
   "StabMeasLim21": {
     "arxiv_id": "2109.14599",
     "authors": [

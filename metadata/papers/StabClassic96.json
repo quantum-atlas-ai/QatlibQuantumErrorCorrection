@@ -1,0 +1,193 @@
+{
+  "id": "StabClassic96",
+  "cite_key": "StabClassic96",
+  "title": "Quantum Stabilizer Codes and Classical Linear Codes",
+  "authors": [
+    "Richard Cleve"
+  ],
+  "year": "1996",
+  "arxiv_id": "quant-ph/9612048",
+  "summary": "Constructs an (n−1, k) classical binary linear code from an ((n, k)) quantum stabilizer code to derive upper bounds on stabilizer-code capacity. This record documents two formally proved boundary errata on p. 3 (Theorems 1 and 2 omit the side condition k < n).",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/quant-ph/9612048v1",
+    "version": "v1",
+    "sha256": "f24a9aea7f8cafba66d2e68a4bdaa3f498df0fd7d619bf31e2fc7998bddf0d3c"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§1, p. 3, Theorem 1",
+      "statement": "If there exists a t-error-correcting ((n, k)) quantum stabilizer code, then there exists a t-error-correcting (n − 1, k) classical binary linear code.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§1, p. 3, Theorem 2",
+      "statement": "If there exists an (ε, δ)-error-correcting ((n, k)) quantum stabilizer code, then there exists an (ε, δ)-error-correcting (n − 1, k) classical binary linear code.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm1_missing_k_lt_n_counterexample",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed boundary erratum e001 (§1, p. 3, Theorem 1): refutes the unqualified claim at n = k = 1, t = 0."
+    },
+    {
+      "fqn": "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm2_missing_k_lt_n_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Confirmed boundary erratum e002 (§1, p. 3, Theorem 2): refutes the unqualified claim at n = k = 1, ε = 1, δ = 0."
+    },
+    {
+      "fqn": "StabClassic96.StabCode.comm",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Stabilizer-code structure invariant projection supporting StabClassic96 errata."
+    },
+    {
+      "fqn": "StabClassic96.StabCode.indep",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Stabilizer-code structure invariant projection supporting StabClassic96 errata."
+    },
+    {
+      "fqn": "StabClassic96.Theorem2.StabCode.comm",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Stabilizer-code structure invariant projection supporting StabClassic96 errata."
+    },
+    {
+      "fqn": "StabClassic96.Theorem2.StabCode.indep",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Stabilizer-code structure invariant projection supporting StabClassic96 errata."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Counterexample to the unqualified Theorem 1 (p. 3): at n = k = 1, t = 0, the trivial 1-qubit ((1, 1)) stabilizer code is 0-error-correcting, whereas no classical binary linear (0, 1) code of dimension 1 exists in F₂⁰ (requires k < n).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§1, p. 3, Theorem 1",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Counterexample to the unqualified Theorem 2 (p. 3): at n = k = 1, ε = 1, δ = 0, the trivial ((1, 1)) stabilizer code with identity encoding/recovery satisfies fidelity ≥ 1 − ε = 0, whereas no classical binary linear (0, 1) code exists (requires k < n).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§1, p. 3, Theorem 2",
+        "note": "Lean proof backing confirmed erratum e002."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Lean structure-field invariant projections (commutativity and linear independence of stabilizer generators) supporting the StabClassic96 formalization.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 5",
+        "note": "Auto-projected StabCode structure fields."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "boundary",
+      "summary": "§1, p. 3, Theorem 1 omits the side condition k < n (at least one stabilizer generator). When n = k = 1 and t = 0, the trivial 1-qubit ((1, 1)) stabilizer code (empty generator set) is 0-error-correcting, whereas no (0, 1) classical binary linear code of dimension 1 can sit inside F₂⁰.",
+      "source": {
+        "locator": "§1, p. 3, Theorem 1",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9612048v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:quant-ph/9612048v1 p. 3. Proved in thm1_missing_k_lt_n_counterexample."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm1_missing_k_lt_n_counterexample",
+          "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "§1, p. 3, Theorem 2 omits the side condition k < n. When n = k = 1, ε = 1, δ = 0, the trivial ((1, 1)) stabilizer code with identity encoding and recovery satisfies fidelity ≥ 1 − ε = 0 on the depolarizing channel, whereas no (0, 1) classical binary linear code exists.",
+      "source": {
+        "locator": "§1, p. 3, Theorem 2",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/9612048v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:quant-ph/9612048v1 p. 3. Proved in thm2_missing_k_lt_n_counterexample."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm2_missing_k_lt_n_counterexample",
+          "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Construction of (n − 1, k) classical binary linear codes from ((n, k)) quantum stabilizer codes (Theorems 1–2).",
+      "boundary": "Errata-only delivery: two confirmed boundary errata (e001, e002) prove Theorems 1 and 2 require k < n; positive k < n theorems remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Asymptotic capacity upper bounds H(1/2 + √(2δ(1 − 2δ))) and 1 − H(δ).",
+      "boundary": "Errata-only delivery; asymptotic capacity corollaries remain open."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper derives information-theoretic existence reductions between stabilizer codes and classical linear codes rather than quantum circuits."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Code length and dimension parameters (n − 1, k) from ((n, k)).",
+      "boundary": "Errata-only delivery; positive parameter reductions for k < n remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "98e2c756805b759ecab9d0bf1d1d6e67fc6813e4",
+    "note": "Standalone confirmed boundary errata delivery (e001, e002) audited directly on arXiv:quant-ph/9612048v1 p. 3."
+  }
+}

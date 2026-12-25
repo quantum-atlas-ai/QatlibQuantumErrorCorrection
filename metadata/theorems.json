@@ -12407,5 +12407,95 @@
     ],
     "statement": "theorem x_nullity : ∀ {I : Type u_1} {J : Type u_2} {X : Type u_3} {Y : Type u_4} {Z : Type u_5} {W : Type u_6} [inst : Fintype I]\n  [inst_1 : Fintype J] [Fintype X] [Fintype Y] [inst_4 : DecidableEq I] [inst_5 : DecidableEq J]\n  (c : Qatlib.Concepts.CodingDecoding.CssTesters.CssCode.CssData I X Z)\n  (d : Qatlib.Concepts.CodingDecoding.CssTesters.CssCode.CssData J Y W),\n  Module.finrank (ZMod 2) ↥(QatlibQuantumErrorCorrection.Papers.ProductCss22.xChecks c d).mulVecLin.ker =\n    Module.finrank (ZMod 2) ↥c.hX.mulVecLin.ker * Module.finrank (ZMod 2) ↥d.hX.mulVecLin.ker",
     "statement_sha256": "82f98644ccc80a9b38cfb4b6734722246f49e88f068edb83a71ff28e0552b6b6"
+  },
+  "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm1_missing_k_lt_n_counterexample": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "Confirmed boundary erratum e001 (§1, p. 3, Theorem 1): without the side condition k < n, a 0-error-correcting ((1, 1)) stabilizer code exists while no (0, 1) classical binary linear code exists.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem thm1_missing_k_lt_n_counterexample : ¬StabClassic96.Candidate",
+    "statement_sha256": "dba9d74f711cf5c155d64d8430ff60ee0f98c433b520d3e4d254df76cbc2f3da"
+  },
+  "QatlibQuantumErrorCorrection.Papers.StabClassic96.thm2_missing_k_lt_n_counterexample": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "Confirmed boundary erratum e002 (§1, p. 3, Theorem 2): without the side condition k < n, a (1, 0)-error-correcting ((1, 1)) stabilizer code exists while no (0, 1) classical binary linear code exists.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem thm2_missing_k_lt_n_counterexample : ¬StabClassic96.Theorem2.Candidate",
+    "statement_sha256": "553ea62af31b04c1c034837306c0c5f56d1e8f91aa66e51657be41511263917f"
+  },
+  "StabClassic96.StabCode.comm": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "theorem comm : ∀ {n k : ℕ} (self : StabClassic96.StabCode n k) (i j : Fin (n - k)),\n  Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticForm (self.gen i) (self.gen j) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem comm : ∀ {n k : ℕ} (self : StabClassic96.StabCode n k) (i j : Fin (n - k)),\n  Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticForm (self.gen i) (self.gen j) = 0",
+    "statement_sha256": "1ec7b1da70724b6673b0842e63bedb24ef36f1ad40755d5fd230d116e0183b6a"
+  },
+  "StabClassic96.StabCode.indep": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "theorem indep : ∀ {n k : ℕ} (self : StabClassic96.StabCode n k), LinearIndependent (ZMod 2) self.gen",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem indep : ∀ {n k : ℕ} (self : StabClassic96.StabCode n k), LinearIndependent (ZMod 2) self.gen",
+    "statement_sha256": "9c6459df834f2bc47f48df0e867c9cb2e880de3de6001d9aef9e9d1038d44499"
+  },
+  "StabClassic96.Theorem2.StabCode.comm": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "theorem comm : ∀ {n k : ℕ} (self : StabClassic96.Theorem2.StabCode n k) (i j : Fin (n - k)),\n  StabClassic96.Theorem2.mod2Symp n (self.gen i) (self.gen j) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem comm : ∀ {n k : ℕ} (self : StabClassic96.Theorem2.StabCode n k) (i j : Fin (n - k)),\n  StabClassic96.Theorem2.mod2Symp n (self.gen i) (self.gen j) = 0",
+    "statement_sha256": "c7d9fc6df88dc6c7c44acb6e22dcfb4da3e18a06499ae8449963e44a9ec4e85b"
+  },
+  "StabClassic96.Theorem2.StabCode.indep": {
+    "file": "QatlibQuantumErrorCorrection/Papers/StabClassic96/ClassicalCodeBoundErrata.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.StabClassic96.ClassicalCodeBoundErrata",
+    "note": "theorem indep : ∀ {n k : ℕ} (self : StabClassic96.Theorem2.StabCode n k), LinearIndependent (ZMod 2) self.gen",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabClassic96",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem indep : ∀ {n k : ℕ} (self : StabClassic96.Theorem2.StabCode n k), LinearIndependent (ZMod 2) self.gen",
+    "statement_sha256": "092ea014870327ab08c5fdf06d9a1ec64f2ac9639861d6db742c495ad6f47bb1"
   }
 }

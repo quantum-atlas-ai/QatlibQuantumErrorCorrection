@@ -1,0 +1,8 @@
+{
+  "paper_id": "StabClassic96",
+  "source_sha256": "f24a9aea7f8cafba66d2e68a4bdaa3f498df0fd7d619bf31e2fc7998bddf0d3c",
+  "library_commit": "98e2c756805b759ecab9d0bf1d1d6e67fc6813e4",
+  "scope": "e002",
+  "passed": true,
+  "assessment": "confirmed"
+}
