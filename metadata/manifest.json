@@ -4,7 +4,7 @@
     {
       "repository": "quantum-atlas-ai/QatlibQuantumErrorCorrection",
       "namespace": "QatlibQuantumErrorCorrection",
-      "commit": "69877ef66b64689287090d36875f0e7a614324dc",
+      "commit": "cc78fd2a00fd7cb2ad42d53088dfdcef4449569d",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
     },
     {
@@ -17,8 +17,7 @@
   "coverage_review_bases": [
     "0ae9afdef24c4066f776192bf2fecfd6312feefd",
     "6a1c7cbf245d5c9738bb90865b264f16435fbb14",
-    "9cdfc55862636fc1aee02ac276ef31ca4dba0bba",
     "b652de1eb3dab9031856fdcdc1ae903813a3c113"
   ],
-  "transition_sha256": "3fa41b848cf0a17522335822bad52c83edb7a5d7e65e88167208af1ccb24efad"
+  "transition_sha256": "a76ae27fef728dd121bccb44c3fa18f24b2ad028d524cc2fc8284a79ad3f1300"
 }

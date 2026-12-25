@@ -205,6 +205,25 @@
       "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.undetected_iff_realizable",
       "claims": [],
       "supplemental": "s003"
+    },
+    {
+      "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.asymmetric_product_complete_properties",
+      "claims": [
+        "c002"
+      ],
+      "note": "§3.1 Definition 1 & p. 7: proves commutativity, crossing meta-checks, tensor-side Z redundancy (m₁−r₁)m₂ + r₁(m₂−r₂), and reversed-role commutativity."
+    },
+    {
+      "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.a3_shor_distance_notation_audit",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Confirmed typo audit e001 (Appendix A.3, p. 18, Eqs. (41)–(43)): proves weight-6 logical Z error witness v^z certifies d_⋉^z ≤ 6 < 9 = (d^z)² and verifies the literal printed d_⋉^x line."
+    },
+    {
+      "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.symmetric_2fold_full_rank_counterexample",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Confirmed boundary erratum e002 (§3.2, p. 7): non-degenerate 16-qubit CSS witness whose symmetric 2-fold X-check matrix has full row rank 4."
     }
   ],
   "supplemental_results": [
@@ -240,9 +259,86 @@
         "locator": "§5.1",
         "note": "Consequence of the exact kernel description, valid even for a zero-dimensional quotient."
       }
+    },
+    {
+      "id": "s004",
+      "statement": "Appendix A.3 (p. 18) Shor asymmetric product witness audit: verifies v^z = (e₁+e₂)⊗(e₁+e₄+e₇) is a weight-6 undetectable logical Pauli-Z error giving d_⋉^z ≤ 6 < 9 = (d^z)², alongside the printed d_⋉^x line.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix A.3, p. 18, Eqs. (41)–(43)",
+        "note": "Lean proof backing confirmed typo erratum e001."
+      }
+    },
+    {
+      "id": "s005",
+      "statement": "Non-degenerate 16-qubit CSS counterexample to the §3.2 (p. 7) blanket claim that H_boxtimes^x and H_boxtimes^z are never full-rank: with n₁=n₂=n₃=n₄=2, C₁ having 0 X-checks and hZ₁=[1,1], and C₂=C₃=C₄ having hX=hZ=[1,1], H_boxtimes^x has 4 non-zero rows of full rank 4.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§3.2, p. 7, immediately after Eq. (15)",
+        "note": "Lean proof backing confirmed boundary erratum e002."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "typo",
+      "summary": "Appendix A.3 (p. 18, line immediately following Eq. (43)): after constructing the weight-6 undetectable logical Pauli-Z operator v^z = (e₁+e₂)⊗(e₁+e₄+e₇) and certifying v^z ∉ span((H_⋉^z)ᵀ), the text concludes `d_⋉^x ≤ 6 < 9 = d₁^x d₂^x` instead of `d_⋉^z ≤ 6 < 9 = d₁^z d₂^z`. While d_⋉^x ≤ 6 < 9 also happens to hold numerically (since d_⋉^x ≤ 3), the proof and section heading concern d_⋉^z.",
+      "source": {
+        "locator": "Appendix A.3, p. 18, immediately below Eq. (43)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.13474v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2209.13474v2 p. 18. Proved in a3_shor_distance_notation_audit."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.a3_shor_distance_notation_audit",
+          "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/ErrataAndAsymmetricExtension.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006"
+      ],
+      "classification": "boundary",
+      "summary": "§3.2 (p. 7, after Eq. (15)): the paper states unconditionally for any four CSS codes that `H_boxtimes^x and H_boxtimes^z are not full-rank`. In fact, if one component code has zero X-checks (e.g. a classical bit-flip CSS code with n₁ = 2, m₁^x = 0, hZ₁ = [1,1]) and C₂, C₃, C₄ are full-rank [[2,0,2]] CSS codes (hX = hZ = [1,1]), then H_boxtimes^x on 16 qubits has 4 non-zero weight-4 rows of full rank 4 (requiring positive X-check rank on all four components for strict rank defect).",
+      "source": {
+        "locator": "§3.2, p. 7, paragraph after Eq. (15)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.13474v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2209.13474v2 pp. 7–8. Proved via non-degenerate 16-qubit witness in symmetric_2fold_full_rank_counterexample."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.symmetric_2fold_full_rank_counterexample",
+          "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/SymmetricRankErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
@@ -289,6 +385,11 @@
           "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.x_nullity",
           "coverage": "full",
           "note": "§3.1 X nullity follows by tensoring the two kernel projections."
+        },
+        {
+          "fqn": "QatlibQuantumErrorCorrection.Papers.ProductCss22.asymmetric_product_complete_properties",
+          "coverage": "full",
+          "note": "§3.1 Definition 1 & p. 7: proves commutativity, crossing meta-checks, tensor-side Z redundancy, and reversed-role commutativity."
         }
       ]
     },
@@ -322,6 +423,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "9cdfc55862636fc1aee02ac276ef31ca4dba0bba"
+    "library_commit": "cc78fd2a00fd7cb2ad42d53088dfdcef4449569d",
+    "note": "Added complete §3.1 asymmetric properties theorem (c002) and two confirmed errata (e001 Appendix A.3 d_⋉^x/d_⋉^z typo; e002 §3.2 full-rank boundary counterexample on 16 qubits). Preserved existing coverage ranks C/D/D/C."
   }
 }

@@ -1,0 +1,119 @@
+{
+  "paper_id": "ProductCss22",
+  "source_sha256": "c8707f2c08743ddddbf2f0545019eed37ec984bb5d6a042ecb0d48d5638ac9de",
+  "library_commit": "cc78fd2a00fd7cb2ad42d53088dfdcef4449569d",
+  "scope": "c002",
+  "paper_rank": "D",
+  "claims": {
+    "c001": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "D",
+      "aspects": {
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c007": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "asymptotic": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c008": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "D",
+      "aspects": {
+        "math": "D",
+        "resource": "D"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c011": {
+      "rank": "D",
+      "aspects": {
+        "math": "D"
+      },
+      "errata": []
+    },
+    "c012": {
+      "rank": "D",
+      "aspects": {
+        "circuit": "D"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [
+    "c001",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012"
+  ],
+  "verified_scope": [
+    "c002"
+  ],
+  "passed": true
+}

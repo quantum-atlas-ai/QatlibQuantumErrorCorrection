@@ -1,0 +1,263 @@
+{
+  "paper_id": "ProductCss22",
+  "source_sha256": "c8707f2c08743ddddbf2f0545019eed37ec984bb5d6a042ecb0d48d5638ac9de",
+  "library_commit": "cc78fd2a00fd7cb2ad42d53088dfdcef4449569d",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§2.4, pp. 5–6, Eq. (5) and the following paragraph: Binary CSS check matrices satisfying Hx Hzᵀ = 0 encode n − rank Hx − rank Hz log": [
+        "c001"
+      ],
+      "§3.1, Definition 1, pp. 6–7, Eqs. (10)–(12): For any two compatible binary CSS pairs, take the vertical stack of H₁ˣ ⊗ I and ": [
+        "c002"
+      ],
+      "§§2.2–2.3 and §3.1, p. 7, asymmetric parameter table: For the asymmetric construction the X nullity equals k₁ˣ k₂ˣ and the Z check ran": [
+        "c003"
+      ],
+      "§3.1, p. 7, asymmetric parameter table: On n₁n₂ physical qubits there are m₁ˣn₂ + n₁m₂ˣ X rows and m₁ᶻm₂ᶻ Z rows. X redu": [
+        "c004"
+      ],
+      "§3.1, p. 7 and Appendix A.1–A.3: For components with defined nonzero classical distances, the asymmetric pure Z d": [
+        "c005"
+      ],
+      "§§3.2–3.3, Definitions 2–3 and Eqs. (14)–(23): Four compatible component CSS codes define the symmetric two-fold construction. ": [
+        "c006"
+      ],
+      "§3.4, Definition 4 and Appendix A.4: For the symmetric SPC(D,s) family with D ≥ 2 and positive integer s, the length ": [
+        "c007"
+      ],
+      "§4, Eqs. (25)–(26), §5.1 and Appendix A.5: SPC(3,1) has parameters [[512,174,8]], binary check row weight 8, column weight ": [
+        "c008"
+      ],
+      "§5.1, pp. 14–15, Eq. (37): For any binary m by n check matrix H of rank r, there is an (m − r) by m matrix ": [
+        "c009"
+      ],
+      "§5.2, p. 15, Eq. (38): If M annihilates H then the extended matrix with top row of blocks H, I and bott": [
+        "c010"
+      ],
+      "§§4.2–4.3, §5.3, Figs. 2–3 and Appendix B: The reported numerical comparison uses maximum-likelihood decoding under erasure": [
+        "c011"
+      ],
+      "§6, parallel measurement discussion and Fig. 1: Array row checks may be measured in parallel and column checks in a second step.": [
+        "c012"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§2.4, pp. 5–6, Eq. (5) and the following paragraph: Binary CSS check matrices satisfying Hx Hzᵀ = 0 encode n − rank Hx − rank Hz logical qubits. In the binary Pauli representation, X checks test the Z part of an error and Z checks test its X part."
+      },
+      "c002": {
+        "math": "§3.1, Definition 1, pp. 6–7, Eqs. (10)–(12): For any two compatible binary CSS pairs, take the vertical stack of H₁ˣ ⊗ I and I ⊗ H₂ˣ as X checks, and H₁ᶻ ⊗ H₂ᶻ as Z checks. Their product with the Z transpose vanishes."
+      },
+      "c003": {
+        "math": "§§2.2–2.3 and §3.1, p. 7, asymmetric parameter table: For the asymmetric construction the X nullity equals k₁ˣ k₂ˣ and the Z check rank equals r₁ᶻ r₂ᶻ. The number of encoded qubits is therefore k₁ˣ k₂ˣ − r₁ᶻ r₂ᶻ, where kᵢˣ is the nullity of the corresponding binary X matrix.",
+        "resource": "§§2.2–2.3 and §3.1, p. 7, asymmetric parameter table: For the asymmetric construction the X nullity equals k₁ˣ k₂ˣ and the Z check rank equals r₁ᶻ r₂ᶻ. The number of encoded qubits is therefore k₁ˣ k₂ˣ − r₁ᶻ r₂ᶻ, where kᵢˣ is the nullity of the corresponding binary X matrix."
+      },
+      "c004": {
+        "resource": "§3.1, p. 7, asymmetric parameter table: On n₁n₂ physical qubits there are m₁ˣn₂ + n₁m₂ˣ X rows and m₁ᶻm₂ᶻ Z rows. X redundancy is (m₁ˣ − r₁ˣ)n₂ + n₁(m₂ˣ − r₂ˣ) + r₁ˣr₂ˣ. Row and column weights depend on the corresponding component weights."
+      },
+      "c005": {
+        "math": "§3.1, p. 7 and Appendix A.1–A.3: For components with defined nonzero classical distances, the asymmetric pure Z distance is the product of the component pure Z distances, whereas the pure X distance is the smaller pure X distance. Logical distance need not equal the product of the component logical distances."
+      },
+      "c006": {
+        "math": "§§3.2–3.3, Definitions 2–3 and Eqs. (14)–(23): Four compatible component CSS codes define the symmetric two-fold construction. For the D-fold construction using D² components, each pair of intersecting X and Z tensor blocks commutes. Product kernels give the dimensions and pure-distance bounds."
+      },
+      "c007": {
+        "math": "§3.4, Definition 4 and Appendix A.4: For the symmetric SPC(D,s) family with D ≥ 2 and positive integer s, the length is (s 2^D)^D, the dimension is 2(s 2^D − 1)^D − (s 2^D)^D, and the X and Z logical and pure distances equal 2^D. In particular distance grows with D.",
+        "asymptotic": "§3.4, Definition 4 and Appendix A.4: For the symmetric SPC(D,s) family with D ≥ 2 and positive integer s, the length is (s 2^D)^D, the dimension is 2(s 2^D − 1)^D − (s 2^D)^D, and the X and Z logical and pure distances equal 2^D. In particular distance grows with D.",
+        "resource": "§3.4, Definition 4 and Appendix A.4: For the symmetric SPC(D,s) family with D ≥ 2 and positive integer s, the length is (s 2^D)^D, the dimension is 2(s 2^D − 1)^D − (s 2^D)^D, and the X and Z logical and pure distances equal 2^D. In particular distance grows with D."
+      },
+      "c008": {
+        "math": "§4, Eqs. (25)–(26), §5.1 and Appendix A.5: SPC(3,1) has parameters [[512,174,8]], binary check row weight 8, column weight 3 and 23 dependent rows per matrix. For SPC(3,s), a complete meta-check code has distance 3 and can locate one syndrome-bit error.",
+        "resource": "§4, Eqs. (25)–(26), §5.1 and Appendix A.5: SPC(3,1) has parameters [[512,174,8]], binary check row weight 8, column weight 3 and 23 dependent rows per matrix. For SPC(3,s), a complete meta-check code has distance 3 and can locate one syndrome-bit error."
+      },
+      "c009": {
+        "math": "§5.1, pp. 14–15, Eq. (37): For any binary m by n check matrix H of rank r, there is an (m − r) by m matrix M whose kernel is the column space of H. Thus M H = 0, and for any data error e and readout error f the measured syndrome He + f has meta-syndrome M f.",
+        "resource": "§5.1, pp. 14–15, Eq. (37): For any binary m by n check matrix H of rank r, there is an (m − r) by m matrix M whose kernel is the column space of H. Thus M H = 0, and for any data error e and readout error f the measured syndrome He + f has meta-syndrome M f."
+      },
+      "c010": {
+        "math": "§5.2, p. 15, Eq. (38): If M annihilates H then the extended matrix with top row of blocks H, I and bottom row 0, M maps the concatenated errors (e,f) to (He + f, M(He + f))."
+      },
+      "c011": {
+        "math": "§§4.2–4.3, §5.3, Figs. 2–3 and Appendix B: The reported numerical comparison uses maximum-likelihood decoding under erasures and quaternary belief propagation under depolarization. Under the paper’s readout model, the SPC(3) simulations at p = 10⁻³ show a low-noise floor near 3 × 10⁻⁵. This is a numerical observation."
+      },
+      "c012": {
+        "circuit": "§6, parallel measurement discussion and Fig. 1: Array row checks may be measured in parallel and column checks in a second step. The column permutation in the CSS construction obstructs direct geometric alignment for Z checks on a two-dimensional array."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Reviewed §2.4, pp. 5–6, Eq. (5) and the following paragraph against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF pp. 6–7. Fully proved in checks_commute and asymmetric_product_complete_properties.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Reviewed §§2.2–2.3 and §3.1, p. 7, asymmetric parameter table against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Reviewed §3.1, p. 7, asymmetric parameter table against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Reviewed §3.1, p. 7 and Appendix A.1–A.3 against fixed PDF arXiv:2209.13474v2.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "Reviewed §§3.2–3.3, Definitions 2–3 and Eqs. (14)–(23) against fixed PDF arXiv:2209.13474v2.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c007": {
+        "test": "Reviewed §3.4, Definition 4 and Appendix A.4 against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c008": {
+        "test": "Reviewed §4, Eqs. (25)–(26), §5.1 and Appendix A.5 against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c009": {
+        "test": "Reviewed §5.1, pp. 14–15, Eq. (37) against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Reviewed §5.2, p. 15, Eq. (38) against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c011": {
+        "test": "Reviewed §§4.2–4.3, §5.3, Figs. 2–3 and Appendix B against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      },
+      "c012": {
+        "test": "Reviewed §6, parallel measurement discussion and Fig. 1 against fixed PDF arXiv:2209.13474v2.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Prove the product-code constructions, parameter and distance claims, and syndrome constraints for the original binary models.",
+      "boundary": "The asymmetric construction, its logical dimension, and generic readout identities are proved. The symmetric D-fold family, distance and decoding comparisons remain open. No simulation data are generated.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.ProductCss22.checks_commute": {
+              "coverage": "full",
+              "note": "Commutativity of Eqs. (11)–(12)."
+            },
+            "QatlibQuantumErrorCorrection.Papers.ProductCss22.asymmetric_product_complete_properties": {
+              "coverage": "full",
+              "note": "All four §3.1/p. 7 asymmetric CSS product properties."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Track SPC distance growth in the product degree D.",
+      "boundary": "No proof of the SPC(D,s) distance or its growth in D.",
+      "claims": {
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Check the row and column measurement schedule with a CSS-specific permutation on a two-dimensional array.",
+      "boundary": "The matrix statements do not model a measurement circuit, scheduling conflicts or physical routing.",
+      "claims": {
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Account for physical and logical qubits, parity checks, redundant rows and weights.",
+      "boundary": "Only the asymmetric logical count and the generic count of independent meta-check coordinates are covered. No full check-weight table or SPC resource estimates.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c009": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}

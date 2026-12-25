@@ -12129,6 +12129,37 @@
     "statement": "theorem x_dimension : ∀ {F : Type u_1} {I : Type u_2} {K : Type u_3} {X : Type u_4} {Z : Type u_5} [inst : Field F] [inst_1 : Fintype I]\n  [inst_2 : Fintype K] (c : QatlibQuantumErrorCorrection.Papers.ConcatCss21.Inner F I K Z) (B : Matrix X K F),\n  Module.finrank F ↥(B * c.G).mulVecLin.ker = Fintype.card I - Fintype.card K + Module.finrank F ↥B.mulVecLin.ker",
     "statement_sha256": "81755b84c8de81aad2eec405a39dbe1ddbd2a1670c4d2020b50258d4c5efa771"
   },
+  "QatlibQuantumErrorCorrection.Papers.ProductCss22.a3_shor_distance_notation_audit": {
+    "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/ErrataAndAsymmetricExtension.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.ProductCss22.ErrataAndAsymmetricExtension",
+    "note": "Confirmed typo audit e001 (Appendix A.3, p. 18, Eqs. (41)–(43)): proves the weight-6 Pauli-Z logical error witness v^z certifies d_⋉^z ≤ 6 < 9 = (d^z)² (while the printed line after Eq. (43) writes d_⋉^x ≤ 6 < 9 = d₁^x d₂^x, which also holds numerically since d_⋉^x ≤ 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProductCss22",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem a3_shor_distance_notation_audit : QatlibQuantumErrorCorrection.Papers.ProductCss22.A3ShorDistanceNotation.Candidate",
+    "statement_sha256": "6405899873f82ded8645e1e28998d1029d855ee46ddcca91fc8291e3e130a9af"
+  },
+  "QatlibQuantumErrorCorrection.Papers.ProductCss22.asymmetric_product_complete_properties": {
+    "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/ErrataAndAsymmetricExtension.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.ProductCss22.ErrataAndAsymmetricExtension",
+    "note": "§3.1 Definition 1 & p. 7: proves commutativity, crossing meta-checks, tensor-side Z redundancy (m₁−r₁)m₂ + r₁(m₂−r₂), and reversed-role commutativity for arbitrary binary CSS pairs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ProductCss22"
+      }
+    ],
+    "statement": "theorem asymmetric_product_complete_properties : QatlibQuantumErrorCorrection.Papers.ProductCss22.Target.AsymmetricConstruction.Candidate",
+    "statement_sha256": "3ec63456f7e0dee265cc23830ab2ce862dcbf38db8949354581760937178f978"
+  },
   "QatlibQuantumErrorCorrection.Papers.ProductCss22.check_kernel_eq_range": {
     "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/ProductRank.lean",
     "module": "QatlibQuantumErrorCorrection.Papers.ProductCss22.ProductRank",
@@ -12330,6 +12361,21 @@
     ],
     "statement": "theorem rank_kronecker : ∀ {F : Type u_1} {I : Type u_2} {J : Type u_3} {X : Type u_4} {Y : Type u_5} [inst : Field F] [inst_1 : Fintype I]\n  [inst_2 : Fintype J] [Fintype X] [Fintype Y] (A : Matrix X I F) (B : Matrix Y J F),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).rank = A.rank * B.rank",
     "statement_sha256": "c3251003120b83af8a5169cd9a0115e2891f7a38b2224b0d60c8fd8fe65945ef"
+  },
+  "QatlibQuantumErrorCorrection.Papers.ProductCss22.symmetric_2fold_full_rank_counterexample": {
+    "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/SymmetricRankErratum.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.ProductCss22.SymmetricRankErratum",
+    "note": "Confirmed boundary erratum e002 (§3.2, p. 7): refutes the blanket statement that both symmetric\n2-fold check matrices `H_boxtimes^x` and `H_boxtimes^z` are never full-rank, using a non-degenerate\n16-qubit CSS witness (`n₁ = n₂ = n₃ = n₄ = 2`, 4 non-zero weight-4 X checks of full row rank 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProductCss22",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem symmetric_2fold_full_rank_counterexample : ¬QatlibQuantumErrorCorrection.Papers.ProductCss22.Target.SymmetricRankDefect.Candidate",
+    "statement_sha256": "e49b2c84b7e708d1a8e7d297ad2ddd886c9e611e809534d599b8011a2ac623cb"
   },
   "QatlibQuantumErrorCorrection.Papers.ProductCss22.undetected_iff_realizable": {
     "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/MetaCheck.lean",

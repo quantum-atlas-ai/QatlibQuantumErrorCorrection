@@ -742,12 +742,14 @@
     "modules": [
       "QatlibQuantumErrorCorrection.Papers.ProductCss22.Asymmetric",
       "QatlibQuantumErrorCorrection.Papers.ProductCss22.Dimension",
+      "QatlibQuantumErrorCorrection.Papers.ProductCss22.ErrataAndAsymmetricExtension",
       "QatlibQuantumErrorCorrection.Papers.ProductCss22.MetaCheck",
       "QatlibQuantumErrorCorrection.Papers.ProductCss22.ProductRank",
-      "QatlibQuantumErrorCorrection.Papers.ProductCss22.Readout"
+      "QatlibQuantumErrorCorrection.Papers.ProductCss22.Readout",
+      "QatlibQuantumErrorCorrection.Papers.ProductCss22.SymmetricRankErratum"
     ],
-    "supplemental_results": 3,
-    "theorems": 15,
+    "supplemental_results": 5,
+    "theorems": 18,
     "title": "Classical product code constructions for quantum Calderbank-Shor-Steane codes",
     "year": "2024"
   },
