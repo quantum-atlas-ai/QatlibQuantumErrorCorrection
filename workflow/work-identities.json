@@ -45,6 +45,20 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:quant-ph/9602019",
+      "aliases": [],
+      "source_version": "quant-ph/9602019v1",
+      "source_sha256": "9bdfb28a5bfb69159c2db949befb00242d5e89c4fe3de0bd585feacee9b96c0f",
+      "implementations": [
+        {
+          "library": "QatlibQuantumErrorCorrection",
+          "paper_path": "metadata/papers/PerfectQEC96.json",
+          "lean_commit": "6124323ea48b0685206e5ed2fe72a61dfe7a5120",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

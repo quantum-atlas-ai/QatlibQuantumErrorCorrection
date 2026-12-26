@@ -7249,6 +7249,1910 @@
     "statement": "theorem localStochasticUnionBound : Qatlib.Papers.MagicDistill24.AnalysisLayer.LocalStochasticUnionBound",
     "statement_sha256": "e4963493c5a9b61c2605bbb5ad3523fad498da8c7e245894f43af1f0aa363c40"
   },
+  "Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder.correct": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem correct : ∀ {s m' n : ℕ} {H : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)} {t : ℕ}\n  (self : Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s m' n H t)\n  (e : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen e ≤ t → self.decode (H.mulVec e) = e",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem correct : ∀ {s m' n : ℕ} {H : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)} {t : ℕ}\n  (self : Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s m' n H t)\n  (e : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen e ≤ t → self.decode (H.mulVec e) = e",
+    "statement_sha256": "641f95269585889382b1591a4cc3572260e2afdb54ec0d22b7d6f2c52a9673a2"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder.polyBound": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem polyBound : ∀ {s m' n : ℕ} {H : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)} {t : ℕ}\n  (self : Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s m' n H t) (x : ℕ),\n  self.runtimeBound x ≤ (x + 1) ^ self.polyDegree",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem polyBound : ∀ {s m' n : ℕ} {H : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)} {t : ℕ}\n  (self : Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s m' n H t) (x : ℕ),\n  self.runtimeBound x ≤ (x + 1) ^ self.polyDegree",
+    "statement_sha256": "23d366536c663a6d6deed9679d8cd9bb8e8b6392c72ee2aaf5a23dac41f6818d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.fromBits_toBits": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "`fromBits ∘ toBits = id` (proved for all `s ≥ 1` via cardinality + injectivity).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem fromBits_toBits : ∀ {s : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (β : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      B.fromBits (B.toBits β) = β",
+    "statement_sha256": "7e692ef7c1b2732ef3c818d66156ebd7e304232832dee252708d54976fc808f4"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.linearIndependent": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "Linear independence of a self-dual basis over `𝔽₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem linearIndependent : ∀ {s : ℕ} (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s), LinearIndependent (ZMod 2) B.vec",
+    "statement_sha256": "ca28fbc79240a4981b7a4c464543652e3d52c0d0c49c5fc31b859696c2de17eb"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.selfDual": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "theorem selfDual : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (i j : Fin s),\n  Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (self.vec i * self.vec j) = if i = j then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem selfDual : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (i j : Fin s),\n  Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (self.vec i * self.vec j) = if i = j then 1 else 0",
+    "statement_sha256": "89f20f27a3c502a6e8d6cc1748506936ccdffbada4e7804f4766023d6eaa2f47"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.toBits_fromBits": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "`toBits ∘ fromBits = id`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem toBits_fromBits : ∀ {s : ℕ} (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (b : Fin s → ZMod 2), B.toBits (B.fromBits b) = b",
+    "statement_sha256": "a9d37f0cb64f6a78d2eaafb48d3cd7b1f2351617e7a476e6753a40ed96fc962c"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.trace_mul_eq_dot": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "Trace inner product equals standard binary dot product in a self-dual basis (p. 11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem trace_mul_eq_dot : ∀ {s : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (β γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (β * γ) = ∑ i, B.toBits β i * B.toBits γ i",
+    "statement_sha256": "326f84aa82b3807f97a9b78f1237f9cfc7c0d23353f52a7f70737fbfc7fe97a1"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_dual_distance": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem ag_dual_distance : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) {N : ℕ} (P : Fin N → self.Place),\n  Function.Injective P →\n    (∀ (i : Fin N), self.degPlace (P i) = 1) →\n      ∀ (A : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n        (∀ (i : Fin N), A (P i) = 0) →\n          (2 * ↑self.genus - 1 ≤ Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) →\n            (Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) < ↑N →\n              ∀\n                y ∈\n                  Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n                    (Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                      {v | ∃ x ∈ self.rrSpace A, v = fun i => self.eval (P i) x}),\n                y ≠ 0 →\n                  (Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) - (2 * ↑self.genus - 2) ≤\n                    ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem ag_dual_distance : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) {N : ℕ} (P : Fin N → self.Place),\n  Function.Injective P →\n    (∀ (i : Fin N), self.degPlace (P i) = 1) →\n      ∀ (A : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n        (∀ (i : Fin N), A (P i) = 0) →\n          (2 * ↑self.genus - 1 ≤ Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) →\n            (Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) < ↑N →\n              ∀\n                y ∈\n                  Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n                    (Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                      {v | ∃ x ∈ self.rrSpace A, v = fun i => self.eval (P i) x}),\n                y ≠ 0 →\n                  (Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) - (2 * ↑self.genus - 2) ≤\n                    ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y)",
+    "statement_sha256": "b579fd7ad06d9a250880253ed705346684a17a7013f70d07b7caebfc72d0bf89"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_eval_injective": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Theorem 2.4 ([44, Cor 2.2.3, Thm 2.2.7, Thm 2.2.8], Eqs. (100)–(103)):\nfor pairwise distinct rational places `P_1, …, P_m` disjoint from `supp(A)` with\n`deg(A) < m`, the evaluation map `ev : ℒ(A) → 𝔽_{2^s}^m` is injective, and if\n`2g - 1 ≤ deg(A) < m` then `d(C_L(D, A)^⊥) ≥ deg(A) - (2g - 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem ag_eval_injective : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) {N : ℕ} (P : Fin N → self.Place),\n  Function.Injective P →\n    (∀ (i : Fin N), self.degPlace (P i) = 1) →\n      ∀ (A : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n        (∀ (i : Fin N), A (P i) = 0) →\n          (Finsupp.sum A fun Q n => n * ↑(self.degPlace Q)) < ↑N →\n            ∀ x ∈ self.rrSpace A, (∀ (i : Fin N), self.eval (P i) x = 0) → x = 0",
+    "statement_sha256": "eb49f44281b0dbb082ad370d5574015070ca9cc00558362d6a71f5680603225e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_poly_decoder": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Stichtenoth [44, Decoding Algorithm 8.5.4] (Section 2.3.3, Eqs. (109)–(111)):\nany dual AG code `C_L(D, A)^⊥` (or its nowhere-zero coordinate scaling `m̃_w(C_L)^⊥`)\nadmits an `O(poly(n))`-time decoder of radius `t` whenever there exists a divisor `A₁`\ndisjoint from `supp(D)` with `deg(A₁) < deg(A) - (2g - 2) - t` and `l(A₁) > t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem ag_poly_decoder : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) {m' n : ℕ} (P : Fin n → self.Place),\n  Function.Injective P →\n    (∀ (i : Fin n), self.degPlace (P i) = 1) →\n      ∀ (A A₁ : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n        (∀ (i : Fin n), A (P i) = 0) →\n          (∀ (i : Fin n), A₁ (P i) = 0) →\n            ∀ (t : ℕ),\n              0 < t →\n                (Finsupp.sum A₁ fun Q c => c * ↑(self.degPlace Q)) <\n                    (Finsupp.sum A fun Q c => c * ↑(self.degPlace Q)) - (2 * ↑self.genus - 2) - ↑t →\n                  ↑t < ↑(Module.finrank (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ↥(self.rrSpace A₁)) →\n                    ∀ (w : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                      (∀ (i : Fin n), w i ≠ 0) →\n                        ∀ (G₀ : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)),\n                          Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                              Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen w)\n                                (Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                                  {v | ∃ x ∈ self.rrSpace A, v = fun i => self.eval (P i) x}) →\n                            Nonempty (Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s m' n G₀ t)",
+    "statement_sha256": "4536d04972a3178476daa89aa212df54fcc9d7451bb64a4c992004727e6e9ee4"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.degPlace_pos": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem degPlace_pos : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  1 ≤ self.degPlace P",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem degPlace_pos : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  1 ≤ self.degPlace P",
+    "statement_sha256": "cee25f3f8cdb57cff40894a9f082e04c78dcd3bd35588c041010462bcc8eb12d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diffDiv_deg": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Canonical divisor degree `deg((ω)) = 2g - 2` (Eq. (96)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem diffDiv_deg : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff),\n  (Finsupp.sum (self.diffDiv ω) fun P n => n * ↑(self.degPlace P)) = 2 * ↑self.genus - 2",
+    "statement_sha256": "69b4984d7a631ce454ebaec83ad06ac54d8bec1d135f34c207c36a58778f009e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_local_sum": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Local-component expansion `ω(princ(x)) = ∑_{P ∈ S} ω(ι_P(x))` whenever `ω(ι_Q(x)) = 0`\nfor all `Q ∉ S` (Proposition 2.3.5, Eqs. (99), (234)–(237)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem diff_local_sum : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff) (x : self.F)\n  (S : Finset self.Place),\n  (∀ Q ∉ S, self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.adeleIota Q x) = 0) →\n    self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.principalAdele x) =\n      ∑ P ∈ S, self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.adeleIota P x)",
+    "statement_sha256": "1e03a34c9385574596363f89a391ef6944d659ec3528aa1359132b4944517f52"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_vanish_adele": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Vanishing on `A_F(D)` whenever `(ω) ≥ D` (Remark 2.3.1 & Definition 2.3.16).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem diff_vanish_adele : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place)\n  (α : Qatlib.Papers.MagicDistill24.Complete.Adele self.Place self.F),\n  (self.diffDiv ω).Ge D → Qatlib.Papers.MagicDistill24.Complete.InAdeleSpace self.val D α → self.diffApply ω α = 0",
+    "statement_sha256": "2570702f6f3503687ffe8a00b0bba7efdd0390f4094168e3faab59a54d8ce1fe"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_vanish_principal": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Vanishing on principal adeles (Definition 2.3.16, Eq. (232)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem diff_vanish_principal : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff) (x : self.F),\n  self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.principalAdele x) = 0",
+    "statement_sha256": "836961bea70c2c9ce7dd40d1cc9a585367ff5d3489c8793ce69fcf60a2dbf093"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_add": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "`divDeg` is additive and respects scalar multiplication and negation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_add : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D₁ D₂ : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place), FF.divDeg (D₁ + D₂) = FF.divDeg D₁ + FF.divDeg D₂",
+    "statement_sha256": "e982f4caff85415637cd7c24bcae4fda26216f5a5b52e522a9f1c7f1adebdd26"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_mono": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem divDeg_mono : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  {D₁ D₂ : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place}, D₁.Ge D₂ → FF.divDeg D₂ ≤ FF.divDeg D₁",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_mono : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  {D₁ D₂ : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place}, D₁.Ge D₂ → FF.divDeg D₂ ≤ FF.divDeg D₁",
+    "statement_sha256": "e28d5ce3c3c47236ff02fefe1f7e8afc71f29a08bf03740314820778c3a92c50"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_neg": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem divDeg_neg : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place), FF.divDeg (-D) = -FF.divDeg D",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_neg : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place), FF.divDeg (-D) = -FF.divDeg D",
+    "statement_sha256": "98ad05b53159be31419c278d4d9c0a6390c4fdb148f5a41220e533ce940c7a01"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_single": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem divDeg_single : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : FF.Place) (n : ℤ),\n  FF.divDeg (Finsupp.single P n) = n * ↑(FF.degPlace P)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_single : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : FF.Place) (n : ℤ),\n  FF.divDeg (Finsupp.single P n) = n * ↑(FF.degPlace P)",
+    "statement_sha256": "54e6c35674bfb6c080e8db1f349e3cf0efc3a7e6b74731b7b87c8c574597f72e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_sub": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem divDeg_sub : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D₁ D₂ : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place), FF.divDeg (D₁ - D₂) = FF.divDeg D₁ - FF.divDeg D₂",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_sub : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D₁ D₂ : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place), FF.divDeg (D₁ - D₂) = FF.divDeg D₁ - FF.divDeg D₂",
+    "statement_sha256": "75d1e382b9d15be1f4623feed98e8a714589b6cfa4df2ac9d03c8e3cfc615415"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.duality_exists_diff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Duality Theorem 2.3 ([44, Theorem 1.5.14]): if `deg(-B) ≤ 2g - 2` with\n`(2g - 2) + deg(B) + 1 - g ≥ 1` (i.e. `deg(B) ≥ 2 - g`), there exists a nonzero Weil\ndifferential `ω₀` with `(ω₀) ≥ -B` (Eqs. (216)–(217)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem duality_exists_diff : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (B : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n  (2 - ↑self.genus ≤ Finsupp.sum B fun P n => n * ↑(self.degPlace P)) → ∃ ω₀, (self.diffDiv ω₀).Ge (-B)",
+    "statement_sha256": "331c9626b03b2e47092878843b3cb08a6c22f46089c6bff569ab7b42ca8ec281"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_add": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem eval_add : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (x y : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → y = 0 ∨ 0 ≤ self.val P y → self.eval P (x + y) = self.eval P x + self.eval P y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem eval_add : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (x y : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → y = 0 ∨ 0 ≤ self.val P y → self.eval P (x + y) = self.eval P x + self.eval P y",
+    "statement_sha256": "4475bb4d0154a22e3be4e0154bd9ee60966aebecaf17d2abd49ba01866c536f1"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_eq_zero_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "`x(P) = 0 ↔ ν_P(x) ≥ 1` for regular `x ≠ 0` at a rational place `P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem eval_eq_zero_iff : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 → ∀ (x : self.F), x ≠ 0 → 0 ≤ self.val P x → (self.eval P x = 0 ↔ 1 ≤ self.val P x)",
+    "statement_sha256": "3871098e238ae8ff38530e017eba4bc2ba3db99dea930ff24b976d562d12883d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_mul": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem eval_mul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (x y : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → y = 0 ∨ 0 ≤ self.val P y → self.eval P (x * y) = self.eval P x * self.eval P y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem eval_mul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (x y : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → y = 0 ∨ 0 ≤ self.val P y → self.eval P (x * y) = self.eval P x * self.eval P y",
+    "statement_sha256": "9380756d284977555c62f84ebcd2c53370c0795982fe8108fc5297a79d66ca0a"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_one": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem eval_one : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 → self.eval P 1 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem eval_one : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 → self.eval P 1 = 1",
+    "statement_sha256": "0ba41999c79edf3d8a41ca66e1483ea7d69feb356a0b75243ab634779d63ae78"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_smul": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem eval_smul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (c : Qatlib.Papers.MagicDistill24.Complete.GF2 s) (x : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → self.eval P (c • x) = c * self.eval P x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem eval_smul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place),\n  self.degPlace P = 1 →\n    ∀ (c : Qatlib.Papers.MagicDistill24.Complete.GF2 s) (x : self.F),\n      x = 0 ∨ 0 ≤ self.val P x → self.eval P (c • x) = c * self.eval P x",
+    "statement_sha256": "3cfaac85db542f8f3603bd980b5e8086fac99c234209eca1ff43936613e1db19"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.local_zero_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Local criterion from [44, proof of Theorem 2.2.7] (p. 38): at a rational place `P`\nwith `ν_P((ω)) ≥ -1`, `ν_P((ω)) ≥ 0 ↔ ω_P(1) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem local_zero_iff : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff)\n  (P : self.Place),\n  self.degPlace P = 1 →\n    -1 ≤ (self.diffDiv ω) P →\n      (0 ≤ (self.diffDiv ω) P ↔ self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.adeleIota P 1) = 0)",
+    "statement_sha256": "2eae69a86a4b96a880981ebc5f4575efee5dbac3ea0f8e15d82fd5537703199d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.mem_rrSpace_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem mem_rrSpace_iff : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place) (x : self.F),\n  x ∈ self.rrSpace D ↔ x = 0 ∨ ∀ (P : self.Place), 0 ≤ self.val P x + D P",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem mem_rrSpace_iff : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place) (x : self.F),\n  x ∈ self.rrSpace D ↔ x = 0 ∨ ∀ (P : self.Place), 0 ≤ self.val P x + D P",
+    "statement_sha256": "29d7447639f2a398a8987fa255e414e3d571c70f68973455ae564d4d4358c357"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.prop_5_1_1": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Proposition 5.1.1 ([44, proof of Theorem 2.2.8], Eq. (239)): at a rational place `P`\nwith `ν_P((ω)) ≥ -1`, if `ν_P(x) ≥ 0` (or `x = 0`), then `ω_P(x) = x(P) * ω_P(1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem prop_5_1_1 : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (ω : self.WeilDiff)\n  (P : self.Place),\n  self.degPlace P = 1 →\n    -1 ≤ (self.diffDiv ω) P →\n      ∀ (x : self.F),\n        x = 0 ∨ 0 ≤ self.val P x →\n          self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.adeleIota P x) =\n            self.eval P x * self.diffApply ω (Qatlib.Papers.MagicDistill24.Complete.adeleIota P 1)",
+    "statement_sha256": "be1bc91a01cb06096f85b99ddd64272b65fb983267cf742b723dd6518c1e45bc"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.riemann_ge": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "Riemann's theorem & Riemann–Roch for `deg(D) ≥ 2g - 1` (Theorem 2.2, Eq. (94)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem riemann_ge : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n  (Finsupp.sum D fun P n => n * ↑(self.degPlace P)) + 1 - ↑self.genus ≤\n    ↑(Module.finrank (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ↥(self.rrSpace D))",
+    "statement_sha256": "020154d2acfe6aff35c6f9464cea37a2bb50f075b38af48e228bc86dcf1b788e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.riemann_roch_eq": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem riemann_roch_eq : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n  (2 * ↑self.genus - 1 ≤ Finsupp.sum D fun P n => n * ↑(self.degPlace P)) →\n    ↑(Module.finrank (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ↥(self.rrSpace D)) =\n      (Finsupp.sum D fun P n => n * ↑(self.degPlace P)) + 1 - ↑self.genus",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem riemann_roch_eq : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s)\n  (D : Qatlib.Papers.MagicDistill24.Complete.Divisor self.Place),\n  (2 * ↑self.genus - 1 ≤ Finsupp.sum D fun P n => n * ↑(self.degPlace P)) →\n    ↑(Module.finrank (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ↥(self.rrSpace D)) =\n      (Finsupp.sum D fun P n => n * ↑(self.degPlace P)) + 1 - ↑self.genus",
+    "statement_sha256": "62ae5ba1ecf2cef0055e898396ae4d7203295b1014ebfa69beb0bc6f0d863a3b"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.val_mul": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem val_mul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place) {x y : self.F},\n  x ≠ 0 → y ≠ 0 → self.val P (x * y) = self.val P x + self.val P y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem val_mul : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place) {x y : self.F},\n  x ≠ 0 → y ≠ 0 → self.val P (x * y) = self.val P x + self.val P y",
+    "statement_sha256": "6e4a05b73f696c59c0774ad573039a813eb69d29441982a37c8fd3194d793ab5"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.val_one": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem val_one : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place), self.val P 1 = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem val_one : ∀ {s : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : self.Place), self.val P 1 = 0",
+    "statement_sha256": "0207c6b20492a4419baab8d7eff891a8885fcbf2401cb1f922f6b0b20d45be85"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hk": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "theorem hk : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k), k ≤ m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem hk : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k), k ≤ m",
+    "statement_sha256": "ca80a01d5484f9a865770c93fed4a2a92dc35c35d84d1a2a1a2a15f07884568c"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hσ": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "theorem hσ : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k) (i : Fin n), self.σ i ≠ 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem hσ : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k) (i : Fin n), self.σ i ≠ 0",
+    "statement_sha256": "cf19d4a9e45dc76a602962d803961be3b0d6b4705725666b78fb507629f6257d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hτ": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "theorem hτ : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k) (a : Fin k), self.τ a ≠ 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem hτ : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k) (a : Fin k), self.τ a ≠ 0",
+    "statement_sha256": "5598f1c4e39063c5d3ca5e9da54d678f4d0aebed36e5e18db4d1dd6b565585d4"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.triPair": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "theorem triPair : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.TriPairGen self.G k self.σ self.τ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem triPair : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.TriPairGen self.G k self.σ self.τ",
+    "statement_sha256": "3d9cf0b70ec4bdacff9c840e492b95e84b6b5d0cb13356687d97da5c186deb7e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.triTriple": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "theorem triTriple : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.TriTripleGen self.G k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem triTriple : ∀ {s m n k : ℕ} (self : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.TriTripleGen self.G k",
+    "statement_sha256": "5f6d16b07902a54b5943bcb2b5eb8b51a32ce84c1e894b90d5092d3bb0a789ac"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/ExplicitF1024Basis.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.ExplicitF1024Basis",
+    "note": "**Appendix B (arXiv:2408.07764v2, p. 55) Exact Gate Count Theorem**:\nWith the explicit self-dual basis `explicitSelfDualBasis10` (Eqs. (18)–(27)),\nthe unique `Z / CZ / CCZ` decomposition of `θ(U_1^{(7)})` has:\n* `10` `Z` gates, `20` `CZ` gates, and **`C = 70` `CCZ` gates** (satisfying `1 ≤ 70 ≤ 120`),\n* and `θ(U_1^{(7)})` is a non-Clifford third-level 10-qubit gate!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem appendix_B_explicit_70_ccz : ∃ ℱ,\n  Qatlib.Papers.MagicDistill24.Complete.thetaMap Qatlib.Papers.MagicDistill24.Complete.explicitSelfDualBasis10\n        (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10) =\n      Qatlib.Papers.MagicDistill24.Complete.multiCZProd ℱ ∧\n    (∀ S ∈ ℱ, 1 ≤ S.card ∧ S.card ≤ 3) ∧\n      {S ∈ ℱ | S.card = 1}.card = 10 ∧ {S ∈ ℱ | S.card = 2}.card = 20 ∧ {S ∈ ℱ | S.card = 3}.card = 70",
+    "statement_sha256": "72aab6dfd7242cb496701694b0dd2f4a19731910a786600cd601b245eccf0dde"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.card_GF2": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Cardinality `|𝔽_{2^s}| = 2^s` for every `s ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem card_GF2 : ∀ (s : ℕ), 0 < s → Fintype.card (Qatlib.Papers.MagicDistill24.Complete.GF2 s) = 2 ^ s",
+    "statement_sha256": "7e9479814cef1ea87b5a7aba473a100d8e32ac0bd415e78280a32deb0aa31527"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.ccz_count_le_120": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "At `s = 10`, `1 ≤ C ≤ 120` (Section 4.4, p. 35).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem ccz_count_le_120 : ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis 10),\n  ∃! ℱ,\n    Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10) =\n        Qatlib.Papers.MagicDistill24.Complete.multiCZProd ℱ ∧\n      (∀ S ∈ ℱ, 1 ≤ S.card ∧ S.card ≤ 3) ∧ 1 ≤ {S ∈ ℱ | S.card = 3}.card ∧ {S ∈ ℱ | S.card = 3}.card ≤ 120",
+    "statement_sha256": "c31f79e43fd2291996ffc77e8133e70c7c673ad2a5afa834cc3524aca77c2ba8"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.ccz_gate_teleportation": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.4 Qubit `CCZ` Gate Teleportation (p. 35)**:\nUsing one `|CCZ⟩` state (possibly with `Z^e` error), applying `CNOT^{⊗3}`,\nmeasuring the second 3-qubit register with outcome `b ∈ 𝔽₂^3`, and applying the\nClifford correction `S^{(b)} = CCZ · X^b · CCZ` yields\n`(-1)^{e·b} · Z^e CCZ |ψ⟩` (exact `CCZ |ψ⟩` when `e = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem ccz_gate_teleportation : ∀ (e b : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3) (ψ : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3 → ℂ),\n  have cnot3 := Matrix.of fun p q => if p.1 = q.1 ∧ p.2 = q.2 + q.1 then 1 else 0;\n  have ccze := fun x =>\n    Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (∑ i, e i * x i) *\n      Qatlib.Papers.MagicDistill24.Complete.cczGate x x;\n  have init := fun p => ccze p.1 * ψ p.2;\n  have postMeas := fun x => cnot3.mulVec init (x, b);\n  Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer b) ∧\n    (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer b).mulVec postMeas =\n      Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (∑ i, e i * b i) •\n        (Qatlib.Papers.MagicDistill24.Complete.qbZ e).mulVec (Qatlib.Papers.MagicDistill24.Complete.cczGate.mulVec ψ)",
+    "statement_sha256": "490e7801d3aca83b2a1429eed4d1c0c79f14edce029c03388886767a27d3eb6e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.ccz_twirling_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.2 Twirling Theorem (arXiv:2408.07764v2, pp. 29–32, Eqs. (177)–(178), (185)–(187))**:\n1. Every `S^{(d)}` is Hermitian, unitary, and a **3-qubit Clifford** gate.\n2. `{|M_b^{(3)}⟩}` is an orthonormal basis of `ℂ^8` and `S^{(d)} |M_b^{(3)}⟩ = (-1)^{b·d} |M_b^{(3)}⟩`.\n3. Twirling dephases ANY 3-qubit matrix `ρ` into the exact diagonal mixture\n   `∑_{b ∈ 𝔽₂^3} ⟨M_b^{(3)}| ρ |M_b^{(3)}⟩ · |M_b^{(3)}⟩⟨M_b^{(3)}|`.\n4. For any unit-trace `ρ`, the total nontrivial `Z`-error weight equals `1 - ⟨CCZ| ρ |CCZ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem ccz_twirling_complete : (∀ (d : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3),\n    Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer d) ∧\n      (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer d).conjTranspose =\n        Qatlib.Papers.MagicDistill24.Complete.cczStabilizer d) ∧\n  (∀ (b c : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3),\n      ∑ x,\n          star (Qatlib.Papers.MagicDistill24.Complete.cczBasisState b x) *\n            Qatlib.Papers.MagicDistill24.Complete.cczBasisState c x =\n        if b = c then 1 else 0) ∧\n    (∀ (d b : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3),\n        (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer d).mulVec\n            (Qatlib.Papers.MagicDistill24.Complete.cczBasisState b) =\n          Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (∑ i, b i * d i) •\n            Qatlib.Papers.MagicDistill24.Complete.cczBasisState b) ∧\n      (∀\n          (ρ :\n            Matrix (Qatlib.Papers.MagicDistill24.Complete.QubitBits 3)\n              (Qatlib.Papers.MagicDistill24.Complete.QubitBits 3) ℂ),\n          Qatlib.Papers.MagicDistill24.Complete.cczTwirl ρ =\n            ∑ b,\n              (∑ x,\n                  ∑ y,\n                    star (Qatlib.Papers.MagicDistill24.Complete.cczBasisState b x) * ρ x y *\n                      Qatlib.Papers.MagicDistill24.Complete.cczBasisState b y) •\n                Matrix.of fun x y =>\n                  Qatlib.Papers.MagicDistill24.Complete.cczBasisState b x *\n                    star (Qatlib.Papers.MagicDistill24.Complete.cczBasisState b y)) ∧\n        ∀\n          (ρ :\n            Matrix (Qatlib.Papers.MagicDistill24.Complete.QubitBits 3)\n              (Qatlib.Papers.MagicDistill24.Complete.QubitBits 3) ℂ),\n          ρ.trace = 1 →\n            ∑ b ∈ Finset.univ.erase 0,\n                ∑ x,\n                  ∑ y,\n                    star (Qatlib.Papers.MagicDistill24.Complete.cczBasisState b x) * ρ x y *\n                      Qatlib.Papers.MagicDistill24.Complete.cczBasisState b y =\n              1 -\n                ∑ x,\n                  ∑ y,\n                    star (Qatlib.Papers.MagicDistill24.Complete.cczState x) * ρ x y *\n                      Qatlib.Papers.MagicDistill24.Complete.cczState y",
+    "statement_sha256": "5c53af482413861dd711462b52e76cc496dd2ad9e6d847773147b6db321502aa"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_1_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Claim 3.2.1 (arXiv:2408.07764v2, p. 26, Eq. (148))** for ALL `q = 2^s`:\n`d_Z ≤ d_X` (so `min d_X d_Z = d_Z`), and `d_cl(𝒢₀^⊥) ≤ d_Z` (Eq. (262)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_3_2_1_general : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.distZGen D ≤ Qatlib.Papers.MagicDistill24.Complete.distXGen D ∧\n    Qatlib.Papers.MagicDistill24.Complete.classicalDistGen\n        (Qatlib.Papers.MagicDistill24.Complete.dualCodeGen (Qatlib.Papers.MagicDistill24.Complete.spanG0 D)) ≤\n      Qatlib.Papers.MagicDistill24.Complete.distZGen D",
+    "statement_sha256": "3132d93784c850be112a96de777ebb6534bcb8ad036dfab7c3db18303e21ad08"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_2_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Claim 3.2.2 (arXiv:2408.07764v2, pp. 26–27, Eqs. (153)–(158))** for ALL `q = 2^s`:\n`𝒢₀^⊥ = m_σ(𝒢₁) + 𝒢^⊥` with `m_σ(𝒢₁) ∩ 𝒢^⊥ = {0}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_3_2_2_general : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.dualCodeGen (Qatlib.Papers.MagicDistill24.Complete.spanG0 D) =\n      Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen D.σ)\n          (Qatlib.Papers.MagicDistill24.Complete.spanG1 D) ⊔\n        Qatlib.Papers.MagicDistill24.Complete.dualCodeGen (Qatlib.Papers.MagicDistill24.Complete.spanG D) ∧\n    Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen D.σ)\n          (Qatlib.Papers.MagicDistill24.Complete.spanG1 D) ⊓\n        Qatlib.Papers.MagicDistill24.Complete.dualCodeGen (Qatlib.Papers.MagicDistill24.Complete.spanG D) =\n      ⊥",
+    "statement_sha256": "f01bdf84af6134939cc7f896b6376a8b7099778f67e97ce0560a40eefd6bf157"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_3_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Claim 3.2.3 (arXiv:2408.07764v2, p. 27, Eqs. (159)–(163))** for ALL `q = 2^s`:\n`X̄_a^β = X^{β g^a}` and `Z̄_a^γ = Z^{γ ĝ^a}` commute with all stabilizers, satisfy\nthe logical Pauli commutation relation `X̄_a^β Z̄_b^γ = (-1)^{tr(βγ) δ_{ab}} Z̄_b^γ X̄_a^β`,\nAND act on logical basis states `|ū⟩` as logical `X^β` and `Z^γ` on the `a`-th qudit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_3_2_3_general : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k) (a b : Fin k)\n  (β γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  (∀ w ∈ Qatlib.Papers.MagicDistill24.Complete.dualCodeGen (Qatlib.Papers.MagicDistill24.Complete.spanG D),\n      Qatlib.Papers.MagicDistill24.Complete.qXVec (β • D.G (Fin.castLE ⋯ a)) *\n          Qatlib.Papers.MagicDistill24.Complete.qZVec w =\n        Qatlib.Papers.MagicDistill24.Complete.qZVec w *\n          Qatlib.Papers.MagicDistill24.Complete.qXVec (β • D.G (Fin.castLE ⋯ a))) ∧\n    (∀ v ∈ Qatlib.Papers.MagicDistill24.Complete.spanG0 D,\n        Qatlib.Papers.MagicDistill24.Complete.qZVec (γ • Qatlib.Papers.MagicDistill24.Complete.gHatGen D a) *\n            Qatlib.Papers.MagicDistill24.Complete.qXVec v =\n          Qatlib.Papers.MagicDistill24.Complete.qXVec v *\n            Qatlib.Papers.MagicDistill24.Complete.qZVec (γ • Qatlib.Papers.MagicDistill24.Complete.gHatGen D a)) ∧\n      Qatlib.Papers.MagicDistill24.Complete.qXVec (β • D.G (Fin.castLE ⋯ a)) *\n            Qatlib.Papers.MagicDistill24.Complete.qZVec (γ • Qatlib.Papers.MagicDistill24.Complete.gHatGen D b) =\n          Qatlib.Papers.MagicDistill24.Complete.qPhaseGen\n              (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (β * γ) * if a = b then 1 else 0) •\n            (Qatlib.Papers.MagicDistill24.Complete.qZVec (γ • Qatlib.Papers.MagicDistill24.Complete.gHatGen D b) *\n              Qatlib.Papers.MagicDistill24.Complete.qXVec (β • D.G (Fin.castLE ⋯ a))) ∧\n        (∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n            (Qatlib.Papers.MagicDistill24.Complete.qXVec (β • D.G (Fin.castLE ⋯ a))).mulVec\n                (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n              Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D (Function.update u a (u a + β))) ∧\n          ∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n            (Qatlib.Papers.MagicDistill24.Complete.qZVec (γ • Qatlib.Papers.MagicDistill24.Complete.gHatGen D a)).mulVec\n                (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n              Qatlib.Papers.MagicDistill24.Complete.qPhaseGen\n                  (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (γ * u a)) •\n                Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u",
+    "statement_sha256": "c33bf2ee5c54ee095c660df141fdadae1ab74fca49ec64ee5f94fec4b503b91f"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_1_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Claim 5.1.1 (arXiv:2408.07764v2, p. 38, Eqs. (221)–(226), c013)**:\nGiven a Weil differential `ω₀` with `(ω₀) ≥ 7A + E - D''` where `deg(7A + E - D'') = g - 2`,\nthe set `𝒫₀ = {P ∈ 𝒫'' | ν_P((ω₀)) ≥ 0}` satisfies `(ω₀) ≥ 7A + E - D'' + ∑_{P ∈ 𝒫₀} P`\nand therefore `|𝒫₀| ≤ g`, leaving `N = |𝒫'' \\ 𝒫₀|` satisfying `n'' ≥ N ≥ n'' - g`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_5_1_1_complete : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P'' : Finset FF.Place),\n  (∀ P ∈ P'', FF.degPlace P = 1) →\n    ∀ (A E : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place),\n      (∀ P ∈ P'', A P = 0) →\n        (∀ P ∈ P'', E P = 0) →\n          FF.divDeg (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv P'') = ↑FF.genus - 2 →\n            ∀ (ω₀ : FF.WeilDiff),\n              (FF.diffDiv ω₀).Ge (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv P'') →\n                have P₀ := {P ∈ P'' | 0 ≤ (FF.diffDiv ω₀) P};\n                (FF.diffDiv ω₀).Ge (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv (P'' \\ P₀)) ∧\n                  P₀.card ≤ FF.genus ∧ (P'' \\ P₀).card ≤ P''.card ∧ ↑P''.card - ↑FF.genus ≤ ↑(P'' \\ P₀).card",
+    "statement_sha256": "dfdb9b2282345659970d5308650ce66bc7004cd692434e357eef1c3d646b08ec"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_2_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Claim 5.1.2 (arXiv:2408.07764v2, p. 39, Eqs. (235)–(236), c014)** with the **TRUE**\nlocal adele embedding `ι_P(X)` (value `X` at `P` and `0` elsewhere):\nfor `x₁, …, x₇ ∈ ℒ(A)`, `X = x₁⋯x₇`, `E ≥ 0`, and any place `P ∉ 𝒫`,\n`ι_P(X) ∈ A_F(7A + E - D)` (where `D = ∑_{Q ∈ 𝒫} Q`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_5_1_2_complete : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (Pset : Finset FF.Place)\n  (A E : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place),\n  E.IsPos →\n    ∀ (x₁ x₂ x₃ x₄ x₅ x₆ x₇ : FF.F),\n      x₁ ∈ FF.rrSpace A →\n        x₂ ∈ FF.rrSpace A →\n          x₃ ∈ FF.rrSpace A →\n            x₄ ∈ FF.rrSpace A →\n              x₅ ∈ FF.rrSpace A →\n                x₆ ∈ FF.rrSpace A →\n                  x₇ ∈ FF.rrSpace A →\n                    ∀ P ∉ Pset,\n                      Qatlib.Papers.MagicDistill24.Complete.InAdeleSpace FF.val\n                        (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv Pset)\n                        (Qatlib.Papers.MagicDistill24.Complete.adeleIota P (x₁ * x₂ * x₃ * x₄ * x₅ * x₆ * x₇))",
+    "statement_sha256": "c092c9b7e5306740088dd65e27e4f72ab3bdf9f489db712669bcfdc851de67ab"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_3_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Claim 5.1.3 (arXiv:2408.07764v2, p. 40, Eq. (242), c015)** for ALL `s ≥ 1` with `3 ∤ s`:\nfor every place `P_i ∈ 𝒫 = 𝒫'' \\ 𝒫₀`, the local differential value `ω_{0 P_i}(1)` is nonzero\nand admits a unique nonzero seventh root `w_i ∈ 𝔽_{2^s} \\ {0}` with `w_i^7 = ω_{0 P_i}(1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_5_1_3_complete : ∀ {s : ℕ},\n  0 < s →\n    ¬3 ∣ s →\n      ∀ (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P'' : Finset FF.Place),\n        (∀ P ∈ P'', FF.degPlace P = 1) →\n          ∀ (A E : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place),\n            (∀ P ∈ P'', A P = 0) →\n              (∀ P ∈ P'', E P = 0) →\n                ∀ (ω₀ : FF.WeilDiff),\n                  (FF.diffDiv ω₀).Ge (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv P'') →\n                    have P₀ := {P ∈ P'' | 0 ≤ (FF.diffDiv ω₀) P};\n                    ∀ P ∈ P'' \\ P₀,\n                      FF.diffApply ω₀ (Qatlib.Papers.MagicDistill24.Complete.adeleIota P 1) ≠ 0 ∧\n                        ∃! w, w ≠ 0 ∧ w ^ 7 = FF.diffApply ω₀ (Qatlib.Papers.MagicDistill24.Complete.adeleIota P 1)",
+    "statement_sha256": "043173e0a533b202c91ad3b8615d1b347706058f16c65812b5425f61baaae161"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.claim_5_2_1_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Claim 5.2.1 (arXiv:2408.07764v2, p. 42, Eqs. (252)–(255))** for ALL `q = 2^s`:\n`(m_w(C))^⊥ = m_{w⁻¹}(C^⊥)` AND `m_{w⁻¹}` preserves Hamming weight and classical distance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem claim_5_2_1_general : ∀ {s n : ℕ}\n  (C : Submodule (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s))\n  (w : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  (∀ (i : Fin n), w i ≠ 0) →\n    Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n          (Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen w) C) =\n        Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen fun i => (w i)⁻¹)\n          (Qatlib.Papers.MagicDistill24.Complete.dualCodeGen C) ∧\n      (∀ (v : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n          Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen\n              ((Qatlib.Papers.MagicDistill24.Complete.scaleMapGen fun i => (w i)⁻¹) v) =\n            Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen v) ∧\n        Qatlib.Papers.MagicDistill24.Complete.classicalDistGen\n            (Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n              (Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen w) C)) =\n          Qatlib.Papers.MagicDistill24.Complete.classicalDistGen (Qatlib.Papers.MagicDistill24.Complete.dualCodeGen C)",
+    "statement_sha256": "4876cb210bc72a781089a460b2f68b388e9619b5994877f16c23f3e5a87462fe"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.coprime_two_pow_sub_one_seven": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "`2^s - 1` is coprime to `7` whenever `3 ∤ s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem coprime_two_pow_sub_one_seven : ∀ {s : ℕ}, ¬3 ∣ s → (2 ^ s - 1).Coprime 7",
+    "statement_sha256": "2afee1adf7824515686a8c1f6e2e6c79611ad65512d45d8ae10d1e88afe0d93f"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen_eq_span_and_indep": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "The CSS codespace equals the complex span of the logical codewords `{|ū⟩}`,\nwhich are linearly independent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem cssCodespaceGen_eq_span_and_indep : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen D =\n      Submodule.span ℂ (Set.range (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D)) ∧\n    LinearIndependent ℂ (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D)",
+    "statement_sha256": "18e3ddb2bc9cd906b2934a9717eba7df2c855168c590f4aee7db81c49afea884"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.css_encodes_k_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Encoded qudit count (arXiv:2408.07764v2, §3.2, pp. 25–26, c004)** for ALL `q = 2^s`:\n`CSS(X, 𝒢₀; Z, 𝒢^⊥)` has complex dimension `(2^s)^k`, encoding exactly `k` logical\nqudits of dimension `q = 2^s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem css_encodes_k_general : ∀ {s m n k : ℕ},\n  0 < s →\n    ∀ (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n      Module.finrank ℂ ↥(Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen D) = (2 ^ s) ^ k",
+    "statement_sha256": "7d823996493eeef79cd18de67b70dad16f75efc80a9ba600bd064e71320fd163"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.divDeg_placeSumDiv": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem divDeg_placeSumDiv : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (S : Finset FF.Place),\n  (∀ P ∈ S, FF.degPlace P = 1) → FF.divDeg (Qatlib.Papers.MagicDistill24.Complete.placeSumDiv S) = ↑S.card",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem divDeg_placeSumDiv : ∀ {s : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (S : Finset FF.Place),\n  (∀ P ∈ S, FF.degPlace P = 1) → FF.divDeg (Qatlib.Papers.MagicDistill24.Complete.placeSumDiv S) = ↑S.card",
+    "statement_sha256": "00587d250e76d8e2918da52300236ac41dd71f49d0405df3fbfdee9a0e37d0dc"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.exists_standard_form_of_dual_dist_gt": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Linear-algebraic core of Section 5.2 standard-form reduction (p. 42)**:\nIf a subspace `Ctilde ≤ 𝔽_{2^s}^{k + n}` has dual distance `> k` (every nonzero\n`y ∈ Ctilde^⊥` has Hamming weight `> k`), then the projection `π₁ : Ctilde → 𝔽_{2^s}^k`\nonto the first `k` coordinates is **surjective**, so `Ctilde` admits a standard-form\nbasis `[[I_k, G₁], [0, G₀]]` with `m' = dim(Ctilde) - k` rows in `G₀`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem exists_standard_form_of_dual_dist_gt : ∀ {s k n : ℕ}\n  (Ctilde :\n    Submodule (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n      (Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s)),\n  (∀ (y : Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      (∀ x ∈ Ctilde, ∑ i, x i * y i = 0) → y ≠ 0 → k < {i | y i ≠ 0}.card) →\n    have m := Module.finrank (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ↥Ctilde;\n    k ≤ m ∧\n      ∃ G₁ G₀,\n        Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) =\n            Ctilde ∧\n          (LinearIndependent (Qatlib.Papers.MagicDistill24.Complete.GF2 s) fun i => G₀ i) ∧\n            ↑(Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀) = {z | Sum.elim 0 z ∈ Ctilde}",
+    "statement_sha256": "6d80ccfee4e5cf1c1c480fb7a5c0b969f6c10081686e2b9b37789604ede59f97"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.expIpi_eq_qPhaseGen": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`exp(iπ * (b.val : ℝ)) = qPhaseGen b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem expIpi_eq_qPhaseGen : ∀ (b : ZMod 2), Complex.exp (Complex.I * ↑Real.pi * ↑↑b.val) = Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b",
+    "statement_sha256": "ab1f6c603bc61a85443f4b26ddaf5cb6b76fa5acdcb4ba0bb6835281bc47c28c"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.f10Poly_irreducible": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/ExplicitF1024Basis.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.ExplicitF1024Basis",
+    "note": "**`X^{10} + X^3 + 1` is irreducible over `𝔽₂`**.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem f10Poly_irreducible : Irreducible Qatlib.Papers.MagicDistill24.Complete.f10Poly",
+    "statement_sha256": "8283d418ab097bd9b30624aae634b921873b50ba1725c804f501a55a609bd5c8"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.f10Poly_monic_and_deg": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/ExplicitF1024Basis.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.ExplicitF1024Basis",
+    "note": "`f10Poly` is monic of degree `10`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem f10Poly_monic_and_deg : Qatlib.Papers.MagicDistill24.Complete.f10Poly.Monic ∧ Qatlib.Papers.MagicDistill24.Complete.f10Poly.natDegree = 10",
+    "statement_sha256": "f22187a8fbe8da9bab22f869c1dd648ac868e2b0d9af6999f3c5d88c2aeb426b"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Example 5.3.1 (arXiv:2408.07764v2, pp. 46–47, Eqs. (287)–(296))**:\nVerification of the Garcia–Stichtenoth [47] tower formulas at `q = 2^{10}` (`l = 32`):\nfor EVERY `i ≥ 3`, the genus `g_i` satisfies `g_i ≥ 24` AND the rational-place lower\nbound `N_i^{(1)} ≥ (32^2 - 1) · 32^{i-1} + 2 · 32` strictly exceeds `31 g_i` (hence\nexceeds `⌊123 g_i / 4⌋`), satisfying all Section 5.3 hypotheses for every `i ≥ 3`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c012"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem garcia_stichtenoth_l32_params : ∀ (i : ℕ),\n  3 ≤ i →\n    have g :=\n      if i % 2 = 1 then 33 * 32 ^ (i - 1) - 34 * 32 ^ ((i - 1) / 2) + 1\n      else 33 * 32 ^ (i - 1) - 561 * 32 ^ (i / 2 - 1) + 1;\n    have N1 := 1023 * 32 ^ (i - 1) + 64;\n    24 ≤ g ∧ 31 * g < N1 ∧ 123 * g / 4 ≤ N1",
+    "statement_sha256": "0162b4fe63f6d4dbdfe9a2a442cfdb8dbeea314fa59f6a1ebca3bc315fde62d0"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_fibers_half": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Half of `𝔽_{2^s}` has trace `0` and the other half has trace `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2Trace_fibers_half : ∀ (s : ℕ),\n  0 < s →\n    {γ | Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ = 0}.card = 2 ^ s / 2 ∧\n      {γ | Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ = 1}.card = 2 ^ s / 2",
+    "statement_sha256": "5f423034f730ab159e1898d56b398ad088499a9708cb841b31269e82cd8599c9"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_pair_nondegenerate": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Nondegeneracy of the trace pairing `(x, y) ↦ tr(x * y)` on `GF2 s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2Trace_pair_nondegenerate : ∀ {s : ℕ} (x : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  (∀ (y : Qatlib.Papers.MagicDistill24.Complete.GF2 s), Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (x * y) = 0) →\n    x = 0",
+    "statement_sha256": "a23e7186814047b6c8f1756ff8760e8719e347a288d5cef95011762c5c5ec4a3"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_sq": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Frobenius invariance `tr(γ²) = tr(γ)` on `GF2 s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2Trace_sq : ∀ {s : ℕ} (γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (γ ^ 2) = Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ",
+    "statement_sha256": "c6b9ab0458b3c1897270765574150561f0ddd96d3dfa1c8344459e01fde16bab"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_surjective": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Surjectivity of `tr : 𝔽_{2^s} → 𝔽₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2Trace_surjective : ∀ (s : ℕ), Function.Surjective (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s)",
+    "statement_sha256": "6368d4909343dac94c7476f52a65872ae46603294f04dfbd33ad5594b8abe7d7"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2_add_self": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Characteristic-2 identity `x + x = 0` in `GF2 s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2_add_self : ∀ {s : ℕ} (x : Qatlib.Papers.MagicDistill24.Complete.GF2 s), x + x = 0",
+    "statement_sha256": "51cb44bd4795f465e1ec7e088434d2e485262872f1d19885d4733d5c62f9274e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2_pow_card": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Characteristic-2 Frobenius `x^(2^s) = x` on `GF2 s` for `s ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2_pow_card : ∀ {s : ℕ}, 0 < s → ∀ (x : Qatlib.Papers.MagicDistill24.Complete.GF2 s), x ^ 2 ^ s = x",
+    "statement_sha256": "7248d6e0f72ca82aa2552001d0871672eed3df7cd04f6a66c6719756e535e50e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.gf2_sub_eq_add": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Characteristic-2 subtraction equals addition in `GF2 s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem gf2_sub_eq_add : ∀ {s : ℕ} (x y : Qatlib.Papers.MagicDistill24.Complete.GF2 s), x - y = x + y",
+    "statement_sha256": "84adfdc061c80159de35bfe54de73924e58967f7870d27874a892bdfc46b7185"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen_scaleMap": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "Componentwise scaling by a nowhere-zero vector preserves Hamming weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem hammingWeightGen_scaleMap : ∀ {s n : ℕ} {w : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s},\n  (∀ (i : Fin n), w i ≠ 0) →\n    ∀ (v : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen ((Qatlib.Papers.MagicDistill24.Complete.scaleMapGen w) v) =\n        Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen v",
+    "statement_sha256": "b2b7f2416769d76ca74213dd8faa301f699141ac9ed859a5779a64ce36127c5e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.instFactIrreduciblePolynomialZModOfNatNatF10Poly": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/ExplicitF1024Basis.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.ExplicitF1024Basis",
+    "note": "theorem instFactIrreduciblePolynomialZModOfNatNatF10Poly : Fact (Irreducible Qatlib.Papers.MagicDistill24.Complete.f10Poly)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem instFactIrreduciblePolynomialZModOfNatNatF10Poly : Fact (Irreducible Qatlib.Papers.MagicDistill24.Complete.f10Poly)",
+    "statement_sha256": "fcfbb52954e944a2e223afe0966ee79e49220c3398f358024a50b03ec4276b44"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_3_1_1_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "**Lemma 3.1.1 (arXiv:2408.07764v2, pp. 22–24, Eqs. (120), (139)–(141))**:\nfor EVERY `s ≥ 5` (`q = 2^s`), the diagonal gate `U_1^{(7)}` is unitary, lies in\nthe third level of the qudit Clifford hierarchy, and is non-Clifford.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_3_1_1_general : ∀ (s : ℕ),\n  5 ≤ s →\n    Qatlib.Papers.MagicDistill24.Complete.InQuditThirdLevelGen (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) ∧\n      ¬Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)",
+    "statement_sha256": "b85a7fd72a27adc5be59fe09d25836c9801987492c74bb7c499ff22375a6671e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_1_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Lemma 3.2.1 (arXiv:2408.07764v2, p. 25, Eqs. (143)–(145))** for ALL `q = 2^s`:\n1. the `k` rows of `G₁` are linearly independent over `𝔽_q`; and\n2. `𝒢₀ ∩ 𝒢₁ = {0}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_3_2_1_general : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  (LinearIndependent (Qatlib.Papers.MagicDistill24.Complete.GF2 s) fun a => D.G (Fin.castLE ⋯ a)) ∧\n    Qatlib.Papers.MagicDistill24.Complete.spanG1 D ⊓ Qatlib.Papers.MagicDistill24.Complete.spanG0 D = ⊥",
+    "statement_sha256": "ae83f97c722135ec80a5118d2c63a31ed0b3f31da4da1d4ac3c1b2d6a2f5c280"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Lemma 3.2.2 (arXiv:2408.07764v2, pp. 27–28, Eqs. (164)–(175), c008)** for ALL `s ≥ 1`:\n1. On every encoded computational basis state `|ū⟩`, `(U_1^{(7)})^{⊗n} |ū⟩ = exp(iπ tr(∑_a u_a^7)) |ū⟩`.\n2. Consequently, on EVERY code state `ψ = ∑_u c_u |ū⟩ ∈ CSS(X, 𝒢₀; Z, 𝒢^⊥)`,\n   `(U_1^{(7)})^{⊗n}` acts identically to the encoded transversal gate `(U_1^{(7)})^{⊗k}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_3_2_2_general : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k),\n  (∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      (Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor s n).mulVec\n          (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n        Complex.exp (Complex.I * ↑Real.pi * ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (∑ a, u a ^ 7)).val) •\n          Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) ∧\n    ∀ (c : (Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s) → ℂ),\n      (Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor s n).mulVec\n          (∑ u, c u • Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n        ∑ u,\n          (c u *\n              ∏ a,\n                Complex.exp\n                  (Complex.I * ↑Real.pi * ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (u a ^ 7)).val)) •\n            Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u",
+    "statement_sha256": "2e2a45f96b35ed81bf86dfbe6f32388ace5346fc91e946bdb774db8f4377120d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_5_2_1_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Lemma 5.2.1 (arXiv:2408.07764v2, pp. 43–44, Eqs. (263)–(266), c017)**:\nLet `P : Fin k ⊕ Fin n → Place` be pairwise distinct rational places disjoint from\n`supp(A)`, with `C = C_L(∑ P_i, A)`, `C̃ = m_w(C)` (`w_i ≠ 0`), and `G̃ = [[I_k, G₁], [0, G₀]]`\na standard-form generator matrix of `C̃` (where `G₀` has linearly independent rows).\nThen `G₀` is a generator matrix of `m̃_w(C_short)` where\n`C_short = C_L(P_{k+1} + … + P_N, A - P₁ - … - P_k)`, and `G₀` has exact row rank\n`m - k = l(A - P₁ - … - P_k) = deg(A) - k + 1 - g`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_5_2_1_complete : ∀ {s k m' n : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : Fin k ⊕ Fin n → FF.Place),\n  Function.Injective P →\n    (∀ (i : Fin k ⊕ Fin n), FF.degPlace (P i) = 1) →\n      ∀ (A : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place),\n        (∀ (i : Fin k ⊕ Fin n), A (P i) = 0) →\n          FF.divDeg A < ↑(k + n) →\n            2 * ↑FF.genus - 1 ≤ FF.divDeg A - ↑k →\n              ∀ (w : Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                (∀ (i : Fin k ⊕ Fin n), w i ≠ 0) →\n                  ∀ (_G₁ : Matrix (Fin k) (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s))\n                    (G₀ : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)),\n                    (LinearIndependent (Qatlib.Papers.MagicDistill24.Complete.GF2 s) fun i => G₀ i) →\n                      ↑(Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀) =\n                          {z |\n                            Sum.elim 0 z ∈\n                              Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                                {v | ∃ x ∈ FF.rrSpace A, v = fun idx => w idx * FF.eval (P idx) x}} →\n                        have Pleft := Finset.image (fun a => P (Sum.inl a)) Finset.univ;\n                        have Ashort := A - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv Pleft;\n                        have Cshort :=\n                          Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                            {v | ∃ x ∈ FF.rrSpace Ashort, v = fun i => FF.eval (P (Sum.inr i)) x};\n                        Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                            Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen fun i => w (Sum.inr i))\n                              Cshort ∧\n                          ↑m' = FF.divDeg A - ↑k + 1 - ↑FF.genus",
+    "statement_sha256": "b27f5262afa9ba840e3be93833c62f01ef102e8c8045ddd45d8419a5c1c9e124"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_gf2": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Specialization of Lemma A.0.1 to `Fin m → GF2 s` for any `s ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_A_0_1_gf2 : ∀ (s m : ℕ) (y : Fin m → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  (∑ a, y a) ^ 7 =\n    ∑ a, y a ^ 7 + ∑ a, ∑ b ∈ Finset.univ.erase a, (y a ^ 6 * y b + y a ^ 5 * y b ^ 2 + y a ^ 4 * y b ^ 3) +\n      ∑ a, ∑ b ∈ Finset.univ.erase a, ∑ c ∈ (Finset.univ.erase a).erase b, y a ^ 4 * y b ^ 2 * y c",
+    "statement_sha256": "5de0bf86d8c4e3f21990373fe9b7718d352f503ef0fe3d3c9a6b353327e66b09"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_multinomial_seventh": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "**Lemma A.0.1 (arXiv:2408.07764v2, pp. 53–54, Eq. (307))**: for any finite\nindex set `S` and elements `y_a` in a commutative ring of characteristic 2\n(in particular `𝔽_{2^s}`),\n`(∑_a y_a)^7 = ∑_a y_a^7 + ∑_{a ≠ b} (y_a^6 y_b + y_a^5 y_b^2 + y_a^4 y_b^3)\n  + ∑_{a,b,c pairwise distinct} y_a^4 y_b^2 y_c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem lemma_A_0_1_multinomial_seventh : ∀ {R : Type u_1} [inst : CommRing R] [CharP R 2] {ι : Type u_2} [inst_2 : DecidableEq ι] (S : Finset ι) (y : ι → R),\n  (∑ a ∈ S, y a) ^ 7 =\n    ∑ a ∈ S, y a ^ 7 + ∑ a ∈ S, ∑ b ∈ S.erase a, (y a ^ 6 * y b + y a ^ 5 * y b ^ 2 + y a ^ 4 * y b ^ 3) +\n      ∑ a ∈ S, ∑ b ∈ S.erase a, ∑ c ∈ (S.erase a).erase b, y a ^ 4 * y b ^ 2 * y c",
+    "statement_sha256": "949313e3ebb643b1bdeea904768d95b319fa764c63e4acf3e9cf99c57de0fbc1"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/EndToEndDistillation.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.EndToEndDistillation",
+    "note": "**Section 6 Noise Pushforward Lemma (p. 48)**:\nIf `pp` is a local stochastic fault distribution on `ζ = C · n` `|CCZ⟩` states at\nphysical error rate `p_ph ≥ 0` (`1 ≤ C`), then the induced qudit-level fault\ndistribution `blockFaultDist C n pp` on `n` qudits is a local stochastic fault\ndistribution at error rate `C · p_ph`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c018"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem localStochastic_block_pushforward : ∀ {C n : ℕ},\n  1 ≤ C →\n    ∀ {pPh : ℝ},\n      0 ≤ pPh →\n        ∀ (pp : Finset (Fin (C * n)) → ℝ),\n          Qatlib.Papers.MagicDistill24.AnalysisLayer.LocalStochasticNoise pp pPh →\n            Qatlib.Papers.MagicDistill24.AnalysisLayer.LocalStochasticNoise\n              (Qatlib.Papers.MagicDistill24.Complete.blockFaultDist C n pp) (↑C * pPh)",
+    "statement_sha256": "9e5692d9c4f53c461f0d0403e48a1a09f8dac136b1a8f77733e3e64bfa2b2414"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.mem_dualCodeGen_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "Membership characterization for `dualCodeGen`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem mem_dualCodeGen_iff : ∀ {s n : ℕ}\n  (S : Submodule (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s))\n  (y : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  y ∈ Qatlib.Papers.MagicDistill24.Complete.dualCodeGen S ↔ ∀ x ∈ S, ∑ i, x i * y i = 0",
+    "statement_sha256": "2de9c66eae232d9a58d40b7efad95afdf3f8da93410fc640bc4a1115ad43620b"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_clifford": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "A `multiCZFamilyProd` of gates with `|f a| ≤ 2` (`I, Z, CZ`) is Clifford.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZFamilyProd_clifford : ∀ {α : Type u_1} [DecidableEq α] {s : ℕ} (𝒢 : Finset α) (f : α → Finset (Fin s)),\n  (∀ a ∈ 𝒢, (f a).card ≤ 2) →\n    Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford (Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd 𝒢 f)",
+    "statement_sha256": "0b9cfb5da1affc3f944a0df9a1081ba4c763713f099c07efb32e126cf4f76817"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_empty": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "theorem multiCZFamilyProd_empty : ∀ {α : Type u_1} {s : ℕ} (f : α → Finset (Fin s)), Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd ∅ f = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZFamilyProd_empty : ∀ {α : Type u_1} {s : ℕ} (f : α → Finset (Fin s)), Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd ∅ f = 1",
+    "statement_sha256": "73566fe36afa2f34aad55fdb93ca0dd40b1a9ccd3bdd6d3c4a6495fa1e1a107c"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_eq_list_prod": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "`multiCZFamilyProd` equals the explicit ordered matrix product `(L.map (multiCZ ∘ f)).prod`\nfor EVERY duplicate-free ordering `L` of `𝒢`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZFamilyProd_eq_list_prod : ∀ {α : Type u_1} [inst : DecidableEq α] {s : ℕ} (L : List α),\n  L.Nodup →\n    ∀ (f : α → Finset (Fin s)),\n      Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd L.toFinset f =\n        (List.map (fun a => Qatlib.Papers.MagicDistill24.Complete.multiCZ (f a)) L).prod",
+    "statement_sha256": "5658000bde4cb915a1a9e3b7c245c596eb450924de5337c150edb32e110cbbb9"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_insert": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "theorem multiCZFamilyProd_insert : ∀ {α : Type u_1} [inst : DecidableEq α] {s : ℕ} (a : α) (𝒢 : Finset α),\n  a ∉ 𝒢 →\n    ∀ (f : α → Finset (Fin s)),\n      Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd (insert a 𝒢) f =\n        Qatlib.Papers.MagicDistill24.Complete.multiCZ (f a) *\n          Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd 𝒢 f",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZFamilyProd_insert : ∀ {α : Type u_1} [inst : DecidableEq α] {s : ℕ} (a : α) (𝒢 : Finset α),\n  a ∉ 𝒢 →\n    ∀ (f : α → Finset (Fin s)),\n      Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd (insert a 𝒢) f =\n        Qatlib.Papers.MagicDistill24.Complete.multiCZ (f a) *\n          Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd 𝒢 f",
+    "statement_sha256": "9b9d6bea04b24d465d2d5c6642050716d9fbb48d22ee663cc55c51bcbfca46dd"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZProd_eq_list_prod": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "theorem multiCZProd_eq_list_prod : ∀ {s : ℕ} (L : List (Finset (Fin s))),\n  L.Nodup →\n    Qatlib.Papers.MagicDistill24.Complete.multiCZProd L.toFinset =\n      (List.map Qatlib.Papers.MagicDistill24.Complete.multiCZ L).prod",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZProd_eq_list_prod : ∀ {s : ℕ} (L : List (Finset (Fin s))),\n  L.Nodup →\n    Qatlib.Papers.MagicDistill24.Complete.multiCZProd L.toFinset =\n      (List.map Qatlib.Papers.MagicDistill24.Complete.multiCZ L).prod",
+    "statement_sha256": "80a240a62be8dd7136d6f9f84ed26188a65e68c490633173eb2aef6ab8ad4df7"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZ_basic": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "Every `multiCZ` gate is diagonal, Hermitian, unitary, and involutive (`(C^k Z)^2 = 1`),\nand any two `multiCZ` gates commute.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZ_basic : ∀ {s : ℕ} (S T : Finset (Fin s)),\n  Qatlib.Papers.MagicDistill24.Complete.multiCZ S * Qatlib.Papers.MagicDistill24.Complete.multiCZ T =\n      Qatlib.Papers.MagicDistill24.Complete.multiCZ T * Qatlib.Papers.MagicDistill24.Complete.multiCZ S ∧\n    Qatlib.Papers.MagicDistill24.Complete.multiCZ S * Qatlib.Papers.MagicDistill24.Complete.multiCZ S = 1 ∧\n      Qatlib.Papers.MagicDistill24.Complete.IsUnitaryMat (Qatlib.Papers.MagicDistill24.Complete.multiCZ S)",
+    "statement_sha256": "b33d694ed48f23ddc73e1e277a9214e1ba7a0b08b412194cced42c5fb2538b85"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.multiCZ_clifford_of_card_le_two": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "Every `multiCZ S` with `|S| ≤ 2` (`I, Z_i, CZ_{i,j}`) is an `s`-qubit Clifford gate!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem multiCZ_clifford_of_card_le_two : ∀ {s : ℕ} {S : Finset (Fin s)},\n  S.card ≤ 2 → Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford (Qatlib.Papers.MagicDistill24.Complete.multiCZ S)",
+    "statement_sha256": "63a844ca04ea5ed72094ae51b51172286f8298671a25e5b36b47c898f84ac3f2"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.placeSumDiv_apply": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "theorem placeSumDiv_apply : ∀ {Place : Type u_1} [inst : DecidableEq Place] (S : Finset Place) (Q : Place),\n  (Qatlib.Papers.MagicDistill24.Complete.placeSumDiv S) Q = if Q ∈ S then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem placeSumDiv_apply : ∀ {Place : Type u_1} [inst : DecidableEq Place] (S : Finset Place) (Q : Place),\n  (Qatlib.Papers.MagicDistill24.Complete.placeSumDiv S) Q = if Q ∈ S then 1 else 0",
+    "statement_sha256": "4d8f86393c2498c7d321661bffa4a7a3378308f15a32820fa9345e8d8fea290d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.prod_subsetBits": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "`∏_{i ∈ S} (1_T)_i = 1` iff `S ⊆ T`, else `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem prod_subsetBits : ∀ {s : ℕ} (S T : Finset (Fin s)), ∏ i ∈ S, Qatlib.Papers.MagicDistill24.Complete.subsetBits T i = if S ⊆ T then 1 else 0",
+    "statement_sha256": "28ad9054ad3e9cb1b1c899b86ac57928ed2bd36f27726af15bcb7315edbdb068"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.proposition_2_1_1_general": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "**Proposition 2.1.1 (arXiv:2408.07764v2, p. 9, Eqs. (15)–(16))** for every\nprime-power field `𝔽_{2^s}` (`s ≥ 1`): `𝔽₂`-linearity of `tr`, exact half-and-half\ntrace fibers (`0` and `1`), and Frobenius invariance `tr(γ²) = tr(γ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem proposition_2_1_1_general : ∀ (s : ℕ),\n  0 < s →\n    (∀ (a : ZMod 2) (γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n        Qatlib.Papers.MagicDistill24.Complete.gf2Trace s\n            ((algebraMap (ZMod 2) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)) a * γ) =\n          a * Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ) ∧\n      (∀ (γ₁ γ₂ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n          Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (γ₁ + γ₂) =\n            Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ₁ + Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ₂) ∧\n        ({γ | Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ = 0}.card = 2 ^ s / 2 ∧\n            {γ | Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ = 1}.card = 2 ^ s / 2) ∧\n          ∀ (γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n            Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (γ ^ 2) =\n              Qatlib.Papers.MagicDistill24.Complete.gf2Trace s γ",
+    "statement_sha256": "0b98aff4de7979ef47be5465a824800293152585f8a82fe8a15b844f6ddf22aa"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.puncture_triorthogonal_eq_259_260": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "**Section 5.2 Puncturing Theorem (arXiv:2408.07764v2, pp. 42–43, Eqs. (259)–(260), c009)**:\nExplicit theorem-form statement of triorthogonality after puncturing: for ANY `q = 2^s`,\nsetting `σ_i = w_{k+i}^5 ≠ 0` and `τ_a = w_a^5 ≠ 0`, the punctured matrix `G = puncturedMatrix G₁ G₀`\nsatisfies Eqs. (259) and (260) and yields a valid `TriorthogonalMatrix`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem puncture_triorthogonal_eq_259_260 : ∀ {s k m' n : ℕ} (G₁ : Matrix (Fin k) (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s))\n  (G₀ : Matrix (Fin m') (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s))\n  (w : Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s) (hw : ∀ (j : Fin k ⊕ Fin n), w j ≠ 0)\n  (h7 :\n    ∀ (y₁ y₂ y₃ y₄ y₅ y₆ y₇ : Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      y₁ ∈\n          Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n        y₂ ∈\n            Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n              (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n          y₃ ∈\n              Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n                (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n            y₄ ∈\n                Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n                  (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n              y₅ ∈\n                  Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n                    (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n                y₆ ∈\n                    Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n                      (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n                  y₇ ∈\n                      Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n                        (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n                    ∑ i, y₁ i * y₂ i * y₃ i * y₄ i * y₅ i * y₆ i * y₇ i = 0)\n  (h5 :\n    ∀ (y₁ y₂ : Fin k ⊕ Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      y₁ ∈\n          Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n        y₂ ∈\n            Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen\n              (Qatlib.Papers.MagicDistill24.Complete.stdGenMatrix G₁ G₀) →\n          ∑ i, w i ^ 5 * y₁ i * y₂ i = 0),\n  have D := Qatlib.Papers.MagicDistill24.Complete.puncture_triorthogonal_general G₁ G₀ w hw h7 h5;\n  (∀ (i : Fin n), D.σ i ≠ 0) ∧\n    (∀ (a : Fin k), D.τ a ≠ 0) ∧\n      (∀ (a b c : Fin (k + m')),\n          ∑ i, D.G a i ^ 4 * D.G b i ^ 2 * D.G c i = if ↑a = ↑b ∧ ↑b = ↑c ∧ ↑a < k then 1 else 0) ∧\n        ∀ (a b : Fin (k + m')), ∑ i, D.σ i * D.G a i * D.G b i = if h : ↑a = ↑b ∧ ↑a < k then D.τ ⟨↑a, ⋯⟩ else 0",
+    "statement_sha256": "29c7c067948fdd86bb2aa0a08189e1fd0ecd7edcef61f44af1a237d6325476a1"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qDiagGate_hermitian_and_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "Every diagonal gate `U_β^{(r)}` is Hermitian and unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qDiagGate_hermitian_and_unitary : ∀ {s : ℕ} (β : Qatlib.Papers.MagicDistill24.Complete.GF2 s) (r : ℕ),\n  (Qatlib.Papers.MagicDistill24.Complete.qDiagGate β r).conjTranspose =\n      Qatlib.Papers.MagicDistill24.Complete.qDiagGate β r ∧\n    Qatlib.Papers.MagicDistill24.Complete.IsUnitaryMat (Qatlib.Papers.MagicDistill24.Complete.qDiagGate β r)",
+    "statement_sha256": "fa32669c849b49613c60f402de2c16841d354a3f8599c5c0bdb715f147f47ae4"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_add": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen` is a homomorphism from `(ZMod 2, +)` to `(ℂ, *)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_add : ∀ (a b : ZMod 2),\n  Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (a + b) =\n    Qatlib.Papers.MagicDistill24.Complete.qPhaseGen a * Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b",
+    "statement_sha256": "0cd42431bd0755aab4f58b8e60df68c8dcd5bf16a5947881ef8231ce70e2d307"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_conj": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen b` is real (fixed by `star`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_conj : ∀ (b : ZMod 2),\n  star (Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b) = Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b",
+    "statement_sha256": "6948d8d1594703568a6ca6f3653e18a937335ef02ad3f116f6ab845c6da51785"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_eq_I_pow": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen b = I^(2 * b.val)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_eq_I_pow : ∀ (b : ZMod 2), Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b = Complex.I ^ (2 * b.val)",
+    "statement_sha256": "80e67a4452f8e4ffc8ceab9cfaf07e3d88061ae78099e7a4c86b1fcb72e87776"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_inj": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen` is injective.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_inj : ∀ {a b : ZMod 2},\n  Qatlib.Papers.MagicDistill24.Complete.qPhaseGen a = Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b → a = b",
+    "statement_sha256": "ef2983251a85cacc76b09c7da3f7c48b5137fc291dd64d3285f176ce68b46c34"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_mul_self": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen b * qPhaseGen b = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_mul_self : ∀ (b : ZMod 2),\n  Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b * Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b = 1",
+    "statement_sha256": "699e49e0a4087fd641ca8526369760d78a96189598b19d3e4d5598f268a727f4"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_ne_zero": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen b ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_ne_zero : ∀ (b : ZMod 2), Qatlib.Papers.MagicDistill24.Complete.qPhaseGen b ≠ 0",
+    "statement_sha256": "9a9b2de6ec231c5dfec584a5c8818020188bc5bc5add1435e3894fefbb8e6b9f"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_one": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen 1 = -1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_one : Qatlib.Papers.MagicDistill24.Complete.qPhaseGen 1 = -1",
+    "statement_sha256": "3a9e255ff10f7e49c88bd9b1d913aca258d41857ed6449ffe0408615ca0a0c78"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_zero": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`qPhaseGen 0 = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qPhaseGen_zero : Qatlib.Papers.MagicDistill24.Complete.qPhaseGen 0 = 1",
+    "statement_sha256": "b261b741b7b4c3e7b0498324ae457c382db7291c45e70562c19446a3c3547985"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_in_third_level": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`U_1^{(7)}` lies in the third level of the Clifford hierarchy for every `s ≥ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qU1Seventh_in_third_level : ∀ {s : ℕ},\n  2 ≤ s →\n    Qatlib.Papers.MagicDistill24.Complete.InQuditThirdLevelGen (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)",
+    "statement_sha256": "5400fb46cf4216b2b9d864de8fb67617aa40d5b834dbf20034863021420186e9"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_not_clifford": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`U_1^{(7)}` is NOT Clifford for every `s ≥ 5`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qU1Seventh_not_clifford : ∀ {s : ℕ},\n  5 ≤ s → ¬Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)",
+    "statement_sha256": "d948121ad29a9a1dfde50313000afd52862ce0b00213106ff55fdd090d1ac8a8"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QuditHierarchyGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QuditHierarchyGeneral",
+    "note": "`U_1^{(7)}` is unitary for all `s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qU1Seventh_unitary : ∀ (s : ℕ), Qatlib.Papers.MagicDistill24.Complete.IsUnitaryMat (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)",
+    "statement_sha256": "7cbab66b1ba4b44d7a776a09329849cf1cfc27a088fe2ac642c2a5790bff7c97"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qXVec_qZVec_comm": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/TriorthogonalGeneral.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.TriorthogonalGeneral",
+    "note": "Commutation relation `X^v Z^w = (-1)^{tr(v·w)} Z^w X^v` over `𝔽_{2^s}` (Eq. (59)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qXVec_qZVec_comm : ∀ {s n : ℕ} (v w : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n  Qatlib.Papers.MagicDistill24.Complete.qXVec v * Qatlib.Papers.MagicDistill24.Complete.qZVec w =\n    Qatlib.Papers.MagicDistill24.Complete.qPhaseGen\n        (∑ i, Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (v i * w i)) •\n      (Qatlib.Papers.MagicDistill24.Complete.qZVec w * Qatlib.Papers.MagicDistill24.Complete.qXVec v)",
+    "statement_sha256": "3de77eb7c29c7d6035919e719d211452edc3ff1bc9a86a3e11a679798b7088e3"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qubitClifford_mul": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "A product of Clifford unitaries is Clifford.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem qubitClifford_mul : ∀ {s : ℕ}\n  {U V :\n    Matrix (Qatlib.Papers.MagicDistill24.Complete.QubitBits s) (Qatlib.Papers.MagicDistill24.Complete.QubitBits s) ℂ},\n  Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford U →\n    Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford V →\n      Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford (U * V)",
+    "statement_sha256": "4876cd1802fb0a1131d9eea345a52c3350ef93f0c479c26a491f7979e028fc0b"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qubitClifford_one": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "The identity matrix is an `s`-qubit Clifford.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem qubitClifford_one : ∀ (s : ℕ), Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford 1",
+    "statement_sha256": "e72447282a3bd392617ff6ba160fcef7eda69f02f5b8c3c9cc52d8dc441b67af"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qubit_transversal_gate_eq_195": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.3, Eq. (195)**: Transversal qubit gate action on `n` blocks of `s` qubits:\n`θ(U)^{⊗n} |b_1…b_k⟩ = θ(U)^{⊗k} |b_1…b_k⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qubit_transversal_gate_eq_195 : ∀ {s m n k : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s)\n      (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k)\n      (b : Fin k → Qatlib.Papers.MagicDistill24.Complete.QubitBits s),\n      have u := fun a => B.fromBits (b a);\n      have cwQubit := fun x => Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u fun i => B.fromBits (x i);\n      have thetaUTensor :=\n        Matrix.diagonal fun x =>\n          ∏ i,\n            Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) (x i)\n              (x i);\n      thetaUTensor.mulVec cwQubit =\n        (∏ a,\n            Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) (b a)\n              (b a)) •\n          cwQubit",
+    "statement_sha256": "25b3cb26151a345c8aa49f0b184f4f5f421b4b0ded4e42181d1548dfc56fd23f"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.qudit_gate_teleportation": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.3 Qudit Gate Teleportation (Eq. (190), exact with global phase for arbitrary `Z^δ` error)**:\nStarting from `(Z^δ |M⟩) ⊗ |ψ⟩`, applying `SUM`, measuring outcome `β`, and applying\nthe Clifford gate `U_1^{(7)} X^β U_1^{(7)}` outputs `(-1)^{tr(δβ)} · Z^δ U_1^{(7)} |ψ⟩`\n(exactly `U_1^{(7)} |ψ⟩` when `δ = 0`, and purely a `Z^δ` error up to global sign\nfor any `Z^δ` error on `|M⟩`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem qudit_gate_teleportation : ∀ {s : ℕ},\n  2 ≤ s →\n    ∀ (δ β : Qatlib.Papers.MagicDistill24.Complete.GF2 s) (ψ : Qatlib.Papers.MagicDistill24.Complete.GF2 s → ℂ),\n      have U := Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s;\n      have Mnoisy := fun γ =>\n        Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (δ * γ)) *\n          U γ γ;\n      have init := fun p => Mnoisy p.1 * ψ p.2;\n      have afterSUM := (Qatlib.Papers.MagicDistill24.Complete.quditSUM s).mulVec init;\n      have postMeas := fun γ => afterSUM (γ, β);\n      have corr := U * Qatlib.Papers.MagicDistill24.Complete.qX β * U;\n      Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen corr ∧\n        corr.mulVec postMeas =\n          Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (δ * β)) •\n            (Qatlib.Papers.MagicDistill24.Complete.qZ δ).mulVec (U.mulVec ψ)",
+    "statement_sha256": "d085c600c0e73ea2e2781e77751294d38ce2ca92ca74d2be6fa5fd114b8d50d7"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.reverse_conversion_four_step": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.4 Four-Step Reverse Conversion `|U_s⟩ → |CCZ⟩` (p. 36)**:\nGiven ANY `s`-qubit magic state `|U_s⟩ = (∏_{S ∈ ℱ} multiCZ S) |+⟩^{⊗s}` where\nevery `S ∈ ℱ` has `1 ≤ |S| ≤ 3` and some triple `T = {a, b, c} ∈ ℱ` (`a, b, c`\ndistinct), measuring the remaining `s - 3` qubits outside `T` in the `Z`-basis\nwith ANY outcome `m : Fin s → ZMod 2` (read on `i ∉ T`) and applying the exact\n4-step Clifford correction (Steps 1–4 on p. 36 — products of `Z` and `CZ` on `T`)\nproduces the EXACT state `± |CCZ⟩` on the three qubits `{a, b, c}` for ALL\nmeasurement outcomes `m`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem reverse_conversion_four_step : ∀ {s : ℕ} (ℱ : Finset (Finset (Fin s))),\n  (∀ S ∈ ℱ, 1 ≤ S.card ∧ S.card ≤ 3) →\n    ∀ (a b c : Fin s),\n      a ≠ b →\n        a ≠ c →\n          b ≠ c →\n            {a, b, c} ∈ ℱ →\n              ∀ (m : Qatlib.Papers.MagicDistill24.Complete.QubitBits s),\n                have T := {a, b, c};\n                have corrSubsets := {S ∈ ℱ.erase T | (S ∩ T).Nonempty ∧ ∏ j ∈ S \\ T, m j = 1};\n                have corrGate :=\n                  have idx := ![a, b, c];\n                  Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd corrSubsets fun S => {r | idx r ∈ S};\n                have embed := fun x i => if i = a then x 0 else if i = b then x 1 else if i = c then x 2 else m i;\n                have postState := fun x =>\n                  Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (∑ S ∈ ℱ, ∏ i ∈ S, embed x i) * (1 / ↑√8);\n                Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford corrGate ∧\n                  ∃ globalSign,\n                    corrGate.mulVec postState =\n                      Qatlib.Papers.MagicDistill24.Complete.qPhaseGen globalSign •\n                        Qatlib.Papers.MagicDistill24.Complete.cczState",
+    "statement_sha256": "9d4d0aa6a77d39c361fb63fa157f4575aa3b93b3b4393ee6c0fe01ef5dbbf4f6"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.scaled_ag_code_sevenfold_and_pair": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Equation (241) & (245)–(246)**: From Claim 5.1.2, Prop. 2.3.5, Prop. 5.1.1, and\nClaim 5.1.3, the scaled AG code `C̃ = m_w(C_L(D, A))` is sevenfold-orthogonal and\n`w^5`-pair-orthogonal (assuming `A ≥ 0`, so `1 ∈ ℒ(A)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem scaled_ag_code_sevenfold_and_pair : ∀ {s N : ℕ} (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (P : Fin N → FF.Place),\n  Function.Injective P →\n    (∀ (i : Fin N), FF.degPlace (P i) = 1) →\n      ∀ (A E : Qatlib.Papers.MagicDistill24.Complete.Divisor FF.Place),\n        A.IsPos →\n          E.IsPos →\n            (∀ (i : Fin N), A (P i) = 0) →\n              ∀ (ω₀ : FF.WeilDiff),\n                (FF.diffDiv ω₀).Ge\n                    (7 • A + E - Qatlib.Papers.MagicDistill24.Complete.placeSumDiv (Finset.image P Finset.univ)) →\n                  (∀ (i : Fin N), -1 ≤ (FF.diffDiv ω₀) (P i)) →\n                    ∀ (w : Fin N → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                      (∀ (i : Fin N),\n                          w i ^ 7 = FF.diffApply ω₀ (Qatlib.Papers.MagicDistill24.Complete.adeleIota (P i) 1)) →\n                        have C :=\n                          Submodule.span (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                            {v | ∃ x ∈ FF.rrSpace A, v = fun i => FF.eval (P i) x};\n                        have Ctilde := Submodule.map (Qatlib.Papers.MagicDistill24.Complete.scaleMapGen w) C;\n                        (∀ (y₁ y₂ y₃ y₄ y₅ y₆ y₇ : Fin N → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                            y₁ ∈ Ctilde →\n                              y₂ ∈ Ctilde →\n                                y₃ ∈ Ctilde →\n                                  y₄ ∈ Ctilde →\n                                    y₅ ∈ Ctilde →\n                                      y₆ ∈ Ctilde →\n                                        y₇ ∈ Ctilde → ∑ i, y₁ i * y₂ i * y₃ i * y₄ i * y₅ i * y₆ i * y₇ i = 0) ∧\n                          ∀ (y₁ y₂ : Fin N → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                            y₁ ∈ Ctilde → y₂ ∈ Ctilde → ∑ i, w i ^ 5 * y₁ i * y₂ i = 0",
+    "statement_sha256": "fa6a7e3d37e43efe2ebf554926d9558667df933a48d0e82c87e9498c900ed012"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Section 5.3 Parameter Instantiation (arXiv:2408.07764v2, pp. 45–46, Eqs. (274)–(286))**:\nGiven ANY sequence of algebraic function fields `{FF_i}` over `𝔽_{2^s}` (`s ≥ 10, 3 ∤ s`)\nwhose genera `g_i` satisfy `g_i ≥ 24` and whose rational place counts exceed `⌊123 g_i / 4⌋`\n(which holds for every tower with `N^{(1)}(F_i) ≥ 31 g_i`, e.g. Garcia–Stichtenoth [47]\nand Bassa–Beelen–Garcia–Stichtenoth [50]), the explicit choices\n`n'_i = ⌊123 g_i / 4⌋`, `a_i = ⌊9 g_i / 2⌋`, `k_i = ⌊5 g_i / 4⌋`, `t_i = ⌊g_i / 8⌋`\nsatisfy ALL hypotheses of Theorem 5.1 and produce an asymptotically good family of\ntriorthogonal CSS codes with:\n* `k_i = Θ(n_i)` (`(1/30) n_i ≤ k_i ≤ n_i`),\n* `d_i = Θ(n_i)` (`(1/30) n_i ≤ d_i`),\n* `t_i = Θ(n_i)` (`(1/300) n_i ≤ t_i`, with `O(poly(n_i))`-time `Z`-decoder)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem section_5_3_asymptotic_good_family : ∀ {s : ℕ},\n  10 ≤ s →\n    ¬3 ∣ s →\n      ∀ (FF : ℕ → Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s),\n        (∀ (i : ℕ), 24 ≤ (FF i).genus) →\n          (∀ (i : ℕ), ∃ P', Function.Injective P' ∧ ∀ (j : Fin (123 * (FF i).genus / 4)), (FF i).degPlace (P' j) = 1) →\n            ∀ (i : ℕ),\n              let g := (FF i).genus;\n              let k := 5 * g / 4;\n              have t := g / 8;\n              ∃ _N m n,\n                ∃ (_hk : k ≤ m),\n                  ∃ G₀ D,\n                    (114 * g / 4 - 3 ≤ n ∧ n ≤ 118 * g / 4 - 1) ∧\n                      (1 ≤ k ∧ 1 / 30 * ↑n ≤ ↑k ∧ ↑k ≤ ↑n) ∧\n                        (∀\n                            y ∈\n                              Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n                                (Qatlib.Papers.MagicDistill24.Complete.spanG0 D),\n                            y ≠ 0 →\n                              5 * ↑g / 4 + 1 ≤ ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y) ∧\n                                1 / 30 * ↑n ≤ ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y)) ∧\n                          (1 ≤ t ∧ 1 / 300 * ↑n ≤ ↑(t + 1) ∧ ↑(t + 1) ≤ 1 / 2 * ↑n) ∧\n                            Module.finrank ℂ ↥(Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen D) = (2 ^ s) ^ k ∧\n                              Qatlib.Papers.MagicDistill24.Complete.distZGen D ≤\n                                  Qatlib.Papers.MagicDistill24.Complete.distXGen D ∧\n                                (Qatlib.Papers.MagicDistill24.Complete.InQuditThirdLevelGen\n                                      (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) ∧\n                                    ¬Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen\n                                        (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)) ∧\n                                  (∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                                      (Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor s n).mulVec\n                                          (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n                                        Complex.exp\n                                            (Complex.I * ↑Real.pi *\n                                              ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (∑ j, u j ^ 7)).val) •\n                                          Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) ∧\n                                    Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                                        Qatlib.Papers.MagicDistill24.Complete.spanG0 D ∧\n                                      Nonempty\n                                        (Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s (m - k) n G₀ t)",
+    "statement_sha256": "4799843af1547093b5d41269f2054b0ce72c8e462531e8a8e8c6217f50dbaeb6"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.seventh_power_bijective_of_not_dvd_three": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "**Claim 5.1.3 field core (p. 40, Eq. (242))**: for every `s ≥ 1` with\n`s ≢ 0 (mod 3)`, `g ↦ g^7` is a group automorphism of `(𝔽_{2^s})*`, and every\nnonzero `ω ∈ 𝔽_{2^s}` has a unique nonzero seventh root `w` (`w^7 = ω`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem seventh_power_bijective_of_not_dvd_three : ∀ {s : ℕ},\n  0 < s →\n    ¬3 ∣ s →\n      (Function.Bijective fun g => g ^ 7) ∧\n        ∀ (ω : Qatlib.Papers.MagicDistill24.Complete.GF2 s), ω ≠ 0 → ∃! w, w ≠ 0 ∧ w ^ 7 = ω",
+    "statement_sha256": "e38a21b76092df997e892cb4abd4348ba1959ff6896ac4f8d6818754a1f68353"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/EndToEndDistillation.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.EndToEndDistillation",
+    "note": "**Section 4.1 Step 3 Exact Error Correction under Weight-`≤ t` `Z`-Errors**:\nPrepare the encoded `|+_q⟩^{⊗k}` state `|ψ_0⟩ = ∑_u |ū⟩`, apply the noisy\ntransversal gate `Z^e · (U_1^{(7)})^{⊗n}` (from teleporting `n` twirled noisy\n`|M⟩` states with `Z`-error vector `e ∈ 𝔽_{2^s}^n`), measure the `X`-stabilizers\n`G₀` (whose eigenvalues determine the exact syndrome `S = G₀ *ᵥ e`, Eq. (65)–(67)),\npass `S` to a radius-`t` decoder `dec` for `𝒢₀^⊥`, and apply `Z^{dec(S)}`.\nWhenever `|e| ≤ t`, `dec(G₀ *ᵥ e) = e`, so `Z^{dec(S)} Z^e = I` and the output\nis **EXACTLY** the noiseless encoded magic state `∑_u exp(iπ tr(∑_a u_a^7)) |ū⟩`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c018"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem single_round_distillation_exact_correction : ∀ {s m n k : ℕ} (D : Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix s m n k)\n  (G₀ : Matrix (Fin (m - k)) (Fin n) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)),\n  Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ = Qatlib.Papers.MagicDistill24.Complete.spanG0 D →\n    ∀ {t : ℕ} (dec : Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s (m - k) n G₀ t)\n      (e : Fin n → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n      Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen e ≤ t →\n        have encPlus := ∑ u, Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u;\n        have idealOut :=\n          ∑ u,\n            Complex.exp\n                (Complex.I * ↑Real.pi * ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (∑ a, u a ^ 7)).val) •\n              Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u;\n        have syndrome := G₀.mulVec e;\n        have noisyState :=\n          (Qatlib.Papers.MagicDistill24.Complete.qZVec e).mulVec\n            ((Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor s n).mulVec encPlus);\n        (∀ (r : Fin (m - k)),\n            (Qatlib.Papers.MagicDistill24.Complete.qXVec (G₀ r)).mulVec noisyState =\n              Qatlib.Papers.MagicDistill24.Complete.qPhaseGen\n                  (Qatlib.Papers.MagicDistill24.Complete.gf2Trace s (syndrome r)) •\n                noisyState) ∧\n          (Qatlib.Papers.MagicDistill24.Complete.qZVec (dec.decode syndrome)).mulVec noisyState = idealOut",
+    "statement_sha256": "f7ffad3938ec74f18768d070774eb796b083275a62f3d486c9b6b6d4d7864a88"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.sum_pow_four_char2": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Appendix A, Eq. (313): `(∑_{a ∈ S} y a)^4 = ∑_{a ∈ S} (y a)^4` in char 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem sum_pow_four_char2 : ∀ {R : Type u_1} [inst : CommRing R] [CharP R 2] {ι : Type u_2} (S : Finset ι) (y : ι → R),\n  (∑ a ∈ S, y a) ^ 4 = ∑ a ∈ S, y a ^ 4",
+    "statement_sha256": "ea829f3f3ae1c42b5221f1fcef4e0e14c89cec72f33f76b49ee5259eb336ed28"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.sum_pow_seven_triple_char2": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Factorized characteristic-2 seventh power:\n`(∑ y a)^7 = ∑ a, ∑ b, ∑ c, (y a)^4 * (y b)^2 * (y c)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem sum_pow_seven_triple_char2 : ∀ {R : Type u_1} [inst : CommRing R] [CharP R 2] {ι : Type u_2} (S : Finset ι) (y : ι → R),\n  (∑ a ∈ S, y a) ^ 7 = ∑ a ∈ S, ∑ b ∈ S, ∑ c ∈ S, y a ^ 4 * y b ^ 2 * y c",
+    "statement_sha256": "ee527ded56aaced6469bf1317d2661ec342d7315406eb866f2862782b74d569f"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.sum_pow_two_char2": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Appendix A, Eq. (308): `(∑_{a ∈ S} y a)^2 = ∑_{a ∈ S} (y a)^2` in char 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem sum_pow_two_char2 : ∀ {R : Type u_1} [inst : CommRing R] [CharP R 2] {ι : Type u_2} (S : Finset ι) (y : ι → R),\n  (∑ a ∈ S, y a) ^ 2 = ∑ a ∈ S, y a ^ 2",
+    "statement_sha256": "ca0089679cdc38d060e4b68dd6f1cf8ab481b0e320f2c3cf1af3b19bf56c28c3"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/EndToEndDistillation.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.EndToEndDistillation",
+    "note": "**Theorem 1.1 (arXiv:2408.07764v2, p. 4, c001)**:\nConstant-overhead magic state distillation for qubits is possible!\nGiven any function-field tower `{FF_i}` over `𝔽_{2^{10}}` with unbounded genera\n(`∀ G, ∃ i, G ≤ (FF i).genus`) and `N^{(1)}(F_i) ≥ ⌊123 g_i / 4⌋` (such as the\nexplicit Garcia–Stichtenoth [47] tower with `g_i → ∞`), there exist explicit\npositive constants `Ω = 2100` (`C / c_K = 70 / (1/30)`) and\n`p_th = exp(-h(1/300)/(1/300)) / 70 > 0` such that:\nfor EVERY target error rate `ε > 0` and EVERY physical error rate `0 ≤ p_ph < p_th`,\nthere exists a code block index `i` with `ζ = 70 · n_i` input `|CCZ⟩` states and\n`k_i` output `|CCZ⟩` states satisfying:\n1. Constant overhead `ζ / k_i ≤ Ω`,\n2. Exact radius-`t_i` single-round error correction (polynomial-time `Z`-decoder),\n3. For EVERY local stochastic fault distribution `pp` on the `ζ` input `|CCZ⟩` states\n   at rate `p_ph`, the distilled output error probability is strictly at most `ε`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theorem_1_1_complete : ∀ (FF : ℕ → Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField 10),\n  (∀ (i : ℕ), 24 ≤ (FF i).genus) →\n    (∀ (G : ℕ), ∃ i, G ≤ (FF i).genus) →\n      (∀ (i : ℕ), ∃ P', Function.Injective P' ∧ ∀ (j : Fin (123 * (FF i).genus / 4)), (FF i).degPlace (P' j) = 1) →\n        ∃ Ω pTh,\n          0 < Ω ∧\n            0 < pTh ∧\n              ∀ (pPh : ℝ),\n                0 ≤ pPh →\n                  pPh < pTh →\n                    ∀ (ε : ℝ),\n                      0 < ε →\n                        ∃ _i _N m n k t,\n                          ∃ (_ : k ≤ m),\n                            ∃ G₀ D _dec,\n                              0 < n ∧\n                                ↑(70 * n) / ↑k ≤ Ω ∧\n                                  Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                                      Qatlib.Papers.MagicDistill24.Complete.spanG0 D ∧\n                                    ∀ (pp : Finset (Fin (70 * n)) → ℝ),\n                                      Qatlib.Papers.MagicDistill24.AnalysisLayer.LocalStochasticNoise pp pPh →\n                                        Qatlib.Papers.MagicDistill24.AnalysisLayer.probManyFaults\n                                            (Qatlib.Papers.MagicDistill24.Complete.blockFaultDist 70 n pp) t ≤\n                                          ε",
+    "statement_sha256": "0317a0ef56b5132864141565b2ae07604a764335d3fb1360b23d9fb8beab0a1e"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/EndToEndDistillation.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.EndToEndDistillation",
+    "note": "**Theorem 1.2 (arXiv:2408.07764v2, p. 4, c002)**:\nComplete assembly of the asymptotically good `2^{10}`-dimensional qudit triorthogonal\nCSS code family (from any function-field tower over `𝔽_{2^{10}}` with `g_i ≥ 24` and\n`N^{(1)}(F_i) ≥ ⌊123 g_i / 4⌋`, such as the explicit Garcia–Stichtenoth [47] tower\nverified in `garcia_stichtenoth_l32_params`):\n1. Asymptotically good parameters `k_i, d_i, t_i = Θ(n_i)` (`k_i ≥ n_i / 30`,\n   `d_i ≥ n_i / 30`, `t_i + 1 ≥ n_i / 300`),\n2. Exact third-level non-Clifford single-qudit gate `U_1^{(7)}` supported transversally\n   (`U^{⊗n_i} = U^{⊗k_i}` on code states),\n3. Under the explicit self-dual basis `explicitSelfDualBasis10` (Eqs. (18)–(27)),\n   `θ(U_1^{(7)})` is in the exact third level of the 10-qubit Clifford hierarchy,\n   decomposes uniquely into a finite sequence of `10` `Z` + `20` `CZ` + **`70` `CCZ`**\n   gates (`1 ≤ 70 ≤ 120`), and can be converted to/from `|CCZ⟩` (and used for `CCZ`\n   gate teleportation) using Clifford operations only,\n4. `O(poly(n_i))`-time classical `Z`-decoder of radius `t_i = Θ(n_i)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theorem_1_2_complete : ∀ (FF : ℕ → Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField 10),\n  (∀ (i : ℕ), 24 ≤ (FF i).genus) →\n    (∀ (i : ℕ), ∃ P', Function.Injective P' ∧ ∀ (j : Fin (123 * (FF i).genus / 4)), (FF i).degPlace (P' j) = 1) →\n      (Qatlib.Papers.MagicDistill24.Complete.InQuditThirdLevelGen\n            (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10) ∧\n          ¬Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen\n              (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10)) ∧\n        (Qatlib.Papers.MagicDistill24.Complete.InQubitThirdLevel\n              (Qatlib.Papers.MagicDistill24.Complete.thetaMap\n                Qatlib.Papers.MagicDistill24.Complete.explicitSelfDualBasis10\n                (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10)) ∧\n            ¬Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford\n                (Qatlib.Papers.MagicDistill24.Complete.thetaMap\n                  Qatlib.Papers.MagicDistill24.Complete.explicitSelfDualBasis10\n                  (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10))) ∧\n          (∃ ℱ,\n              Qatlib.Papers.MagicDistill24.Complete.thetaMap\n                    Qatlib.Papers.MagicDistill24.Complete.explicitSelfDualBasis10\n                    (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh 10) =\n                  Qatlib.Papers.MagicDistill24.Complete.multiCZProd ℱ ∧\n                (∀ S ∈ ℱ, 1 ≤ S.card ∧ S.card ≤ 3) ∧ {S ∈ ℱ | S.card = 3}.card = 70) ∧\n            (∀ (_e b : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3)\n                (_ψ : Qatlib.Papers.MagicDistill24.Complete.QubitBits 3 → ℂ),\n                Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford\n                  (Qatlib.Papers.MagicDistill24.Complete.cczStabilizer b)) ∧\n              ∀ (i : ℕ),\n                let g := (FF i).genus;\n                let k := 5 * g / 4;\n                have t := g / 8;\n                ∃ _N m n,\n                  ∃ (_hk : k ≤ m),\n                    ∃ G₀ D,\n                      0 < n ∧\n                        (1 / 30 * ↑n ≤ ↑k ∧ ↑k ≤ ↑n) ∧\n                          (∀\n                              y ∈\n                                Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n                                  (Qatlib.Papers.MagicDistill24.Complete.spanG0 D),\n                              y ≠ 0 → 1 / 30 * ↑n ≤ ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y)) ∧\n                            (1 / 300 * ↑n ≤ ↑(t + 1) ∧ ↑(t + 1) ≤ 1 / 2 * ↑n) ∧\n                              Module.finrank ℂ ↥(Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen D) =\n                                  (2 ^ 10) ^ k ∧\n                                Qatlib.Papers.MagicDistill24.Complete.distZGen D ≤\n                                    Qatlib.Papers.MagicDistill24.Complete.distXGen D ∧\n                                  (∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 10),\n                                      (Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor 10 n).mulVec\n                                          (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n                                        Complex.exp\n                                            (Complex.I * ↑Real.pi *\n                                              ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace 10\n                                                      (∑ j, u j ^ 7)).val) •\n                                          Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) ∧\n                                    Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                                        Qatlib.Papers.MagicDistill24.Complete.spanG0 D ∧\n                                      Nonempty\n                                        (Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder 10 (m - k) n G₀ t)",
+    "statement_sha256": "49d0d384d344df5d220c546448b324e725606d5ece8372439a13f277e46021f6"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/AlgebraicGeometryCodes.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.AlgebraicGeometryCodes",
+    "note": "**Theorem 5.1, Single-Code Construction (arXiv:2408.07764v2, pp. 36–44, Eqs. (196)–(203), c012)**:\nFix any `s ≥ 10` with `3 ∤ s`. Given ANY algebraic function field `FF` over `𝔽_{2^s}`\nof genus `g` with `n'` distinct rational places satisfying `n' - 4 + g ≥ 7(3g + 2)`,\nand ANY integers `a, k` satisfying Eqs. (197)–(199):\n* `a ≥ 3g + 2`, `n' - 4 + g - 7a ≥ 0`, `a - 3g - 1 ≥ k > 0`,\nthere exist `N` satisfying `n' - 2 ≥ N ≥ n' - 2 - g` (Eq. (200)), a triorthogonal\nmatrix `D : TriorthogonalMatrix s m n k` with `n = N - k` (Eq. (201)), whose CSS code:\n1. Encodes `k` logical qudits of dimension `2^s` (`finrank = (2^s)^k`),\n2. Has distance `d = d_Z ≤ d_X` with `d_Z ≥ d_cl(𝒢₀^⊥) ≥ a - k - (2g - 2)` (Eq. (202)),\n3. Supports the exact third-level non-Clifford transversal gate `U_1^{(7)}`,\n4. For EVERY `t` satisfying `0 < t ≤ ([a - k - (2g - 2)] - g - 1) / 2` (Eq. (203)),\n   admits an `O(poly(n))`-time classical `Z`-decoder of radius `t` for `𝒢₀^⊥`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theorem_5_1_single_code : ∀ {s : ℕ},\n  10 ≤ s →\n    ¬3 ∣ s →\n      ∀ (FF : Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField s) (n' : ℕ) (P' : Fin n' → FF.Place),\n        Function.Injective P' →\n          (∀ (i : Fin n'), FF.degPlace (P' i) = 1) →\n            ↑n' - 4 + ↑FF.genus ≥ 7 * (3 * ↑FF.genus + 2) →\n              ∀ (a k : ℕ),\n                3 * FF.genus + 2 ≤ a →\n                  0 ≤ ↑n' - 4 + ↑FF.genus - 7 * ↑a →\n                    0 < k →\n                      ↑k ≤ ↑a - 3 * ↑FF.genus - 1 →\n                        ∃ N m n,\n                          ∃ (_ : k ≤ m),\n                            ∃ _G₁ G₀ D,\n                              (N ≤ n' - 2 ∧ ↑n' - 2 - ↑FF.genus ≤ ↑N) ∧\n                                n = N - k ∧\n                                  Module.finrank ℂ ↥(Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen D) =\n                                      (2 ^ s) ^ k ∧\n                                    Qatlib.Papers.MagicDistill24.Complete.distZGen D ≤\n                                        Qatlib.Papers.MagicDistill24.Complete.distXGen D ∧\n                                      (∀\n                                          y ∈\n                                            Qatlib.Papers.MagicDistill24.Complete.dualCodeGen\n                                              (Qatlib.Papers.MagicDistill24.Complete.spanG0 D),\n                                          y ≠ 0 →\n                                            ↑a - ↑k - (2 * ↑FF.genus - 2) ≤\n                                              ↑(Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen y)) ∧\n                                        (Qatlib.Papers.MagicDistill24.Complete.InQuditThirdLevelGen\n                                              (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) ∧\n                                            ¬Qatlib.Papers.MagicDistill24.Complete.IsQuditCliffordGen\n                                                (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)) ∧\n                                          (∀ (u : Fin k → Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n                                              (Qatlib.Papers.MagicDistill24.Complete.qU1SeventhTensor s n).mulVec\n                                                  (Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) =\n                                                Complex.exp\n                                                    (Complex.I * ↑Real.pi *\n                                                      ↑↑(Qatlib.Papers.MagicDistill24.Complete.gf2Trace s\n                                                              (∑ j, u j ^ 7)).val) •\n                                                  Qatlib.Papers.MagicDistill24.Complete.cssCodewordGen D u) ∧\n                                            Qatlib.Papers.MagicDistill24.Complete.rowSpaceGen G₀ =\n                                                Qatlib.Papers.MagicDistill24.Complete.spanG0 D ∧\n                                              ∀ (t : ℕ),\n                                                0 < t →\n                                                  2 * ↑t ≤ ↑a - ↑k - (2 * ↑FF.genus - 2) - ↑FF.genus - 1 →\n                                                    Nonempty\n                                                      (Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder s\n                                                        (m - k) n G₀ t)",
+    "statement_sha256": "fb9e9ac6de953fb39b890b140708c1c9daa69aa6ff41d605fc5b8bf09eee124d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/EndToEndDistillation.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.EndToEndDistillation",
+    "note": "**Theorem 6.1 (arXiv:2408.07764v2, pp. 47–49, Eqs. (297)–(306), c018)**:\nComplete end-to-end distillation analysis: for a family of `[[n_i, k_i, d_i]]` codes\nwith `k_i = Θ(n_i)` (`c_K · n_i ≤ k_i`), decoding radius `t_i = Θ(n_i)`\n(`c_Tl · n_i ≤ t_i + 1 ≤ c_Th · n_i`), conversion factor `1 ≤ C` (`ζ_i = C · n_i`,\n`ξ(ζ_i) = k_i`):\n1. Explicit constant threshold `p_th = exp(-h(c_Tl)/c_Tl) / C > 0`,\n2. For ANY local stochastic fault distribution `pp` on the `ζ_i = C · n_i` input\n   `|CCZ⟩` states at physical error rate `p_ph < p_th`, the probability of > `t_i`\n   faulty qudits (bounding output infidelity to `|CCZ⟩^{⊗k_i}` after exact radius-`t_i`\n   error correction!) satisfies:\n   `probManyFaults (blockFaultDist C n_i pp) t_i ≤ C(n_i, t_i + 1)(C p_ph)^{t_i + 1} ≤ (p_ph / p_th)^{t_i + 1}`,\n3. Exponential suppression in `ζ_i = C · n_i`:\n   `(p_ph / p_th)^{t_i + 1} ≤ (p_ph / p_th)^{(c_Tl / C) · ζ_i} = exp(-((c_Tl / C) · log(p_th / p_ph)) · ζ_i)`,\n   attaining any target error `ε > 0` for large enough `n_i`,\n4. Constant overhead `ζ_i / ξ(ζ_i) = C · n_i / k_i ≤ C / c_K = O(1)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c018"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theorem_6_1_complete : ∀ (C : ℕ),\n  1 ≤ C →\n    ∀ (cK cTl cTh : ℝ),\n      0 < cK →\n        0 < cTl →\n          cTl ≤ cTh →\n            cTh ≤ 1 →\n              have pTh := Real.exp (-(Real.binEntropy cTl / cTl)) / ↑C;\n              0 < pTh ∧\n                ∀ (pPh : ℝ),\n                  0 ≤ pPh →\n                    pPh < pTh →\n                      ∀ (n k t : ℕ),\n                        0 < n →\n                          cK * ↑n ≤ ↑k →\n                            cTl * ↑n ≤ ↑t + 1 →\n                              ↑t + 1 ≤ cTh * ↑n →\n                                ∀ (pp : Finset (Fin (C * n)) → ℝ),\n                                  Qatlib.Papers.MagicDistill24.AnalysisLayer.LocalStochasticNoise pp pPh →\n                                    (Qatlib.Papers.MagicDistill24.AnalysisLayer.probManyFaults\n                                            (Qatlib.Papers.MagicDistill24.Complete.blockFaultDist C n pp) t ≤\n                                          ↑(n.choose (t + 1)) * (↑C * pPh) ^ (t + 1) ∧\n                                        ↑(n.choose (t + 1)) * (↑C * pPh) ^ (t + 1) ≤ (pPh / pTh) ^ (t + 1) ∧\n                                          (pPh / pTh) ^ (t + 1) ≤ (pPh / pTh) ^ (cTl / ↑C * ↑(C * n))) ∧\n                                      ↑(C * n) / ↑k ≤ ↑C / cK ∧\n                                        ∀ ε > 0, ∃ n₀, ∀ n' ≥ n₀, (pPh / pTh) ^ (cTl / ↑C * ↑(C * n')) ≤ ε",
+    "statement_sha256": "8e4144418fdfe0ddfdc25c5a1dd20eca3b51398b93240132e52c7d2c616f0955"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.thetaMap_algebra_iso": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "`θ` preserves multiplication, adjoint, scalar multiplication, identity, and diagonal matrices;\n`θ` and `θ⁻¹` are mutual inverses, and `θ(U) (ψ v) = ψ (U v)` (Eqs. (43)–(46)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MagicDistill24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem thetaMap_algebra_iso : ∀ {s : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s),\n      (∀ (U : Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n          Qatlib.Papers.MagicDistill24.Complete.thetaInv B (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U) = U) ∧\n        (∀\n            (V :\n              Matrix (Qatlib.Papers.MagicDistill24.Complete.QubitBits s)\n                (Qatlib.Papers.MagicDistill24.Complete.QubitBits s) ℂ),\n            Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.thetaInv B V) = V) ∧\n          (∀\n              (U₁ U₂ :\n                Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n              Qatlib.Papers.MagicDistill24.Complete.thetaMap B (U₁ * U₂) =\n                Qatlib.Papers.MagicDistill24.Complete.thetaMap B U₁ *\n                  Qatlib.Papers.MagicDistill24.Complete.thetaMap B U₂) ∧\n            (∀\n                (U :\n                  Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n                Qatlib.Papers.MagicDistill24.Complete.thetaMap B U.conjTranspose =\n                  (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U).conjTranspose) ∧\n              (∀ (c : ℂ)\n                  (U :\n                    Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                      ℂ),\n                  Qatlib.Papers.MagicDistill24.Complete.thetaMap B (c • U) =\n                    c • Qatlib.Papers.MagicDistill24.Complete.thetaMap B U) ∧\n                Qatlib.Papers.MagicDistill24.Complete.thetaMap B 1 = 1 ∧\n                  (∀\n                      (U :\n                        Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                          (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ)\n                      (v : Qatlib.Papers.MagicDistill24.Complete.GF2 s → ℂ),\n                      (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U).mulVec\n                          (Qatlib.Papers.MagicDistill24.Complete.psiMap B v) =\n                        Qatlib.Papers.MagicDistill24.Complete.psiMap B (U.mulVec v)) ∧\n                    ∀\n                      (U :\n                        Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s)\n                          (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n                      Qatlib.Papers.MagicDistill24.Complete.IsUnitaryMat\n                          (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U) ↔\n                        Qatlib.Papers.MagicDistill24.Complete.IsUnitaryMat U",
+    "statement_sha256": "062d54af208bc55298f1e8bb09c86b2212d479760d25a72fb441cecb735926b3"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.thetaMap_pauli_iso": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 2.2 Pauli isomorphism (Eqs. (37)–(52))**: `θ(i^a X^β Z^γ) = i^a X^b Z^c`\nwhere `b = toBits β`, `c = toBits γ`, so `θ` restricts to a bijection between\n`𝒫_{1, 2^s}` and `𝒫_{s, 2}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem thetaMap_pauli_iso : ∀ {s : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s),\n      (∀ (a : ℕ) (β γ : Qatlib.Papers.MagicDistill24.Complete.GF2 s),\n          Qatlib.Papers.MagicDistill24.Complete.thetaMap B\n              (Complex.I ^ a •\n                (Qatlib.Papers.MagicDistill24.Complete.qX β * Qatlib.Papers.MagicDistill24.Complete.qZ γ)) =\n            Complex.I ^ a •\n              (Qatlib.Papers.MagicDistill24.Complete.qbX (B.toBits β) *\n                Qatlib.Papers.MagicDistill24.Complete.qbZ (B.toBits γ))) ∧\n        ∀ (U : Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n          Qatlib.Papers.MagicDistill24.Complete.IsQubitPauli (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U) ↔\n            Qatlib.Papers.MagicDistill24.Complete.IsQuditPauliGen U",
+    "statement_sha256": "4857cf5f3b5cf3fadd2c0d4afc4d8bc3a9efd429d2aaa052d9638a76c833ce40"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.thetaMap_preserves_hierarchy": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 2.2 Clifford Hierarchy Isomorphism (Eqs. (53)–(56))**: for EVERY level `k`,\n`θ(U) ∈ 𝒞_{s, 2}^{(k)} ↔ U ∈ 𝒞_{1, 2^s}^{(k)}` (preserving Clifford group at `k = 2`,\nthird level at `k = 3`, and diagonal matrices).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem thetaMap_preserves_hierarchy : ∀ {s : ℕ},\n  0 < s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s) (k : ℕ)\n      (U : Matrix (Qatlib.Papers.MagicDistill24.Complete.GF2 s) (Qatlib.Papers.MagicDistill24.Complete.GF2 s) ℂ),\n      Qatlib.Papers.MagicDistill24.Complete.InQubitCliffordHierarchy k\n          (Qatlib.Papers.MagicDistill24.Complete.thetaMap B U) ↔\n        Qatlib.Papers.MagicDistill24.Complete.InQuditCliffordHierarchy k U",
+    "statement_sha256": "ebc8d6d234288ea6b9788ab842fa480845734115fa9e97b1d3ec88843ecae87d"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_ccz_decomposition": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Section 4.4 Exact `Z / CZ / CCZ` Decomposition & `1 ≤ C ≤ C(s, 3)` Bound**\n(pp. 35–36; in particular `1 ≤ C ≤ 120` at `s = 10`!):\nFor ANY `s ≥ 5` and ANY self-dual basis `B` of `𝔽_{2^s}` over `𝔽₂`, the unique\n`C^k Z` decomposition `ℱ` of `θ(U_1^{(7)})` uses ONLY subsets of size `1, 2, 3`\n(`Z`, `CZ`, `CCZ` gates — zero global sign and zero `C^k Z` gates with `k ≥ 3`!),\nand the number `C = |{S ∈ ℱ | |S| = 3}|` of `CCZ` gates satisfies:\n`1 ≤ C ≤ s.choose 3` (hence `1 ≤ C ≤ 120` for `s = 10`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theta_u1Seventh_ccz_decomposition : ∀ {s : ℕ},\n  5 ≤ s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s),\n      ∃! ℱ,\n        Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s) =\n            Qatlib.Papers.MagicDistill24.Complete.multiCZProd ℱ ∧\n          (∀ S ∈ ℱ, 1 ≤ S.card ∧ S.card ≤ 3) ∧ 1 ≤ {S ∈ ℱ | S.card = 3}.card ∧ {S ∈ ℱ | S.card = 3}.card ≤ s.choose 3",
+    "statement_sha256": "13fdf801f9e49a3009793222d1fa38af4b395085e8f2d795be33ad7c82e8a1a9"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_exact_third_level": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "Corollary (Section 4.3, p. 33): for every `s ≥ 5` and any self-dual basis `B`,\n`θ(U_1^{(7)})` is an `s`-qubit diagonal unitary in **exact** third level of the\nqubit Clifford hierarchy (`InQubitThirdLevel` and `¬ IsQubitClifford`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem theta_u1Seventh_exact_third_level : ∀ {s : ℕ},\n  5 ≤ s →\n    ∀ (B : Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis s),\n      Qatlib.Papers.MagicDistill24.Complete.InQubitThirdLevel\n          (Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s)) ∧\n        ¬Qatlib.Papers.MagicDistill24.Complete.IsQubitClifford\n            (Qatlib.Papers.MagicDistill24.Complete.thetaMap B (Qatlib.Papers.MagicDistill24.Complete.qU1Seventh s))",
+    "statement_sha256": "556d1ff494c666d967cdcd24bc180dacd13b86befe341a53df8fe811cc7f2c12"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.unique_multiCZ_decomposition": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/QubitTranslationAndCircuits.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.QubitTranslationAndCircuits",
+    "note": "**Boolean Möbius inversion (Section 4.4 / [49, Lemma 1])**: EVERY `±1`-valued\ndiagonal `s`-qubit gate `diag((-1)^{f(b)})` has a **UNIQUE** subset family\n`ℱ ⊆ 𝒫(Fin s)` such that `diag((-1)^{f(b)}) = ∏_{S ∈ ℱ} multiCZ S` (up to global\nsign `∅ ∈ ℱ`, or exact equality including `∅`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem unique_multiCZ_decomposition : ∀ {s : ℕ} (f : Qatlib.Papers.MagicDistill24.Complete.QubitBits s → ZMod 2),\n  ∃! ℱ,\n    (Matrix.diagonal fun b => Qatlib.Papers.MagicDistill24.Complete.qPhaseGen (f b)) =\n      Qatlib.Papers.MagicDistill24.Complete.multiCZProd ℱ",
+    "statement_sha256": "63c2f607b51d1adeac5c8d5d2ecf2830d58629fd1a8f3d55a3105e851c277b97"
+  },
+  "Qatlib.Papers.MagicDistill24.Complete.zmod2_eq_zero_or_one": {
+    "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Complete/FiniteFieldAndMultinomial.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.Complete.FiniteFieldAndMultinomial",
+    "note": "Every element of `ZMod 2` is `0` or `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MagicDistill24"
+      }
+    ],
+    "statement": "theorem zmod2_eq_zero_or_one : ∀ (b : ZMod 2), b = 0 ∨ b = 1",
+    "statement_sha256": "7b8613009c7330cda4a6666709b6705dc881eceb25e3030b8096e84ea037354f"
+  },
   "Qatlib.Papers.MagicDistill24.MainResults.Claim321.source_claim_3_2_1": {
     "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/Claim321/SourceClaim321.lean",
     "module": "QatlibQuantumErrorCorrection.Papers.MagicDistill24.MainResults.Claim321.SourceClaim321",

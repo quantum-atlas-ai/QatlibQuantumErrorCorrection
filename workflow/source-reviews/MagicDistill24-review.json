@@ -1,0 +1,630 @@
+{
+  "paper_id": "MagicDistill24",
+  "source_sha256": "78314cae70de7be3c24b20ce80466992d69f53a7da51023963aa66b6811199ec",
+  "library_commit": "cd550fbfeb63257d81df1a6ac27d0a59085c0ec3",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Theorem 1.1 (p. 4): constant-overhead (gamma = 0) magic state distillation for qubits with explicit constants Omega and p_th under local stochastic noise": [
+        "c001"
+      ],
+      "Theorem 1.2 (p. 4): explicit asymptotically good [[n, k, d]] 2^10-qudit triorthogonal code family with k, d = Theta(n), third-level non-Clifford transversal gate U, qubit Clifford+CCZ realization, CCZ gate teleportation, and poly-time Z-decoder": [
+        "c002"
+      ],
+      "Lemma 3.2.1 (p. 24): linear independence of G_1 rows and trivial intersection G_0 intersect G_1 = {0}": [
+        "c003"
+      ],
+      "Section 3.2 (p. 24): triorthogonal CSS code encodes exactly k logical qudits of dimension q = 2^s": [
+        "c004"
+      ],
+      "Claim 3.2.1 (p. 24): d_X >= d_Z so d_Z equals the distance of the CSS code": [
+        "c005"
+      ],
+      "Claim 3.2.3 (p. 25, Eqs. (159)-(161)): logical Pauli operators X_a^beta = X^{beta g^a} and Z_a^gamma = Z^{gamma g_hat^a} with g_hat_i^a = tau_a^{-1} sigma_i g_i^a": [
+        "c006"
+      ],
+      "Lemma 3.1.1 (p. 21): for q = 2^s with s >= 5, U_1^{(7)} is non-Clifford and in the third level of the qudit Clifford hierarchy": [
+        "c007"
+      ],
+      "Lemma 3.2.2 (p. 25): for every s >= 1, U_1^{(7)} acts transversally on CSS(X, G_0; Z, G^perp) (U^{tensor n} = U^{tensor k} on code states)": [
+        "c008"
+      ],
+      "Section 5.2 (pp. 42-43, Eqs. (259)-(260)): puncturing standard-form sevenfold/w^5-pair orthogonal generator yields a triorthogonal matrix": [
+        "c009"
+      ],
+      "Proposition 2.1.1 (p. 8, Eqs. (15)-(16)): trace map tr : F_{2^s} -> F_2 is F_2-linear, balanced (half 0, half 1), and Frobenius-invariant tr(gamma^2) = tr(gamma)": [
+        "c010"
+      ],
+      "Claim 3.2.2 (p. 25): dual decomposition G_0^perp = m_sigma(G_1) + G^perp": [
+        "c011"
+      ],
+      "Theorem 5.1 (pp. 36-37, Eqs. (196)-(206)): algebraic-geometry triorthogonal code family for any s >= 10 with 3 not dividing s, parameters n_i = N_i - k_i, d_i >= a_i - k_i - (2g_i - 2), poly-time radius-t_i Z-decoder, and k_i, d_i, t_i = Theta(n_i)": [
+        "c012"
+      ],
+      "Claim 5.1.1 (p. 38, Eqs. (221)-(226)): |P_0| = M <= g so N = |P'' \\ P_0| satisfies n'' >= N >= n'' - g": [
+        "c013"
+      ],
+      "Claim 5.1.2 (p. 39, Eqs. (235)-(236)): for every place P not in P, local adele iota_P(X) lies in A_F(7A + E - D)": [
+        "c014"
+      ],
+      "Claim 5.1.3 (p. 40, Eq. (242)): for each i = 1..N, omega_{0 P_i}(1) != 0 admits nonzero 7th root w_i in F_q \\ {0}": [
+        "c015"
+      ],
+      "Claim 5.2.1 (p. 43): (C_tilde)^perp = m_{w^{-1}}(C^perp)": [
+        "c016"
+      ],
+      "Lemma 5.2.1 (pp. 43-44, Eq. (263)): G_0 is a generator matrix for m_tilde_w(C_short) where C_short = C_L(P_{k+1}+...+P_N, A - P_1 - ... - P_k)": [
+        "c017"
+      ],
+      "Theorem 6.1 (pp. 47-49, Eqs. (297)-(306)): constant threshold p_th > 0, exponential error suppression (p_ph / p_th)^{O(zeta)} = exp(-O(zeta)), and constant overhead zeta / xi(zeta) = O(1) from k = Theta(n), t = Theta(n) under local stochastic noise": [
+        "c018"
+      ],
+      "Lemma A.0.1 (p. 54, Eq. (307)): seventh-power multinomial expansion over any field F_{2^s} of characteristic 2": [
+        "c019"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem 1.1 (p. 4) asserts that there exist positive constants Omega and p_th such that for any target error rate epsilon > 0, a sufficiently large block of zeta = C n noisy |CCZ> states at local stochastic error rate p_ph < p_th distills k output |CCZ> states with output error below epsilon and ratio zeta / k <= Omega.",
+        "asymptotic": "Theorem 1.1 (p. 4, Eq. (11)) establishes overhead exponent gamma = 0, i.e. constant overhead zeta / k <= Omega = O(1) as target error epsilon -> 0.",
+        "resource": "Theorem 1.1 (p. 4) asserts bounded input-to-output |CCZ> resource overhead n_in / k <= Omega (explicitly Omega = C / c_K = 2100 for C = 70, c_K = 1/30) with polynomial-time classical Z-decoding."
+      },
+      "c002": {
+        "math": "Theorem 1.2 (p. 4) constructs an asymptotically good [[n, k, d]] triorthogonal CSS code family over 2^10-dimensional qudits with k, d = Theta(n), third-level non-Clifford transversal gate U, and polynomial-time Z-decoder.",
+        "asymptotic": "Theorem 1.2 (p. 4) establishes linear rate k = Theta(n), linear distance d = Theta(n), and linear decoding radius t = Theta(n) along the Garcia-Stichtenoth tower over F_{2^10}.",
+        "circuit": "Theorem 1.2 (p. 4) asserts that U = U_1^{(7)} acts transversally on code blocks, maps via self-dual basis to a third-level 10-qubit Clifford+CCZ gate (explicitly 10 Z, 20 CZ, 70 CCZ gates in Appendix B), supports qudit/qubit gate teleportation, |CCZ> twirling, and 4-step Clifford |U_10> <-> |CCZ> conversion.",
+        "resource": "Theorem 1.2 (p. 4) asserts finite constant CCZ count per 10-qubit magic state (1 <= C <= 120, explicitly C = 70 in Appendix B) and O(poly(n))-time Z-error decoding of radius t = Theta(n)."
+      },
+      "c003": {
+        "math": "Lemma 3.2.1 (p. 24) asserts that for any triorthogonal matrix G over F_{2^s}, the k rows of G_1 are linearly independent and G_0 intersect G_1 = {0}."
+      },
+      "c004": {
+        "math": "Section 3.2 (p. 24) asserts from Lemma 3.2.1 that CSS(X, G_0; Z, G^perp) has codespace dimension q^k, encoding exactly k logical qudits of dimension q = 2^s."
+      },
+      "c005": {
+        "math": "Claim 3.2.1 (p. 24) asserts d_X >= d_Z for CSS(X, G_0; Z, G^perp), so the code distance equals d_Z."
+      },
+      "c006": {
+        "math": "Claim 3.2.3 (p. 25, Eqs. (159)-(161)) asserts that logical Pauli operators for the a-th logical qudit are X_a^beta = X^{beta g^a} and Z_a^gamma = Z^{gamma g_hat^a} with g_hat_i^a = tau_a^{-1} sigma_i g_i^a."
+      },
+      "c007": {
+        "math": "Lemma 3.1.1 (p. 21) asserts that for q = 2^s with s >= 5, the diagonal single-qudit gate U_1^{(7)} of Eq. (120) is non-Clifford and belongs to the third level of the qudit Clifford hierarchy."
+      },
+      "c008": {
+        "math": "Lemma 3.2.2 (p. 25) asserts that for any positive integer s and triorthogonal matrix G over F_{2^s}, (U_1^{(7)})^{tensor n} acts on code states identically to the logical transversal gate (U_1^{(7)})^{tensor k}.",
+        "circuit": "Lemma 3.2.2 (p. 25) and Eq. (195) (p. 34) assert that the physical transversal gate U^{tensor n} (and its qubit-translated circuit theta(U)^{tensor n}) implements the encoded transversal gate on all codewords."
+      },
+      "c009": {
+        "math": "Section 5.2 (pp. 42-43, Eqs. (259)-(260)) asserts that puncturing a standard-form generator [[I_k, G_1], [0, G_0]] whose row space is sevenfold-orthogonal and w^5-pair-orthogonal produces a triorthogonal matrix G with sigma_i = w_{k+i}^5 != 0 and tau_a = w_a^5 != 0."
+      },
+      "c010": {
+        "math": "Proposition 2.1.1 (p. 8, Eqs. (15)-(16)) asserts that for any q = 2^s, tr : F_q -> F_2 is F_2-linear, takes values 0 and 1 on equal halves of F_q, and satisfies tr(gamma^2) = tr(gamma)."
+      },
+      "c011": {
+        "math": "Claim 3.2.2 (p. 25) asserts G_0^perp = m_sigma(G_1) + G^perp (as a direct sum) for any triorthogonal matrix G over F_{2^s}."
+      },
+      "c012": {
+        "math": "Theorem 5.1 (pp. 36-37, Eqs. (196)-(206)) asserts that for any s >= 10 with 3 not dividing s and any function field family satisfying Eq. (196), every choice of (a_i, k_i) satisfying Eqs. (197)-(199) yields N_i in [n'_i - 2 - g_i, n'_i - 2], [[n_i, k_i, d_i]] triorthogonal CSS codes with n_i = N_i - k_i, d_i >= a_i - k_i - (2g_i - 2), third-level non-Clifford transversal gate U_1^{(7)}, and poly-time Z-decoder of radius t_i satisfying Eq. (203).",
+        "asymptotic": "Theorem 5.1 (p. 37, Eqs. (204)-(206)) and Section 5.3 (pp. 45-47) assert that an explicit AG function-field tower over F_{2^s} (e.g. Garcia-Stichtenoth [47] at q = 2^{10}) achieves k_i = Theta(n_i), d_i = Theta(n_i), and t_i = Theta(n_i).",
+        "resource": "Theorem 5.1 (p. 37, Eq. (203)) asserts an O(poly(n_i))-time classical Z-error decoder correcting up to t_i = Theta(n_i) errors."
+      },
+      "c013": {
+        "math": "Claim 5.1.1 (p. 38, Eqs. (221)-(226)) asserts that for a Weil differential omega_0 with (omega_0) >= 7A + E - D'' and deg(7A + E - D'') = g - 2, the set P_0 of places in P'' with nu_P((omega_0)) >= 0 satisfies |P_0| <= g, leaving N = |P'' \\ P_0| in [n'' - g, n'']."
+      },
+      "c014": {
+        "math": "Claim 5.1.2 (p. 39, Eqs. (235)-(236)) asserts that for x_1, ..., x_7 in L(A), X = x_1 ... x_7, E >= 0, and any place P not in P, the local adele iota_P(X) (equal to X at P and 0 elsewhere) belongs to A_F(7A + E - D)."
+      },
+      "c015": {
+        "math": "Claim 5.1.3 (p. 40, Eq. (242)) asserts that for every i = 1..N (over F_{2^s} with 3 not dividing s), omega_{0 P_i}(1) != 0 and there exists w_i in F_q \\ {0} with w_i^7 = omega_{0 P_i}(1)."
+      },
+      "c016": {
+        "math": "Claim 5.2.1 (p. 43) asserts that for any nonzero scaling vector w in (F_q \\ {0})^N and linear code C, (m_w(C))^perp = m_{w^{-1}}(C^perp)."
+      },
+      "c017": {
+        "math": "Lemma 5.2.1 (pp. 43-44, Eq. (263)) asserts that the lower block G_0 of the standard-form generator matrix G_tilde = [[I_k, G_1], [0, G_0]] of C_tilde = m_w(C_L(D, A)) is a generator matrix of m_tilde_w(C_short) where C_short = C_L(P_{k+1}+...+P_N, A - P_1 - ... - P_k)."
+      },
+      "c018": {
+        "math": "Theorem 6.1 (pp. 47-49, Eqs. (297)-(306)) asserts that under local stochastic noise on zeta = C n input |CCZ> states at physical error rate p_ph < p_th, any code family with k = Theta(n) and decoding radius t = Theta(n) distills xi(zeta) = k output |CCZ> states with error rate bounded by (p_ph / p_th)^{O(zeta)} and overhead zeta / xi(zeta) = O(1).",
+        "asymptotic": "Theorem 6.1 (p. 48, Eqs. (299)-(300)) establishes exponential error suppression epsilon = (p_ph / p_th)^{O(zeta)} = exp(-O(zeta)) and constant asymptotic overhead zeta / xi(zeta) = O(1) as zeta -> infinity.",
+        "resource": "Theorem 6.1 (pp. 47-49, Eqs. (300)-(306)) accounts for zeta = C n input |CCZ> states yielding xi(zeta) = k output |CCZ> states with local-stochastic pushforward rate C p_ph, constant overhead zeta / xi(zeta) <= C / c_K, and exact radius-t Z-error correction."
+      },
+      "c019": {
+        "math": "Lemma A.0.1 (p. 54, Eq. (307)) asserts that for any y_1, ..., y_m in a characteristic-2 field F_{2^s}, (sum_a y_a)^7 = sum_a y_a^7 + sum_{a != b} (y_a^6 y_b + y_a^5 y_b^2 + y_a^4 y_b^3) + sum_{a,b,c distinct} y_a^4 y_b^2 y_c."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified end-to-end in EndToEndDistillation.theorem_1_1_complete with explicit Omega = 2100, p_th = exp(-h(1/300)/(1/300))/70 > 0, local stochastic noise pushforward from zeta = 70 n input |CCZ> states, exact radius-t decoding, and target infidelity <= epsilon for all epsilon > 0, conditioned only on an explicit function-field tower satisfying the cited Garcia-Stichtenoth [47] bounds (separately verified arithmetically in garcia_stichtenoth_l32_params).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified in EndToEndDistillation.theorem_1_2_complete, ExplicitF1024Basis.appendix_B_explicit_70_ccz (exact 10 Z, 20 CZ, 70 CCZ count in the explicit Eqs. (18)-(27) self-dual basis over F_2[X]/(X^10+X^3+1)), QubitTranslationAndCircuits (Pauli/Clifford/hierarchy isomorphisms, unique C^kZ decomposition, C <= 120, |CCZ> twirling, qudit/qubit gate teleportation, 4-step reverse conversion), and AlgebraicGeometryCodes.section_5_3_asymptotic_good_family.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.lemma_3_2_1_general without restricting to s = 10.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.css_encodes_k_general (finrank C (cssCodespaceGen D) = (2^s)^k).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.claim_3_2_1_general (distZGen D <= distXGen D).",
+        "errata": []
+      },
+      "c006": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.claim_3_2_3_general (exact preservation of cssCodespaceGen D, logical X_a^beta and Z_a^gamma codeword actions, and commutation relations).",
+        "errata": []
+      },
+      "c007": {
+        "test": "Verified for ALL s >= 5 in QuditHierarchyGeneral.lemma_3_1_1_general. Checked intermediate Eq. (141) at gamma = 1: the exact trace sign is (-1)^s (equals +1 for s = 10, harmless to Lemma 3.1.1 which holds for every s >= 5).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.lemma_3_2_2_general and qubit-translated Eq. (195) in QubitTranslationAndCircuits.qubit_transversal_gate_eq_195.",
+        "errata": []
+      },
+      "c009": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.puncture_triorthogonal_eq_259_260 (Eqs. (259)-(260) and nonzero sigma_i, tau_a) combined with AlgebraicGeometryCodes.scaled_ag_code_sevenfold_and_pair.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Verified for ALL s >= 1 in FiniteFieldAndMultinomial.proposition_2_1_1_general (F_2-linearity, exact balanced fibers of size 2^{s-1}, and tr(gamma^2) = tr(gamma)).",
+        "errata": []
+      },
+      "c011": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.claim_3_2_2_general (exact direct-sum decomposition dualCodeGen (spanG0 D) = Submodule.map (scaleMapGen D.sigma) (spanG1 D) + dualCodeGen (spanG D) with trivial intersection).",
+        "errata": []
+      },
+      "c012": {
+        "test": "Verified for ALL s >= 10 with 3 not dividing s in AlgebraicGeometryCodes.theorem_5_1_single_code, section_5_3_asymptotic_good_family, and garcia_stichtenoth_l32_params (using Stichtenoth [51] function-field interface StichtenothFunctionField and poly-time AG decoder [52,53] from Section 2.3 background).",
+        "errata": []
+      },
+      "c013": {
+        "test": "Verified from divisors and Weil differentials (deg((omega_0)) = 2g - 2) in AlgebraicGeometryCodes.claim_5_1_1_complete.",
+        "errata": []
+      },
+      "c014": {
+        "test": "Verified with the TRUE local adele embedding iota_P(X) (value X at P and 0 elsewhere) in AlgebraicGeometryCodes.claim_5_1_2_complete (correcting an earlier legacy file that reversed iota_P).",
+        "errata": []
+      },
+      "c015": {
+        "test": "Verified for ALL s >= 1 with 3 not dividing s in AlgebraicGeometryCodes.claim_5_1_3_complete (proving both omega_{0 P_i}(1) != 0 and unique nonzero seventh root w_i via gcd(2^s - 1, 7) = 1).",
+        "errata": []
+      },
+      "c016": {
+        "test": "Verified for ALL s >= 1 in TriorthogonalGeneral.claim_5_2_1_general (dual equality and Hamming weight invariance).",
+        "errata": []
+      },
+      "c017": {
+        "test": "Verified from actual shortened AG code C_L(P_{k+1}+...+P_N, A - P_1 - ... - P_k) and Riemann-Roch rank in AlgebraicGeometryCodes.lemma_5_2_1_complete.",
+        "errata": []
+      },
+      "c018": {
+        "test": "Verified in EndToEndDistillation.theorem_6_1_complete, localStochastic_block_pushforward (exact pushforward from zeta = C n |CCZ> faults at rate p_ph to n qudit faults at rate C p_ph), and single_round_distillation_exact_correction (exact recovery of ideal encoded magic state whenever |e| <= t).",
+        "errata": []
+      },
+      "c019": {
+        "test": "Verified over arbitrary characteristic-2 commutative rings and GF2 s in FiniteFieldAndMultinomial.lemma_A_0_1_multinomial_seventh and lemma_A_0_1_gf2.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "All 19 mathematical claims of MagicDistill24 (arXiv:2408.07764v2): Proposition 2.1.1, Lemma A.0.1, Lemma 3.1.1 (s >= 5), Lemmas 3.2.1-3.2.2, Claims 3.2.1-3.2.3, codespace dimension q^k, Claims 5.1.1-5.1.3, puncturing Eqs. (259)-(260), Claim 5.2.1, Lemma 5.2.1, Theorem 5.1 (s >= 10, 3 not dividing s), Theorem 6.1, Theorem 1.2, and Theorem 1.1.",
+      "boundary": "All 19 claims (c001-c019) are completely formalized in Lean 4 at full paper generality (general s >= 1, s >= 5, and s >= 10 with 3 not dividing s) with standard axioms [propext, Classical.choice, Quot.sound] only. External background theorems explicitly cited in Sections 2.3 and 5.3 (Stichtenoth [51] function-field/Riemann-Roch/duality axioms, Hoeholdt-Pellikaan [52] poly-time AG decoder, and existence of the Garcia-Stichtenoth [47] / BBGS [50] tower achieving N_i^{(1)} >= floor(123 g_i / 4)) appear as clean documented interfaces/hypotheses matching the paper's proof structure, with the Garcia-Stichtenoth l = 32 parameter inequalities independently verified in garcia_stichtenoth_l32_params.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete": {
+              "coverage": "full",
+              "note": "End-to-end Theorem 1.1: explicit Omega = 2100, p_th > 0, local stochastic noise pushforward on zeta = 70 n input |CCZ> states, exact radius-t decoding, and output error <= epsilon for all epsilon > 0."
+            },
+            "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation": {
+              "coverage": "partial_support",
+              "note": "Real-analysis entropy/exponential-suppression engine consumed by theorem_1_1_complete."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete": {
+              "coverage": "full",
+              "note": "Full Theorem 1.2 assembly: asymptotically good [[n, k, d]] 2^10-qudit triorthogonal code family with k, d, t = Theta(n), third-level non-Clifford transversal U_1^{(7)}, explicit 70-CCZ qubit decomposition, CCZ gate teleportation, and poly-time Z-decoder."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz": {
+              "coverage": "full",
+              "note": "Unconditional verification of the explicit Eqs. (18)-(27) self-dual basis over F_2[X]/(X^10+X^3+1) yielding 10 Z, 20 CZ, and 70 CCZ gates."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_1_general": {
+              "coverage": "full",
+              "note": "Lemma 3.2.1 proved for every s >= 1: G_1 rows linearly independent and spanG0 D intersect spanG1 D = {0}."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.css_encodes_k_general": {
+              "coverage": "full",
+              "note": "Codespace dimension (2^s)^k proved for every s >= 1."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_1_general": {
+              "coverage": "full",
+              "note": "Claim 3.2.1 proved for every s >= 1: distZGen D <= distXGen D."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_3_general": {
+              "coverage": "full",
+              "note": "Claim 3.2.3 (Eqs. (159)-(161)) proved for every s >= 1: codespace preservation, logical codeword actions, and exact commutation."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_3_1_1_general": {
+              "coverage": "full",
+              "note": "Lemma 3.1.1 proved for ALL s >= 5: U_1^{(7)} is in the third level of the qudit Clifford hierarchy and non-Clifford."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general": {
+              "coverage": "full",
+              "note": "Lemma 3.2.2 proved for ALL s >= 1: (U_1^{(7)})^{tensor n} acts identically to the encoded logical gate (U_1^{(7)})^{tensor k} on all codewords."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.puncture_triorthogonal_eq_259_260": {
+              "coverage": "full",
+              "note": "Section 5.2 puncturing (Eqs. (259)-(260)) proved for ALL s >= 1: punctured matrix is triorthogonal with sigma_i = w_{k+i}^5 != 0 and tau_a = w_a^5 != 0."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.scaled_ag_code_sevenfold_and_pair": {
+              "coverage": "partial_support",
+              "note": "Derives the sevenfold and w^5-pair orthogonality hypotheses (Eqs. (241), (245)-(246)) on the scaled AG code."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.proposition_2_1_1_general": {
+              "coverage": "full",
+              "note": "Proposition 2.1.1 proved for ALL s >= 1: F_2-linearity, balanced 0/1 fibers of size 2^{s-1}, and tr(gamma^2) = tr(gamma)."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_2_general": {
+              "coverage": "full",
+              "note": "Claim 3.2.2 proved for ALL s >= 1: dualCodeGen (spanG0 D) = m_sigma(spanG1 D) + dualCodeGen (spanG D) as a direct sum."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code": {
+              "coverage": "full",
+              "note": "Theorem 5.1 single-code construction (Eqs. (196)-(203)) proved for ALL s >= 10 with 3 not dividing s."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family": {
+              "coverage": "full",
+              "note": "Theorem 5.1 asymptotic family (Eqs. (204)-(206)): k, d, t = Theta(n) with poly-time Z-decoder."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params": {
+              "coverage": "partial_support",
+              "note": "Example 5.3.1 (Eqs. (287)-(296)): verifies g_i >= 24 and N_i^{(1)} > 31 g_i >= floor(123 g_i / 4) for all i >= 3."
+            }
+          }
+        },
+        "c013": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_1_complete": {
+              "coverage": "full",
+              "note": "Claim 5.1.1 proved directly from divisor degrees and deg((omega_0)) = 2g - 2: |P_0| <= g and n'' - g <= N <= n''."
+            }
+          }
+        },
+        "c014": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_2_complete": {
+              "coverage": "full",
+              "note": "Claim 5.1.2 proved with the true local adele embedding iota_P(X) (X at P, 0 elsewhere): iota_P(x_1...x_7) in A_F(7A + E - D) for all P not in P."
+            }
+          }
+        },
+        "c015": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_3_complete": {
+              "coverage": "full",
+              "note": "Claim 5.1.3 proved for ALL s >= 1 with 3 not dividing s: omega_{0 P}(1) != 0 and unique nonzero w with w^7 = omega_{0 P}(1)."
+            }
+          }
+        },
+        "c016": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.claim_5_2_1_general": {
+              "coverage": "full",
+              "note": "Claim 5.2.1 proved for ALL s >= 1: (m_w(C))^perp = m_{w^{-1}}(C^perp) with Hamming-weight preservation."
+            }
+          }
+        },
+        "c017": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_5_2_1_complete": {
+              "coverage": "full",
+              "note": "Lemma 5.2.1 proved from actual shortened AG code C_L(P_{k+1}+...+P_N, A - P_1 - ... - P_k): rowSpaceGen G_0 = m_tilde_w(C_short) with exact Riemann-Roch rank."
+            }
+          }
+        },
+        "c018": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete": {
+              "coverage": "full",
+              "note": "Theorem 6.1 (Eqs. (297)-(306)): constant threshold p_th > 0, local-stochastic pushforward C p_ph, exponential suppression (p_ph / p_th)^{O(zeta)}, and constant overhead zeta / xi(zeta) <= C / c_K."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward": {
+              "coverage": "partial_support",
+              "note": "Proves that grouping zeta = C n local-stochastic faults at rate p_ph into n blocks induces local-stochastic qudit faults at rate C p_ph."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction": {
+              "coverage": "partial_support",
+              "note": "Proves exact syndrome extraction and exact recovery of the ideal encoded magic state for every Z-error e with |e| <= t."
+            }
+          }
+        },
+        "c019": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_multinomial_seventh": {
+              "coverage": "generalization",
+              "note": "Lemma A.0.1 (Eq. (307)) proved over arbitrary characteristic-2 commutative rings."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_gf2": {
+              "coverage": "full",
+              "note": "Lemma A.0.1 (Eq. (307)) instantiated over F_{2^s} for all s >= 1."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Overhead exponent gamma = 0 in C(epsilon) = O(log^gamma(1/epsilon)) (Theorem 1.1, Eq. (11)), i.e. constant overhead zeta / k <= Omega as epsilon -> 0, built from asymptotically good [[n_i, k_i, d_i]] codes with k_i, d_i, t_i = Theta(n_i) (Theorem 5.1/1.2, Eqs. (204)-(206)) and exponential error suppression (p_ph / p_th)^{O(zeta)} = exp(-O(zeta)) (Theorem 6.1, Eqs. (297)-(300)).",
+      "boundary": "All four asymptotic claims (c001, c002, c012, c018) are completely proved end-to-end: section_5_3_asymptotic_good_family proves explicit linear scaling k_i >= n_i/30, d_i >= n_i/30, t_i + 1 >= n_i/300 from any function-field tower satisfying the cited Garcia-Stichtenoth [47] bounds (verified for all i >= 3 in garcia_stichtenoth_l32_params), theorem_6_1_complete proves exponential suppression in zeta = C n and constant overhead zeta / k <= C / c_K, and theorem_1_1_complete closes gamma = 0 with explicit Omega = 2100 and p_th > 0.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete": {
+              "coverage": "full",
+              "note": "Proves gamma = 0 constant-overhead distillation: explicit Omega = 2100 and p_th > 0 with arbitrary target error epsilon > 0 attained at constant ratio zeta / k <= Omega."
+            },
+            "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation": {
+              "coverage": "partial_support",
+              "note": "Entropy-tail and exponential-decay asymptotic engine."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete": {
+              "coverage": "full",
+              "note": "Proves k, d, t = Theta(n) (k >= n/30, d >= n/30, t + 1 >= n/300) for the 2^10-qudit triorthogonal code family."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params": {
+              "coverage": "partial_support",
+              "note": "Example 5.3.1 (Eqs. (287)-(296)): verifies g_i >= 24 and N_i^{(1)} > 31 g_i >= floor(123 g_i / 4) for all i >= 3 in the l = 32 Garcia-Stichtenoth tower."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family": {
+              "coverage": "full",
+              "note": "Proves Eqs. (204)-(206): k_i = Theta(n_i), d_i = Theta(n_i), t_i = Theta(n_i) for all s >= 10 with 3 not dividing s."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params": {
+              "coverage": "partial_support",
+              "note": "Example 5.3.1 (Eqs. (287)-(296)): verifies g_i >= 24 and N_i^{(1)} > 31 g_i >= floor(123 g_i / 4) for all i >= 3 in the l = 32 Garcia-Stichtenoth tower."
+            }
+          }
+        },
+        "c018": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete": {
+              "coverage": "full",
+              "note": "Proves Eqs. (299)-(300): exponential suppression (p_ph / p_th)^{(c_Tl / C) * zeta} <= epsilon and constant overhead zeta / k <= C / c_K."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Qudit-to-qubit translation isomorphisms psi and theta preserving Pauli, Clifford, and third-level Clifford-hierarchy gates (Eqs. (42)-(43), (191)-(195)), transversal action U^{tensor n} = U^{tensor k} (Lemma 3.2.2 and Eq. (195)), unique Z/CZ/CCZ gate decomposition of theta(U_1^{(7)}) with 1 <= C <= 120 (explicitly 10 Z, 20 CZ, 70 CCZ in Appendix B), |CCZ> Clifford twirling (Eqs. (177)-(178), (185)-(187)), qudit & qubit gate teleportation (Eq. (190)), and 4-step Clifford reverse conversion |U_s> -> |CCZ> (Section 4.4, p. 36).",
+      "boundary": "Both circuit claims (c002, c008) are completely proved in QubitTranslationAndCircuits.lean, ExplicitF1024Basis.lean, TriorthogonalGeneral.lean, and EndToEndDistillation.lean, covering exact Pauli/Clifford/hierarchy preservation under thetaMap, qubit-level transversal action (Eq. (195)), unique multi-CZ decomposition (via Moebius inversion), 1 <= C <= C(s,3) (C <= 120 at s = 10, exact C = 70 in the explicit Eqs. (18)-(27) basis), complete |CCZ> twirling channel dephasing, qudit and qubit gate teleportation with exact Clifford corrections, 4-step Clifford reverse conversion |U_s> -> +-|CCZ>, and exact single-round distillation error correction.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete": {
+              "coverage": "full",
+              "note": "Full circuit assembly for Theorem 1.2: third-level non-Clifford qubit gate theta(U_1^{(7)}), 70-CCZ Clifford+CCZ realization, transversal action, and Clifford CCZ teleportation."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.thetaMap_pauli_iso": {
+              "coverage": "full",
+              "note": "Self-dual basis translation thetaMap preserves qudit/qubit Pauli groups exactly."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.thetaMap_preserves_hierarchy": {
+              "coverage": "full",
+              "note": "thetaMap preserves Clifford group and third level of the Clifford hierarchy bijectively."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_ccz_decomposition": {
+              "coverage": "full",
+              "note": "Unique Z/CZ/CCZ circuit decomposition of theta(U_1^{(7)}) with 1 <= C <= C(s, 3)."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz": {
+              "coverage": "full",
+              "note": "Explicit Eqs. (18)-(27) basis yields exact gate counts: 10 Z, 20 CZ, and 70 CCZ gates."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.ccz_twirling_complete": {
+              "coverage": "full",
+              "note": "Complete Section 4.2 |CCZ> twirling theorem: Clifford stabilizers S^{(d)}, orthonormal basis |M_b^{(3)}>, exact diagonal dephasing."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.qudit_gate_teleportation": {
+              "coverage": "full",
+              "note": "Exact Section 4.3 qudit gate teleportation (Eq. (190)) with Clifford correction U X^beta U and Z^delta error propagation."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.ccz_gate_teleportation": {
+              "coverage": "full",
+              "note": "Exact Section 4.4 qubit CCZ gate teleportation with Clifford correction S^{(b)}."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.reverse_conversion_four_step": {
+              "coverage": "full",
+              "note": "Exact Section 4.4 4-step Clifford reverse conversion |U_s> -> +-|CCZ> for all measurement outcomes."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general": {
+              "coverage": "full",
+              "note": "Qudit transversal gate semantics (U_1^{(7)})^{tensor n} = (U_1^{(7)})^{tensor k} on codewords for all s >= 1."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.qubit_transversal_gate_eq_195": {
+              "coverage": "full",
+              "note": "Exact qubit-translated transversal gate action theta(U_1^{(7)})^{tensor n} (Eq. (195)) on self-dual basis codewords."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Magic-state and decoding resource guarantees: zeta = C n input |CCZ> states yield xi(zeta) = k output |CCZ> states with constant overhead zeta / xi(zeta) = C n / k <= Omega (Eqs. (300), (306)), per-qudit CCZ budget 1 <= C <= 120 (explicitly C = 70 in Appendix B), local-stochastic error rate pushforward C p_ph, and O(poly(n))-time Z-decoder of radius t = Theta(n) (Eq. (203)).",
+      "boundary": "All four resource claims (c001, c002, c012, c018) are completely proved: ccz_count_le_120 proves 1 <= C <= 120 for every self-dual basis of F_{2^10}, appendix_B_explicit_70_ccz proves exact C = 70 for the explicit Eqs. (18)-(27) basis, localStochastic_block_pushforward proves exact zeta = C n -> n rate scaling C p_ph, PolyTimeRadiusDecoder carries explicit polynomial-time decoding radius t = Theta(n) in theorem_5_1_single_code / section_5_3_asymptotic_good_family / theorem_1_2_complete, and theorem_6_1_complete / theorem_1_1_complete close exact constant |CCZ> overhead zeta / k <= C / c_K (Omega = 2100).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete": {
+              "coverage": "full",
+              "note": "Proves explicit constant |CCZ> resource overhead (70 n) / k <= Omega = 2100 with radius-t polynomial-time Z-decoder."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete": {
+              "coverage": "full",
+              "note": "Assembles C = 70 CCZ budget per qudit magic state and polynomial-time Z-decoder of radius t = Theta(n)."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.ccz_count_le_120": {
+              "coverage": "full",
+              "note": "Proves 1 <= C <= C(10, 3) = 120 CCZ gates for every self-dual basis of F_{2^10}."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz": {
+              "coverage": "full",
+              "note": "Proves exact per-qudit budget C = 70 CCZ gates in the explicit Eqs. (18)-(27) basis."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code": {
+              "coverage": "full",
+              "note": "Proves existence of O(poly(n))-time Z-decoder (PolyTimeRadiusDecoder) for every radius t satisfying Eq. (203)."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family": {
+              "coverage": "full",
+              "note": "Proves linear decoding radius t = Theta(n) with O(poly(n))-time Z-decoder."
+            }
+          }
+        },
+        "c018": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete": {
+              "coverage": "full",
+              "note": "Proves exact zeta = C n -> xi(zeta) = k constant overhead zeta / xi(zeta) <= C / c_K with local-stochastic pushforward rate C p_ph."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward": {
+              "coverage": "full",
+              "note": "Proves exact pushforward from zeta = C n |CCZ> locations at rate p_ph to n qudit locations at rate C p_ph."
+            },
+            "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction": {
+              "coverage": "full",
+              "note": "Connects radius-t Z-decoding directly to exact noiseless output whenever the number of faulty qudit blocks is <= t."
+            }
+          }
+        }
+      }
+    }
+  }
+}

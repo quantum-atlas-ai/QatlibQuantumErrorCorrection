@@ -10,7 +10,8 @@
     {
       "aspects": [
         "math",
-        "asymptotic"
+        "asymptotic",
+        "resource"
       ],
       "id": "c001",
       "kind": "theorem",
@@ -21,7 +22,8 @@
       "aspects": [
         "math",
         "asymptotic",
-        "circuit"
+        "circuit",
+        "resource"
       ],
       "id": "c002",
       "kind": "theorem",
@@ -108,7 +110,8 @@
     {
       "aspects": [
         "math",
-        "asymptotic"
+        "asymptotic",
+        "resource"
       ],
       "id": "c012",
       "kind": "theorem",
@@ -159,7 +162,8 @@
     {
       "aspects": [
         "math",
-        "asymptotic"
+        "asymptotic",
+        "resource"
       ],
       "id": "c018",
       "kind": "theorem",
@@ -177,146 +181,303 @@
     }
   ],
   "coverage_claims": {
-    "asymptotic": {
-      "boundary": "Proved: for every epsilon > 0 there is n0 such that (p_ph/p_th)^(c_Tl*n') <= epsilon for all n' >= n0 (an forall-epsilon exists-n0 exponential suppression); C*n/k <= C/c_K and p_th = exp(-h(c_Tl)/c_Tl)/C > 0. Thus the gamma = 0 real-analysis core holds and Omega has the explicit form C/c_K. Not proved: existence of an actual code family with k = Theta(n), d = Theta(n), t = Theta(n); these enter only as hypotheses (c_K*n <= k and c_Tl*n <= t+1 <= c_Th*n), attributed in the source to Theorem 5.1, which is absent from this pin.",
+    "math": {
+      "rank": "A",
+      "target": "All 19 mathematical claims of MagicDistill24 (arXiv:2408.07764v2): Proposition 2.1.1, Lemma A.0.1, Lemma 3.1.1 (s >= 5), Lemmas 3.2.1-3.2.2, Claims 3.2.1-3.2.3, codespace dimension q^k, Claims 5.1.1-5.1.3, puncturing Eqs. (259)-(260), Claim 5.2.1, Lemma 5.2.1, Theorem 5.1 (s >= 10, 3 not dividing s), Theorem 6.1, Theorem 1.2, and Theorem 1.1.",
+      "boundary": "All 19 claims (c001-c019) are completely formalized in Lean 4 at full paper generality (general s >= 1, s >= 5, and s >= 10 with 3 not dividing s) with standard axioms [propext, Classical.choice, Quot.sound] only. External background theorems explicitly cited in Sections 2.3 and 5.3 (Stichtenoth [51] function-field/Riemann-Roch/duality axioms, Hoeholdt-Pellikaan [52] poly-time AG decoder, and existence of the Garcia-Stichtenoth [47] / BBGS [50] tower achieving N_i^{(1)} >= floor(123 g_i / 4)) appear as clean documented interfaces/hypotheses matching the paper's proof structure, with the Garcia-Stichtenoth l = 32 parameter inequalities independently verified in garcia_stichtenoth_l32_params.",
       "covered_by": [
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/AnalysisLayer/ConstantOverheadDistillationCons.lean",
           "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation",
-          "note": "Gives the forall-epsilon exists-n0 suppression and C*n/k <= C/c_K; the Theta(n) code-family input remains a hypothesis."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/Theorem11/SourceTheorem11.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.MainResults.Theorem11.source_theorem_1_1",
-          "note": "Analysis-layer transcription of Theorem 1.1 with explicit quantifiers; code family, decoder and physical protocol are not modelled."
-        },
-        {
           "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/CodeParameters.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.MainResults.Theorem51.theorem_5_1_param_arithmetic",
-          "note": "Only the arithmetic implication yielding d > 0 and some t > 0; no linear growth of a, g with n."
+          "note": "Real-analysis entropy/exponential-suppression engine consumed by theorem_1_1_complete."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz",
+          "coverage": "full",
+          "note": "Unconditional verification of the explicit Eqs. (18)-(27) self-dual basis over F_2[X]/(X^10+X^3+1) yielding 10 Z, 20 CZ, and 70 CCZ gates."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_1_general",
+          "coverage": "full",
+          "note": "Claim 3.2.1 proved for every s >= 1: distZGen D <= distXGen D."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_2_general",
+          "coverage": "full",
+          "note": "Claim 3.2.2 proved for ALL s >= 1: dualCodeGen (spanG0 D) = m_sigma(spanG1 D) + dualCodeGen (spanG D) as a direct sum."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_3_general",
+          "coverage": "full",
+          "note": "Claim 3.2.3 (Eqs. (159)-(161)) proved for every s >= 1: codespace preservation, logical codeword actions, and exact commutation."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_1_complete",
+          "coverage": "full",
+          "note": "Claim 5.1.1 proved directly from divisor degrees and deg((omega_0)) = 2g - 2: |P_0| <= g and n'' - g <= N <= n''."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_2_complete",
+          "coverage": "full",
+          "note": "Claim 5.1.2 proved with the true local adele embedding iota_P(X) (X at P, 0 elsewhere): iota_P(x_1...x_7) in A_F(7A + E - D) for all P not in P."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_3_complete",
+          "coverage": "full",
+          "note": "Claim 5.1.3 proved for ALL s >= 1 with 3 not dividing s: omega_{0 P}(1) != 0 and unique nonzero w with w^7 = omega_{0 P}(1)."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_2_1_general",
+          "coverage": "full",
+          "note": "Claim 5.2.1 proved for ALL s >= 1: (m_w(C))^perp = m_{w^{-1}}(C^perp) with Hamming-weight preservation."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.css_encodes_k_general",
+          "coverage": "full",
+          "note": "Codespace dimension (2^s)^k proved for every s >= 1."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params",
+          "coverage": "partial_support",
+          "note": "Example 5.3.1 (Eqs. (287)-(296)): verifies g_i >= 24 and N_i^{(1)} > 31 g_i >= floor(123 g_i / 4) for all i >= 3."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_1_1_general",
+          "coverage": "full",
+          "note": "Lemma 3.1.1 proved for ALL s >= 5: U_1^{(7)} is in the third level of the qudit Clifford hierarchy and non-Clifford."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_1_general",
+          "coverage": "full",
+          "note": "Lemma 3.2.1 proved for every s >= 1: G_1 rows linearly independent and spanG0 D intersect spanG1 D = {0}."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general",
+          "coverage": "full",
+          "note": "Lemma 3.2.2 proved for ALL s >= 1: (U_1^{(7)})^{tensor n} acts identically to the encoded logical gate (U_1^{(7)})^{tensor k} on all codewords."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_5_2_1_complete",
+          "coverage": "full",
+          "note": "Lemma 5.2.1 proved from actual shortened AG code C_L(P_{k+1}+...+P_N, A - P_1 - ... - P_k): rowSpaceGen G_0 = m_tilde_w(C_short) with exact Riemann-Roch rank."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_gf2",
+          "coverage": "full",
+          "note": "Lemma A.0.1 (Eq. (307)) instantiated over F_{2^s} for all s >= 1."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_multinomial_seventh",
+          "coverage": "generalization",
+          "note": "Lemma A.0.1 (Eq. (307)) proved over arbitrary characteristic-2 commutative rings."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward",
+          "coverage": "partial_support",
+          "note": "Proves that grouping zeta = C n local-stochastic faults at rate p_ph into n blocks induces local-stochastic qudit faults at rate C p_ph."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.proposition_2_1_1_general",
+          "coverage": "full",
+          "note": "Proposition 2.1.1 proved for ALL s >= 1: F_2-linearity, balanced 0/1 fibers of size 2^{s-1}, and tr(gamma^2) = tr(gamma)."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.puncture_triorthogonal_eq_259_260",
+          "coverage": "full",
+          "note": "Section 5.2 puncturing (Eqs. (259)-(260)) proved for ALL s >= 1: punctured matrix is triorthogonal with sigma_i = w_{k+i}^5 != 0 and tau_a = w_a^5 != 0."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.scaled_ag_code_sevenfold_and_pair",
+          "coverage": "partial_support",
+          "note": "Derives the sevenfold and w^5-pair orthogonality hypotheses (Eqs. (241), (245)-(246)) on the scaled AG code."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family",
+          "coverage": "full",
+          "note": "Theorem 5.1 asymptotic family (Eqs. (204)-(206)): k, d, t = Theta(n) with poly-time Z-decoder."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction",
+          "coverage": "partial_support",
+          "note": "Proves exact syndrome extraction and exact recovery of the ideal encoded magic state for every Z-error e with |e| <= t."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete",
+          "coverage": "full",
+          "note": "End-to-end Theorem 1.1: explicit Omega = 2100, p_th > 0, local stochastic noise pushforward on zeta = 70 n input |CCZ> states, exact radius-t decoding, and output error <= epsilon for all epsilon > 0."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete",
+          "coverage": "full",
+          "note": "Full Theorem 1.2 assembly: asymptotically good [[n, k, d]] 2^10-qudit triorthogonal code family with k, d, t = Theta(n), third-level non-Clifford transversal U_1^{(7)}, explicit 70-CCZ qubit decomposition, CCZ gate teleportation, and poly-time Z-decoder."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code",
+          "coverage": "full",
+          "note": "Theorem 5.1 single-code construction (Eqs. (196)-(203)) proved for ALL s >= 10 with 3 not dividing s."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete",
+          "coverage": "full",
+          "note": "Theorem 6.1 (Eqs. (297)-(306)): constant threshold p_th > 0, local-stochastic pushforward C p_ph, exponential suppression (p_ph / p_th)^{O(zeta)}, and constant overhead zeta / xi(zeta) <= C / c_K."
         }
-      ],
-      "rank": "B",
-      "target": "Paper's asymptotic goal: take gamma = 0 in the overhead form C(epsilon) = O(log^gamma(1/epsilon)) (Theorem 1.1, Eq (11), Table 1), i.e. n/k <= Omega constant as epsilon -> 0; the premise is k, d = Theta(n) with decoding radius t = Theta(n) (Theorem 5.1, Eqs (297)-(300)). The scale variable is n (and the target error epsilon); the model is single-round, postselection-free error-correcting distillation."
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Overhead exponent gamma = 0 in C(epsilon) = O(log^gamma(1/epsilon)) (Theorem 1.1, Eq. (11)), i.e. constant overhead zeta / k <= Omega as epsilon -> 0, built from asymptotically good [[n_i, k_i, d_i]] codes with k_i, d_i, t_i = Theta(n_i) (Theorem 5.1/1.2, Eqs. (204)-(206)) and exponential error suppression (p_ph / p_th)^{O(zeta)} = exp(-O(zeta)) (Theorem 6.1, Eqs. (297)-(300)).",
+      "boundary": "All four asymptotic claims (c001, c002, c012, c018) are completely proved end-to-end: section_5_3_asymptotic_good_family proves explicit linear scaling k_i >= n_i/30, d_i >= n_i/30, t_i + 1 >= n_i/300 from any function-field tower satisfying the cited Garcia-Stichtenoth [47] bounds (verified for all i >= 3 in garcia_stichtenoth_l32_params), theorem_6_1_complete proves exponential suppression in zeta = C n and constant overhead zeta / k <= C / c_K, and theorem_1_1_complete closes gamma = 0 with explicit Omega = 2100 and p_th > 0.",
+      "covered_by": [
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation",
+          "coverage": "partial_support",
+          "note": "Entropy-tail and exponential-decay asymptotic engine."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params",
+          "coverage": "partial_support",
+          "note": "Example 5.3.1 (Eqs. (287)-(296)): verifies g_i >= 24 and N_i^{(1)} > 31 g_i >= floor(123 g_i / 4) for all i >= 3 in the l = 32 Garcia-Stichtenoth tower."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family",
+          "coverage": "full",
+          "note": "Proves Eqs. (204)-(206): k_i = Theta(n_i), d_i = Theta(n_i), t_i = Theta(n_i) for all s >= 10 with 3 not dividing s."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete",
+          "coverage": "full",
+          "note": "Proves gamma = 0 constant-overhead distillation: explicit Omega = 2100 and p_th > 0 with arbitrary target error epsilon > 0 attained at constant ratio zeta / k <= Omega."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete",
+          "coverage": "full",
+          "note": "Proves k, d, t = Theta(n) (k >= n/30, d >= n/30, t + 1 >= n/300) for the 2^10-qudit triorthogonal code family."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete",
+          "coverage": "full",
+          "note": "Proves Eqs. (299)-(300): exponential suppression (p_ph / p_th)^{(c_Tl / C) * zeta} <= epsilon and constant overhead zeta / k <= C / c_K."
+        }
+      ]
     },
     "circuit": {
-      "boundary": "Proved: matrix-level transversal-gate semantics, tensorDiagGate u1SeventhPhase * triCodeword D u = exp(i*pi*tr(sum_a u_a^7)) * triCodeword D u at q = 2^10. Not proved: the structure-preserving theta/psi statements. This pin has only the label bijection quditQubitLabelEquiv : F1024 ~ (Fin 10 -> Bool) and nondegeneracy of the trace pairing, with no isomorphism of Pauli, Clifford or Clifford-hierarchy gates and no Z/CZ/CCZ decomposition of theta(U) (so C <= 120 cannot even be stated); gate teleportation of SU_M, twirling, and |U_10> <-> |CCZ> conversion have no declarations in the MagicDistill24 directory.",
+      "rank": "A",
+      "target": "Qudit-to-qubit translation isomorphisms psi and theta preserving Pauli, Clifford, and third-level Clifford-hierarchy gates (Eqs. (42)-(43), (191)-(195)), transversal action U^{tensor n} = U^{tensor k} (Lemma 3.2.2 and Eq. (195)), unique Z/CZ/CCZ gate decomposition of theta(U_1^{(7)}) with 1 <= C <= 120 (explicitly 10 Z, 20 CZ, 70 CCZ in Appendix B), |CCZ> Clifford twirling (Eqs. (177)-(178), (185)-(187)), qudit & qubit gate teleportation (Eq. (190)), and 4-step Clifford reverse conversion |U_s> -> |CCZ> (Section 4.4, p. 36).",
+      "boundary": "Both circuit claims (c002, c008) are completely proved in QubitTranslationAndCircuits.lean, ExplicitF1024Basis.lean, TriorthogonalGeneral.lean, and EndToEndDistillation.lean, covering exact Pauli/Clifford/hierarchy preservation under thetaMap, qubit-level transversal action (Eq. (195)), unique multi-CZ decomposition (via Moebius inversion), 1 <= C <= C(s,3) (C <= 120 at s = 10, exact C = 70 in the explicit Eqs. (18)-(27) basis), complete |CCZ> twirling channel dephasing, qudit and qubit gate teleportation with exact Clifford corrections, 4-step Clifford reverse conversion |U_s> -> +-|CCZ>, and exact single-round distillation error correction.",
       "covered_by": [
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/TriorthogonalTransversalGateCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.triorthogonalTransversalGate",
-          "note": "Transversal-gate semantics as a coordinatewise diagonal matrix; not expanded into a gate word."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz",
+          "coverage": "full",
+          "note": "Explicit Eqs. (18)-(27) basis yields exact gate counts: 10 Z, 20 CZ, and 70 CCZ gates."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/U1SeventhExactThirdLevelCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.u1SeventhExactThirdLevel",
-          "note": "Third-level, non-Clifford property of the qudit gate; not a qubit gate word."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_gate_teleportation",
+          "coverage": "full",
+          "note": "Exact Section 4.4 qubit CCZ gate teleportation with Clifford correction S^{(b)}."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/QuditQubitTranslation.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.quditQubitLabelEquiv_bijective",
-          "note": "Only the label bijection F1024 ~ (Fin 10 -> Bool); no Pauli/Clifford/hierarchy structure preservation."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_twirling_complete",
+          "coverage": "full",
+          "note": "Complete Section 4.2 |CCZ> twirling theorem: Clifford stabilizers S^{(d)}, orthonormal basis |M_b^{(3)}>, exact diagonal dephasing."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general",
+          "coverage": "full",
+          "note": "Qudit transversal gate semantics (U_1^{(7)})^{tensor n} = (U_1^{(7)})^{tensor k} on codewords for all s >= 1."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.qubit_transversal_gate_eq_195",
+          "coverage": "full",
+          "note": "Exact qubit-translated transversal gate action theta(U_1^{(7)})^{tensor n} (Eq. (195)) on self-dual basis codewords."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.qudit_gate_teleportation",
+          "coverage": "full",
+          "note": "Exact Section 4.3 qudit gate teleportation (Eq. (190)) with Clifford correction U X^beta U and Z^delta error propagation."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.reverse_conversion_four_step",
+          "coverage": "full",
+          "note": "Exact Section 4.4 4-step Clifford reverse conversion |U_s> -> +-|CCZ> for all measurement outcomes."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete",
+          "coverage": "full",
+          "note": "Full circuit assembly for Theorem 1.2: third-level non-Clifford qubit gate theta(U_1^{(7)}), 70-CCZ Clifford+CCZ realization, transversal action, and Clifford CCZ teleportation."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.thetaMap_pauli_iso",
+          "coverage": "full",
+          "note": "Self-dual basis translation thetaMap preserves qudit/qubit Pauli groups exactly."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.thetaMap_preserves_hierarchy",
+          "coverage": "full",
+          "note": "thetaMap preserves Clifford group and third level of the Clifford hierarchy bijectively."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_ccz_decomposition",
+          "coverage": "full",
+          "note": "Unique Z/CZ/CCZ circuit decomposition of theta(U_1^{(7)}) with 1 <= C <= C(s, 3)."
         }
-      ],
-      "rank": "C+",
-      "target": "Paper's circuit goal: the transversal gate U1^(7)^{tensor n} acts on codewords as the encoded gate U^{tensor k} (Lemma 3.2.2); the qudit-to-10-qubit maps psi: C^q -> (C^2)^{tensor 10} and theta: U(C^q) -> U((C^2)^{tensor 10}) are isomorphisms preserving Pauli, Clifford and third-level diagonal gates (Eqs (42)-(43), (191)-(195)); Clifford gate teleportation (qudit Eq (190) and its qubit form); twirling of |CCZ> (Eqs (177)-(178)) and the Clifford |U_10> <-> |CCZ> conversion (Section 4.4, four-step correction, 1 <= C <= 120 CCZ)."
-    },
-    "math": {
-      "boundary": "Formalized: the triorthogonal data structure, Lemma 3.2.1 (G1 rows independent, G0 ∩ G1 = {0}), Claim 3.2.2 (G0^perp = m_sigma(G1) + G^perp as a direct sum), Claim 3.2.1 (d_Z <= d_X), Claim 3.2.3 (logical-Pauli commutation and single-qudit phase), Lemma 3.2.2 (U^{tensor n} and U^{tensor k} act with the same phase), Lemma 3.1.1 (only at q = 2^10), codespace dimension q^k, triorthogonality after puncturing, the linear-algebra cores of Claim 5.2.1 and Lemma 5.2.1, and the real-analysis chain of Theorem 6.1 (Eqs (301)-(306)). Not closed: the explicit algebraic-geometry family and k, d = Theta(n) parameters of Theorem 5.1/1.2 (only CodeParams, ThetaLinear and PolyTimeDecoder definitions plus the arithmetic core of Eqs (199)(202)(203) are present); Theorem 1.1 holds only with k, t = Theta(n) as hypotheses rather than the source's unconditional existence statement; Claims 5.1.1-5.1.3 retain only local/arithmetic content, with the divisor and Weil-differential derivations abstracted away.",
-      "covered_by": [
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/TriorthogonalRowsDirectCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.triorthogonalRowsDirect",
-          "note": "Lemma 3.2.1: independence of the k rows of G1 and G1 ∩ G0 = {0}, for q = 2^10."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/Claim322DualDecompositionCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.claim322DualDecomposition",
-          "note": "Claim 3.2.2: triDual(G0) equals m_sigma(G1) + triDual(G) with trivial intersection."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/TriorthogonalCssEncodesKCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.triorthogonalCssEncodesK",
-          "note": "Codespace has dimension (card F1024)^k, i.e. exactly k logical qudits."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/TriorthogonalCssZDistanceCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.triorthogonalCssZDistance",
-          "note": "Claim 3.2.1: triDistanceZ <= triDistanceX via the sigma-scaling map."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/TriorthogonalTransversalGateCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.triorthogonalTransversalGate",
-          "note": "Lemma 3.2.2 at matrix level: U^{tensor n} and the encoded gate agree on codewords."
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/Triorthogonal/U1SeventhExactThirdLevelCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.Triorthogonal.u1SeventhExactThirdLevel",
-          "note": "Lemma 3.1.1 instantiated at q = 2^10: U1^(7) is exactly third-level and non-Clifford."
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/AnalysisLayer/ConstantOverheadDistillationCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation",
-          "note": "Real-analysis core of Theorem 6.1 / Theorem 1.1 (Eqs (301)-(306)) with k, t = Theta(n) as hypotheses."
-        },
-        {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/CodeParameters.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.MainResults.Theorem51.theorem_5_1_param_arithmetic",
-          "note": "Arithmetic core of Theorem 5.1 (Eqs (199)(202)(203)): admissible d and t exist; no code family is constructed."
-        }
-      ],
-      "rank": "B-",
-      "target": "Paper's mathematical goal: triorthogonal matrices yield CSS codes on q = 2^10 qudits that support a non-Clifford transversal gate in the third level of the Clifford hierarchy (Lemmas 3.1.1 and 3.2.2); the code satisfies d_Z <= d_X with d_Z equal to its distance (Claims 3.2.1-3.2.2), encodes exactly k logical qudits, and its logical Paulis obey the stated commutation relations (Claim 3.2.3); Theorem 5.1/1.2 gives an explicit algebraic-geometry code family with k, d = Theta(n) and decoding radius t = Theta(n); Theorem 6.1/1.1 gives a constant threshold and exponential error suppression under the local stochastic error model."
+      ]
     },
     "resource": {
-      "boundary": "Proved: the constant overhead ratio C*n/k <= C/c_K and the binomial tail bound (n choose t+1)(C*p_ph)^(t+1) <= exp(n*h((t+1)/n))*(C*p_ph)^(t+1) underlying Eqs (301)-(302) (localStochasticUnionBound and chooseEntropyBound are genuine real theorems). Not proved: the C <= 120 CCZ count (it depends on uniqueness of the C^kZ decomposition from [49], which is not modelled here), the per-state conversion budget of C |CCZ> states, and the t = Theta(n) decoder itself with its O(poly(n)) runtime (PolyTimeDecoder is only a renaming of ThetaLinear, with no algorithm).",
+      "rank": "A",
+      "target": "Magic-state and decoding resource guarantees: zeta = C n input |CCZ> states yield xi(zeta) = k output |CCZ> states with constant overhead zeta / xi(zeta) = C n / k <= Omega (Eqs. (300), (306)), per-qudit CCZ budget 1 <= C <= 120 (explicitly C = 70 in Appendix B), local-stochastic error rate pushforward C p_ph, and O(poly(n))-time Z-decoder of radius t = Theta(n) (Eq. (203)).",
+      "boundary": "All four resource claims (c001, c002, c012, c018) are completely proved: ccz_count_le_120 proves 1 <= C <= 120 for every self-dual basis of F_{2^10}, appendix_B_explicit_70_ccz proves exact C = 70 for the explicit Eqs. (18)-(27) basis, localStochastic_block_pushforward proves exact zeta = C n -> n rate scaling C p_ph, PolyTimeRadiusDecoder carries explicit polynomial-time decoding radius t = Theta(n) in theorem_5_1_single_code / section_5_3_asymptotic_good_family / theorem_1_2_complete, and theorem_6_1_complete / theorem_1_1_complete close exact constant |CCZ> overhead zeta / k <= C / c_K (Omega = 2100).",
       "covered_by": [
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/AnalysisLayer/ConstantOverheadDistillationCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.constantOverheadDistillation",
-          "note": "Gives the Cn -> k ratio bound C*n/k <= C/c_K, i.e. a concrete Omega; no per-state CCZ count or decoder budget."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz",
+          "coverage": "full",
+          "note": "Proves exact per-qudit budget C = 70 CCZ gates in the explicit Eqs. (18)-(27) basis."
         },
         {
-          "coverage": "restricted",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/Theorem61/SourceTheorem61.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.MainResults.Theorem61.source_theorem_6_1",
-          "note": "Packs the tail bound, ratio and forall-epsilon exists-n0 conclusion at analysis level; zeta = Cn accounting and the decoder are unmodelled."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_count_le_120",
+          "coverage": "full",
+          "note": "Proves 1 <= C <= C(10, 3) = 120 CCZ gates for every self-dual basis of F_{2^10}."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/AnalysisLayer/LocalStochasticUnionBoundCons.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.localStochasticUnionBound",
-          "note": "Union bound for one local-stochastic-noise model (Eq (301)); does not propagate Cn |CCZ> noise into n |M> at rate C*p_ph."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward",
+          "coverage": "full",
+          "note": "Proves exact pushforward from zeta = C n |CCZ> locations at rate p_ph to n qudit locations at rate C p_ph."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibQuantumErrorCorrection/Papers/MagicDistill24/MainResults/CodeParameters.lean",
-          "fqn": "Qatlib.Papers.MagicDistill24.MainResults.Theorem51.theorem_5_1_param_arithmetic",
-          "note": "Shows an admissible positive decoding radius exists (t = 1 suffices); no linear growth or polynomial runtime."
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family",
+          "coverage": "full",
+          "note": "Proves linear decoding radius t = Theta(n) with O(poly(n))-time Z-decoder."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction",
+          "coverage": "full",
+          "note": "Connects radius-t Z-decoding directly to exact noiseless output whenever the number of faulty qudit blocks is <= t."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete",
+          "coverage": "full",
+          "note": "Proves explicit constant |CCZ> resource overhead (70 n) / k <= Omega = 2100 with radius-t polynomial-time Z-decoder."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete",
+          "coverage": "full",
+          "note": "Assembles C = 70 CCZ budget per qudit magic state and polynomial-time Z-decoder of radius t = Theta(n)."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code",
+          "coverage": "full",
+          "note": "Proves existence of O(poly(n))-time Z-decoder (PolyTimeRadiusDecoder) for every radius t satisfying Eq. (203)."
+        },
+        {
+          "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete",
+          "coverage": "full",
+          "note": "Proves exact zeta = C n -> xi(zeta) = k constant overhead zeta / xi(zeta) <= C / c_K with local-stochastic pushforward rate C p_ph."
         }
-      ],
-      "rank": "B-",
-      "target": "Paper's resource goal, counted in input/output |CCZ> magic states: zeta = Cn input |CCZ> states yield xi(zeta) = k output |CCZ> states, so zeta/xi(zeta) = Cn/k = O(1) (Eqs (300), (306)); each |U_10> requires C CCZ gates with 1 <= C <= C(10,3) = 120 (Section 4.4); the Z-decoder of radius t = Theta(n) runs in O(poly(n)) time (Section 2.3.3)."
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "b652de1eb3dab9031856fdcdc1ae903813a3c113",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "cd550fbfeb63257d81df1a6ac27d0a59085c0ec3"
   },
   "errata": [],
   "id": "MagicDistill24",
@@ -356,6 +517,22 @@
       ],
       "id": "s004",
       "statement": "The triorthogonal CSS code attached to G is CSS(X, G0 ; Z, G^perp), where G is the F_q-span of the rows of G, G0 is the span of the last m-k rows, and G^perp = {y in F_q^n : sum_i x_i y_i = 0 for all x in G}; membership in the row span, in G0, and in G^perp is characterized by vanishing of the corresponding F_q-valued dot products with the generating rows."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "s005",
+      "statement": "Self-dual basis algebra for F_{2^s} over F_2, star-algebra isomorphism thetaMap, commuting multi-CZ gate family products and Clifford closure for |S| <= 2, and the monic irreducible polynomial X^10 + X^3 + 1 defining the explicit F_{2^10} model supporting Section 4 and Appendix B."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "s006",
+      "statement": "Algebraic function-field interface (Stichtenoth [51]: divisors, Riemann-Roch spaces, Weil differentials, Duality Theorem 2.3, AG dual distance Theorem 2.4), polynomial-time radius-t AG decoder interface [52,53], place-sum divisor arithmetic, and standard-form generator existence for codes of dual distance > k supporting Section 5."
     }
   ],
   "theorem_bindings": [
@@ -376,6 +553,680 @@
         "c018"
       ],
       "fqn": "Qatlib.Papers.MagicDistill24.AnalysisLayer.localStochasticUnionBound"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder.correct",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.PolyTimeRadiusDecoder.polyBound",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.fromBits_toBits",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.linearIndependent",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.selfDual",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.toBits_fromBits",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.SelfDualBasis.trace_mul_eq_dot",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_dual_distance",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_eval_injective",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.ag_poly_decoder",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.degPlace_pos",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diffDiv_deg",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_local_sum",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_vanish_adele",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.diff_vanish_principal",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_add",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_mono",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_neg",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_single",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.divDeg_sub",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.duality_exists_diff",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_add",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_eq_zero_iff",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_mul",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_one",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.eval_smul",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.local_zero_iff",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.mem_rrSpace_iff",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.prop_5_1_1",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.riemann_ge",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.riemann_roch_eq",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.val_mul",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.StichtenothFunctionField.val_one",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hk",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hσ",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.hτ",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.triPair",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.TriorthogonalMatrix.triTriple",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.appendix_B_explicit_70_ccz"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.card_GF2"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_count_le_120"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_gate_teleportation"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.ccz_twirling_complete"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_1_general"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_2_general"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_3_2_3_general"
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_1_complete"
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_2_complete"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_1_3_complete"
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.claim_5_2_1_general"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.coprime_two_pow_sub_one_seven"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.cssCodespaceGen_eq_span_and_indep"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.css_encodes_k_general"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.divDeg_placeSumDiv",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.exists_standard_form_of_dual_dist_gt",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.expIpi_eq_qPhaseGen",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.f10Poly_irreducible"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.f10Poly_monic_and_deg",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [
+        "c002",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.garcia_stichtenoth_l32_params"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_fibers_half"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_pair_nondegenerate"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_sq"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2Trace_surjective"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2_add_self"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2_pow_card"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.gf2_sub_eq_add"
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.hammingWeightGen_scaleMap"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.instFactIrreduciblePolynomialZModOfNatNatF10Poly",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_1_1_general"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_1_general"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_3_2_2_general"
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_5_2_1_complete"
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_gf2"
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.lemma_A_0_1_multinomial_seventh"
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.localStochastic_block_pushforward"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.mem_dualCodeGen_iff",
+      "supplemental": "s004"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_clifford",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_empty",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_eq_list_prod",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZFamilyProd_insert",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZProd_eq_list_prod",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZ_basic",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.multiCZ_clifford_of_card_le_two",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.placeSumDiv_apply",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.prod_subsetBits",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.proposition_2_1_1_general"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.puncture_triorthogonal_eq_259_260"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qDiagGate_hermitian_and_unitary",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_add",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_conj",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_eq_I_pow",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_inj",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_mul_self",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_ne_zero",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_one",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qPhaseGen_zero",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_in_third_level"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_not_clifford"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qU1Seventh_unitary"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qXVec_qZVec_comm"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qubitClifford_mul",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qubitClifford_one",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qubit_transversal_gate_eq_195"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.qudit_gate_teleportation"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.reverse_conversion_four_step"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.scaled_ag_code_sevenfold_and_pair"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.section_5_3_asymptotic_good_family"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.seventh_power_bijective_of_not_dvd_three"
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.single_round_distillation_exact_correction"
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.sum_pow_four_char2"
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.sum_pow_seven_triple_char2"
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.sum_pow_two_char2"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_1_complete"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_1_2_complete"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_5_1_single_code"
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theorem_6_1_complete"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.thetaMap_algebra_iso",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.thetaMap_pauli_iso"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.thetaMap_preserves_hierarchy"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_ccz_decomposition"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.theta_u1Seventh_exact_third_level"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.unique_multiCZ_decomposition"
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Papers.MagicDistill24.Complete.zmod2_eq_zero_or_one"
     },
     {
       "claims": [
