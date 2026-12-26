@@ -110,6 +110,7 @@ public import QatlibQuantumErrorCorrection.Papers.OneShotLDPC23.MainResults.Sequ
 public import QatlibQuantumErrorCorrection.Papers.OneShotLDPC23.MainResults.Stochastic.NoiseTail
 public import QatlibQuantumErrorCorrection.Papers.OneShotLDPC23.MainResults.Stochastic.RepeatedRounds
 public import QatlibQuantumErrorCorrection.Papers.OneShotLDPC23.MainResults.SyndromeSupport
+public import QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory
 public import QatlibQuantumErrorCorrection.Papers.PerfectQEC96.Construction.SourceSyndromes
 public import QatlibQuantumErrorCorrection.Papers.PerfectQEC96.FiveQubit
 public import QatlibQuantumErrorCorrection.Papers.ProductCss22.Asymmetric
