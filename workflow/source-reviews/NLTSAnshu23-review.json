@@ -1,0 +1,236 @@
+{
+  "paper_id": "NLTSAnshu23",
+  "source_sha256": "40580d390bcb40290e614236aba68cf69ecb79dc161572b55bdc695a972c562b",
+  "library_commit": "eaf56c2e4840ff14a16c2b2eb1229ecc9c408b01",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Theorem 1 (p. 2): explicit family of O(1)-local, commuting, frustration-free Hamiltonians with m = Theta(n) terms and fixed eps > 0 where every state with tr(H rho) < eps n requires circuit depth Omega(log n)": [
+        "c001"
+      ],
+      "Lemma 2 (p. 4): under 2 c_1 eps_1 <= ((k-1)/(4n))^2, standard-basis and Hadamard-basis distributions cannot both place mass >= 99/100 on single Property-1 clusters": [
+        "c002"
+      ],
+      "Theorem 5 (p. 5): quantitative NLTS depth lower bound Omega(log n) for any [[n, k, d]] CSS code satisfying Property 1 with energy below threshold eps, and constant threshold for constant-rate linear-distance codes": [
+        "c003"
+      ],
+      "Lemma 8 (p. 6): any binary matrix A in F_2^{m x n} that is (nu, delta/mu)-expanding on V is (delta, mu, nu)-clustering on V": [
+        "c004"
+      ],
+      "Section 3 (p. 6): small-set expansion of H_z, H_x on minimal representatives V^z_delta, V^x_delta implies Property 1 for all approximate codewords in G^z_delta, G^x_delta (and Footnote 3 linear distance at delta = 0)": [
+        "c005"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Theorem 1 (p. 2) asserts existence of a fixed constant eps > 0 and an explicit family of O(1)-local, commuting, frustration-free Hamiltonians H^{(n)} with m = Theta(n) local terms such that every pure or mixed state with tr(H^{(n)} rho) < eps n requires circuit depth Omega(log n), using cited good expanding qLDPC families (Section 3, Theorems 9/10).",
+        "asymptotic": "Theorem 1 (p. 2) establishes fixed eps > 0 independent of n, m = Theta(n) local terms, linear quantum distance d = Omega(n), and circuit complexity Omega(log n) for all states with energy < eps n."
+      },
+      "c002": {
+        "math": "Lemma 2 (p. 4) asserts that for any quantum state and any eps_1 satisfying 2 c_1 eps_1 <= ((k-1)/(4n))^2, either every Z-cluster B_i^z has D_z(B_i^z) < 99/100 or every X-cluster B_j^x has D_x(B_j^x) < 99/100."
+      },
+      "c003": {
+        "math": "Theorem 5 (p. 5) asserts that for any [[n, k, d]] CSS code satisfying Property 1 with parameters (delta_0, c_1, c_2) and any state with tr(H rho) <= eps n below the threshold (verbatim for c_1 >= 1 and with c_1 delta_0 for all c_1 > 0; p. 5 typo for 0 < c_1 < 1 recorded in e001), preparing rho requires circuit depth Omega(log n).",
+        "asymptotic": "Theorem 5 (p. 5) establishes explicit circuit depth lower bound >= (1/(3 ln 2)) ln n + (2/(3 ln 2)) ln(c_2/16) - 1 = Omega(log n) and shows that for constant-rate, linear-distance codes with m_x, m_z = Omega(n) satisfying Property 1, the energy-density threshold eps is bounded below by a positive constant."
+      },
+      "c004": {
+        "math": "Lemma 8 (p. 6) asserts that any matrix A in F_2^{m x n} that is (nu, delta/mu)-expanding on a subset V is (delta, mu, nu)-clustering on V."
+      },
+      "c005": {
+        "math": "Section 3 (p. 6) asserts that small-set expansion of H_z on minimal representatives V^z_delta and H_x on V^x_delta implies Property 1 for every approximate codeword y in G^z_delta and G^x_delta (and linear quantum distance d >= c_2 n at delta = 0, Footnote 3)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified end-to-end in theorem1_nlts_complete from GoodExpandingQLDPCFamily (cited Section 3 Theorems 9/10 interface): Hermitian, PSD, commuting, O(1)-local, frustration-free (explicit ground state |0_L>), m = Theta(n) distinct terms, linear distance d >= alpha n, and depth >= (1/(6 ln 2)) ln n for all low-energy pure and mixed states prepared by any 2-qubit circuit with arbitrary ancillas.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Proved from first principles in lemma2_complete for all pure and mixed DensityMatrix states using spectral-decomposition Fact 3 (fact3_density), exact Hamming-ball volume bound 2^{2 sqrt(p) n}, and exact Property-1 equivalence-class clusters with the exact ((k-1)/(4n))^2 bound.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Proved end-to-end from Markov concentration, Lemma 2, greedy bipartition (Footnote 1), and first-principles 2-qubit circuit light-cone pruning + shifted Chebyshev Fact 4 (theorem5_complete for all c_1 > 0 with c_1 delta_0; theorem5_printed_of_c1_ge_one verbatim for all c_1 >= 1). Verified boundary at 0 < c_1 < 1 and proved concrete depth-0 counterexample on [[2r, 2r-2, 2]] (theorem5_printed_counterexample_small_c1), recorded as confirmed typo erratum e001.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Directly verified for arbitrary binary matrices A in F_2^{m x n} and arbitrary subsets V (expansion_implies_clustering).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Verified for all 0 <= delta < delta_0 (including delta = 0) and all approximate codewords y in G^z_delta, G^x_delta by coset minimum-weight reduction to minimal representatives (property1_of_expansion_complete, expansion_on_minimal_implies_property1_side, linear_distance_of_property1).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Derive the explicit O(1)-local commuting frustration-free NLTS Hamiltonian family and Omega(log n) circuit-depth lower bound for all low-energy pure and mixed states from good expanding CSS codes (Theorems 1 & 5, Lemmas 2 & 8, Section 3 Property 1, and first-principles Facts 3 & 4).",
+      "boundary": "All five original claims (c001-c005) are completely formalized in Lean 4 without axioms beyond [propext, Classical.choice, Quot.sound], taking cited external good expanding qLDPC families (Section 3 Theorems 9/10) as an explicit interface GoodExpandingQLDPCFamily. The confirmed p. 5 printed Theorem 5 typo omitting c_1 on delta_0 when 0 < c_1 < 1 is independently documented as erratum e001.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem1_nlts_complete": {
+              "coverage": "full",
+              "note": "Constructs O(1)-local, commuting, frustration-free CSS Hamiltonians with m = Theta(n) terms and linear distance from any good expanding qLDPC family and proves Omega(log n) circuit depth for all pure and mixed states with tr(H rho) < eps n."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.css_localHamiltonian_properties": {
+              "coverage": "partial_support",
+              "note": "Verifies Hermitian, PSD, commuting, q-local, and frustration-free (with explicit ground state |0_L>) properties of the CSS local Hamiltonian."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.localHamiltonian_eq_cssHamOp": {
+              "coverage": "partial_support",
+              "note": "Proves exact term count m_z + m_x and exact energy equality between LocalHamiltonian and cssHamOp."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.linear_distance_of_property1": {
+              "coverage": "partial_support",
+              "note": "Footnote 3: Property 1 at delta = 0 yields linear quantum distance d >= c_2 n."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.lemma2_complete": {
+              "coverage": "full",
+              "note": "Complete Lemma 2 for all pure and mixed density matrices on actual Property-1 clusters under exact condition 2 c_1 eps_1 <= ((k-1)/(4n))^2."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.fact3_density": {
+              "coverage": "partial_support",
+              "note": "First-principles proof of Fact 3 uncertainty inequality for arbitrary pure and mixed density matrices."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.hammingBall_card_le_two_pow_sqrt": {
+              "coverage": "partial_support",
+              "note": "Exact Hamming-ball cardinality bound |B(0, r)| <= 2^{2 sqrt(p) n}."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.clustersZ_properties": {
+              "coverage": "partial_support",
+              "note": "Z-side Property-1 cluster partition, inter-cluster separation >= c_2 n, and exact cluster cardinality bound."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.clustersX_properties": {
+              "coverage": "partial_support",
+              "note": "X-side Property-1 cluster partition, inter-cluster separation >= c_2 n, and exact cluster cardinality bound."
+            },
+            "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.lemma2_no_simultaneous_concentration": {
+              "coverage": "partial_support",
+              "note": "Legacy conditional Lemma 2 under external uncertainty and cluster-size assumptions."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_complete": {
+              "coverage": "full",
+              "note": "Complete quantitative Theorem 5 depth lower bound for all c_1 > 0 under the proof-exact threshold correctedEpsilonBound (with c_1 * delta_0 inside min) and all 2-qubit circuits with arbitrary ancillas."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_of_c1_ge_one": {
+              "coverage": "full",
+              "note": "Verbatim printed Theorem 5 threshold holds for all c_1 >= 1 (covering all Section 3 qLDPC codes; p. 5 typo for 0 < c_1 < 1 recorded in e001)."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.fact4_circuit_depth_lower_bound": {
+              "coverage": "partial_support",
+              "note": "First-principles Fact 4 depth lower bound via backward light-cone pruning, forward light cones, and shifted Chebyshev polynomials."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.markov_approxCodewords_mass": {
+              "coverage": "partial_support",
+              "note": "Markov concentration proving D_z(G^z_{eps_1}) >= 199/200 and D_x(G^x_{eps_1}) >= 199/200 from tr(H rho) <= eps n."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.greedy_cluster_bipartition": {
+              "coverage": "partial_support",
+              "note": "Footnote 1 greedy bipartition of clusters into distance->= c_2 n separated subsets each of mass >= 1/400."
+            },
+            "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive": {
+              "coverage": "partial_support",
+              "note": "Uniform positive constant lower bound on epsilonBound for constant-rate, linear-distance, m = Theta(n) codes."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_clustering": {
+              "coverage": "full",
+              "note": "Exact Lemma 8: (nu, delta/mu)-expansion on V implies (delta, mu, nu)-clustering on V for any binary matrix A."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.property1_of_expansion_complete": {
+              "coverage": "full",
+              "note": "Complete Section 3 derivation of Property 1 on all approximate codewords G^z_delta, G^x_delta for all 0 <= delta < delta_0 from expansion on minimal representatives V^z_delta, V^x_delta."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.expansion_on_minimal_implies_property1_side": {
+              "coverage": "partial_support",
+              "note": "Single-sided coset minimum-weight reduction from expansion on V_delta to Property 1 on all of G_delta (including delta = 0)."
+            },
+            "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_property1_on_minimal_representatives": {
+              "coverage": "partial_support",
+              "note": "Legacy minimal-representative dichotomy for delta > 0."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Establish fixed energy-density threshold eps > 0, m = Theta(n) local terms, linear quantum distance, and Omega(log n) preparation circuit depth for all low-energy states in Theorems 1 and 5.",
+      "boundary": "Both asymptotic claims (c001, c003) are completely formalized with explicit constants c_depth = 1/(6 ln 2), m_1 = 2 m_lo, m_2 = 2 m_hi, and uniform eps > 0; confirmed p. 5 Theorem 5 typo for 0 < c_1 < 1 is independently recorded in e001.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem1_nlts_complete": {
+              "coverage": "full",
+              "note": "Establishes fixed eps > 0, m = Theta(n) local terms, linear distance d >= alpha n, and explicit circuit depth >= (1/(6 ln 2)) ln n = Omega(log n) for all states with tr(H rho) < eps n."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_complete": {
+              "coverage": "full",
+              "note": "Quantitative Omega(log n) circuit depth lower bound >= (1/(3 ln 2)) ln n + (2/(3 ln 2)) ln(c_2/16) - 1 for all c_1 > 0 under correctedEpsilonBound."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_of_c1_ge_one": {
+              "coverage": "full",
+              "note": "Verbatim printed Theorem 5 Omega(log n) bound for all c_1 >= 1 (p. 5 typo for 0 < c_1 < 1 recorded in e001)."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_omega_log_constant": {
+              "coverage": "full",
+              "note": "Explicit N_0 threshold yielding uniform Omega(log n) bound >= (1/(6 ln 2)) ln n for all n >= N_0."
+            },
+            "Qatlib.Papers.NLTSAnshu23.Complete.fact4_omega_log": {
+              "coverage": "partial_support",
+              "note": "Logarithmic depth lower bound from Fact 4 for linear separation u >= c_2 n and constant mass 1/400."
+            },
+            "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive": {
+              "coverage": "partial_support",
+              "note": "Uniform constant lower bound on epsilonBound for constant-rate, linear-distance, m = Theta(n) codes."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Theorems 1 and 5 and Fact 4 prove circuit-depth lower bounds against arbitrary preparation circuits; the paper's explicit construction is a local Hamiltonian family rather than a quantum circuit algorithm. All depth lower bounds are evaluated in the math and asymptotic dimensions."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The complexity conclusions are circuit-depth lower bounds on arbitrary low-energy states; code rate, distance, check count, and locality characterize the Hamiltonian family rather than a resource budget for a specific preparation algorithm or protocol."
+    }
+  }
+}

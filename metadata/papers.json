@@ -670,13 +670,17 @@
     "claims": 5,
     "file": "metadata/papers/NLTSAnshu23.json",
     "modules": [
+      "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.Complete.CircuitDepthAndFact4",
+      "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.Complete.ClusteringAndLemma2",
+      "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.Complete.MainTheoremsAndErratum",
+      "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.Complete.QuantumStatesAndFact3",
       "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.MainResults.Lemma2.SourceLemma2",
       "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.MainResults.Lemma8.SourceLemma8",
       "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.MainResults.Model.SourceModel",
       "QatlibQuantumErrorCorrection.Papers.NLTSAnshu23.MainResults.UniformBound"
     ],
-    "supplemental_results": 2,
-    "theorems": 6,
+    "supplemental_results": 3,
+    "theorems": 123,
     "title": "NLTS Hamiltonians from good quantum codes",
     "year": "2023"
   },

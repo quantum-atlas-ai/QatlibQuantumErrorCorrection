@@ -59,6 +59,36 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2408.07764",
+      "aliases": [],
+      "source_version": "2408.07764v2",
+      "source_sha256": "78314cae70de7be3c24b20ce80466992d69f53a7da51023963aa66b6811199ec",
+      "implementations": [
+        {
+          "library": "QatlibQuantumErrorCorrection",
+          "paper_path": "metadata/papers/MagicDistill24.json",
+          "lean_commit": "cd550fbfeb63257d81df1a6ac27d0a59085c0ec3",
+          "rating_source": "paper_record"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2206.13228",
+      "aliases": [
+        "doi:10.1145/3564246.3585114"
+      ],
+      "source_version": "2206.13228v4",
+      "source_sha256": "40580d390bcb40290e614236aba68cf69ecb79dc161572b55bdc695a972c562b",
+      "implementations": [
+        {
+          "library": "QatlibQuantumErrorCorrection",
+          "paper_path": "metadata/papers/NLTSAnshu23.json",
+          "lean_commit": "eaf56c2e4840ff14a16c2b2eb1229ecc9c408b01",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

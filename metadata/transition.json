@@ -1,8 +1,9 @@
 {
-  "base_metadata_commit": "c5da5436168cdf19ed58517a61a27a372de17258",
-  "candidate_library_commit": "cd550fbfeb63257d81df1a6ac27d0a59085c0ec3",
+  "base_metadata_commit": "3fe8d78d69163a713fe683a5da017075b360edc0",
+  "candidate_library_commit": "eaf56c2e4840ff14a16c2b2eb1229ecc9c408b01",
   "retained_papers": {
     "ConcatCss21": "a2927043ea55d910eac64f6628b1b602f6c2c10d43fbf69b03fa492d77ca6088",
+    "MagicDistill24": "77be50f4c0cc21b39db6154da29c0b4cbe20e6b35da45d09525f7a79b2f906cf",
     "PerfectQEC96": "0259e562f1d5980c6be92aa9a1cd4cdb353f029e27639bc84a7f40a02922009d",
     "ProductCss22": "9db35d595968133e2ba4636369203d66b6a90ff03facd0ff32f1ea354c16c62d",
     "StabClassic96": "6bf5cde1919c88d886eaa503bae8c54a22192d9a5e409999ba4c30539dae43cc"

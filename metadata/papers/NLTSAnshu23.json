@@ -53,52 +53,192 @@
     }
   ],
   "coverage_claims": {
-    "asymptotic": {
-      "boundary": "在 k≥κn 且 mₓ、m_z 均≥Mn 时已给出阈值的一致正下界，保留 (k−1)/(4n) 因子。尚未构造对应族并由分离事件推出深度下界。受限簇界不代替原文深度结论。",
+    "math": {
+      "rank": "A",
+      "target": "Derive the explicit O(1)-local commuting frustration-free NLTS Hamiltonian family and Omega(log n) circuit-depth lower bound for all low-energy pure and mixed states from good expanding CSS codes (Theorems 1 & 5, Lemmas 2 & 8, Section 3 Property 1, and first-principles Facts 3 & 4).",
+      "boundary": "All five original claims (c001-c005) are completely formalized in Lean 4 without axioms beyond [propext, Classical.choice, Quot.sound], taking cited external good expanding qLDPC families (Section 3 Theorems 9/10) as an explicit interface GoodExpandingQLDPCFamily. The confirmed p. 5 printed Theorem 5 typo omitting c_1 on delta_0 when 0 < c_1 < 1 is independently documented as erratum e001.",
       "covered_by": [
         {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive"
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.clustersX_properties",
+          "coverage": "partial_support",
+          "note": "X-side Property-1 cluster partition, inter-cluster separation >= c_2 n, and exact cluster cardinality bound."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.clustersZ_properties",
+          "coverage": "partial_support",
+          "note": "Z-side Property-1 cluster partition, inter-cluster separation >= c_2 n, and exact cluster cardinality bound."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.css_localHamiltonian_properties",
+          "coverage": "partial_support",
+          "note": "Verifies Hermitian, PSD, commuting, q-local, and frustration-free (with explicit ground state |0_L>) properties of the CSS local Hamiltonian."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.expansion_on_minimal_implies_property1_side",
+          "coverage": "partial_support",
+          "note": "Single-sided coset minimum-weight reduction from expansion on V_delta to Property 1 on all of G_delta (including delta = 0)."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact3_density",
+          "coverage": "partial_support",
+          "note": "First-principles proof of Fact 3 uncertainty inequality for arbitrary pure and mixed density matrices."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact4_circuit_depth_lower_bound",
+          "coverage": "partial_support",
+          "note": "First-principles Fact 4 depth lower bound via backward light-cone pruning, forward light cones, and shifted Chebyshev polynomials."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.greedy_cluster_bipartition",
+          "coverage": "partial_support",
+          "note": "Footnote 1 greedy bipartition of clusters into distance->= c_2 n separated subsets each of mass >= 1/400."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hammingBall_card_le_two_pow_sqrt",
+          "coverage": "partial_support",
+          "note": "Exact Hamming-ball cardinality bound |B(0, r)| <= 2^{2 sqrt(p) n}."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.lemma2_complete",
+          "coverage": "full",
+          "note": "Complete Lemma 2 for all pure and mixed density matrices on actual Property-1 clusters under exact condition 2 c_1 eps_1 <= ((k-1)/(4n))^2."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.linear_distance_of_property1",
+          "coverage": "partial_support",
+          "note": "Footnote 3: Property 1 at delta = 0 yields linear quantum distance d >= c_2 n."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.localHamiltonian_eq_cssHamOp",
+          "coverage": "partial_support",
+          "note": "Proves exact term count m_z + m_x and exact energy equality between LocalHamiltonian and cssHamOp."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.markov_approxCodewords_mass",
+          "coverage": "partial_support",
+          "note": "Markov concentration proving D_z(G^z_{eps_1}) >= 199/200 and D_x(G^x_{eps_1}) >= 199/200 from tr(H rho) <= eps n."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.property1_of_expansion_complete",
+          "coverage": "full",
+          "note": "Complete Section 3 derivation of Property 1 on all approximate codewords G^z_delta, G^x_delta for all 0 <= delta < delta_0 from expansion on minimal representatives V^z_delta, V^x_delta."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem1_nlts_complete",
+          "coverage": "full",
+          "note": "Constructs O(1)-local, commuting, frustration-free CSS Hamiltonians with m = Theta(n) terms and linear distance from any good expanding qLDPC family and proves Omega(log n) circuit depth for all pure and mixed states with tr(H rho) < eps n."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_complete",
+          "coverage": "full",
+          "note": "Complete quantitative Theorem 5 depth lower bound for all c_1 > 0 under the proof-exact threshold correctedEpsilonBound (with c_1 * delta_0 inside min) and all 2-qubit circuits with arbitrary ancillas."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_of_c1_ge_one",
+          "coverage": "full",
+          "note": "Verbatim printed Theorem 5 threshold holds for all c_1 >= 1 (covering all Section 3 qLDPC codes; p. 5 typo for 0 < c_1 < 1 recorded in e001)."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.lemma2_no_simultaneous_concentration",
+          "coverage": "partial_support",
+          "note": "Legacy conditional Lemma 2 under external uncertainty and cluster-size assumptions."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_clustering",
+          "coverage": "full",
+          "note": "Exact Lemma 8: (nu, delta/mu)-expansion on V implies (delta, mu, nu)-clustering on V for any binary matrix A."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_property1_on_minimal_representatives",
+          "coverage": "partial_support",
+          "note": "Legacy minimal-representative dichotomy for delta > 0."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive",
+          "coverage": "partial_support",
+          "note": "Uniform positive constant lower bound on epsilonBound for constant-rate, linear-distance, m = Theta(n) codes."
         }
-      ],
-      "rank": "C",
-      "target": "存在固定 ε>0，m=Θ(n)，所有满足能量阈值的态均需 Ω(log n) 制备深度。"
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Establish fixed energy-density threshold eps > 0, m = Theta(n) local terms, linear quantum distance, and Omega(log n) preparation circuit depth for all low-energy states in Theorems 1 and 5.",
+      "boundary": "Both asymptotic claims (c001, c003) are completely formalized with explicit constants c_depth = 1/(6 ln 2), m_1 = 2 m_lo, m_2 = 2 m_hi, and uniform eps > 0; confirmed p. 5 Theorem 5 typo for 0 < c_1 < 1 is independently recorded in e001.",
+      "covered_by": [
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact4_omega_log",
+          "coverage": "partial_support",
+          "note": "Logarithmic depth lower bound from Fact 4 for linear separation u >= c_2 n and constant mass 1/400."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem1_nlts_complete",
+          "coverage": "full",
+          "note": "Establishes fixed eps > 0, m = Theta(n) local terms, linear distance d >= alpha n, and explicit circuit depth >= (1/(6 ln 2)) ln n = Omega(log n) for all states with tr(H rho) < eps n."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_complete",
+          "coverage": "full",
+          "note": "Quantitative Omega(log n) circuit depth lower bound >= (1/(3 ln 2)) ln n + (2/(3 ln 2)) ln(c_2/16) - 1 for all c_1 > 0 under correctedEpsilonBound."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_omega_log_constant",
+          "coverage": "full",
+          "note": "Explicit N_0 threshold yielding uniform Omega(log n) bound >= (1/(6 ln 2)) ln n for all n >= N_0."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_of_c1_ge_one",
+          "coverage": "full",
+          "note": "Verbatim printed Theorem 5 Omega(log n) bound for all c_1 >= 1 (p. 5 typo for 0 < c_1 < 1 recorded in e001)."
+        },
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive",
+          "coverage": "partial_support",
+          "note": "Uniform constant lower bound on epsilonBound for constant-rate, linear-distance, m = Theta(n) codes."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "Theorem 1、5 与 Fact 4 的结论是对任意制备电路给出的深度下界；电路在该论证中只是被量化的模型，原文的显式构造是 Hamiltonian 族。已形式化内容中不含电路深度定理，深度下界的数学与渐近内容在 math、asymptotic 维核对。"
-    },
-    "math": {
-      "boundary": "已证指定集合上的扩张推出聚类，以及最小代表上的二分结论。Lemma 2 在外供不确定性条件及更严格的簇大小界 2^r·2^(2√(2c₁ε₁n))下成立。仍缺实际测量与原簇估计的连接、好码实例及 Fact 4 到低能态的推导。",
-      "covered_by": [
-        {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_clustering"
-        },
-        {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_property1_on_minimal_representatives"
-        },
-        {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.lemma2_no_simultaneous_concentration"
-        },
-        {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.cluster_radical_bound"
-        },
-        {
-          "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive"
-        }
-      ],
-      "rank": "C",
-      "target": "由好 CSS 码的聚类性质建立显式 NLTS 哈密顿量族及低能态深度下界。"
+      "reason": "Theorems 1 and 5 and Fact 4 prove circuit-depth lower bounds against arbitrary preparation circuits; the paper's explicit construction is a local Hamiltonian family rather than a quantum circuit algorithm. All depth lower bounds are evaluated in the math and asymptotic dimensions."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "原文的复杂度结论是任意低能态制备的深度下界；码率、距离、校验数量与局域性只用于描述 Hamiltonian 族。原文未给出某个制备算法或协议的费用预算。"
+      "reason": "The complexity conclusions are circuit-depth lower bounds on arbitrary low-energy states; code rate, distance, check count, and locality characterize the Hamiltonian family rather than a resource budget for a specific preparation algorithm or protocol."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "eaf56c2e4840ff14a16c2b2eb1229ecc9c408b01"
   },
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "Page 5 Theorem 5 omits the factor c_1 multiplying delta_0 inside min when pulling 1/c_1 outside min: the p. 4 proof requires 2 eps_1 < delta_0, 4 c_1 eps_1 < c_2, and 2 c_1 eps_1 <= ((k-1)/(4n))^2, which yields eps < (1/(400 c_1)) (min{m_x, m_z}/n) min{((k-1)/(4n))^2, c_1 delta_0, c_2/2}. When 0 < c_1 < 1 the printed formula is strictly weaker and false.",
+      "source": {
+        "locator": "arXiv:2206.13228v4, p. 5, Theorem 5 (compare p. 4 proof inequalities 2 eps_1 < delta_0 and 4 c_1 eps_1 < c_2)",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2206.13228v4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Directly verified against fixed arXiv:2206.13228v4 pp. 4-5 and formally proved in theorem5_printed_counterexample_small_c1: for every r >= 2, the commuting, frustration-free [[2r, 2r-2, 2]] all-ones CSS code satisfies Property 1 with delta_0 = 1/2, c_2 = 1/r, and arbitrarily small c_1 > 0, making printed epsilonBound exceed 1/(2r) while the depth-0 product state |0>^{tensor 2r} has energy 1/2 = eps * n. Replacing delta_0 by c_1 * delta_0 (theorem5_complete) or requiring c_1 >= 1 (theorem5_printed_of_c1_ge_one, always achievable by hasProperty1_mono_c1) completely repairs Theorem 5 without affecting Theorem 1."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_counterexample_small_c1",
+          "file": "QatlibQuantumErrorCorrection/Papers/NLTSAnshu23/Complete/MainTheoremsAndErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "id": "NLTSAnshu23",
   "relations": [],
   "source": {
@@ -107,7 +247,7 @@
     "url": "https://arxiv.org/abs/2206.13228v4",
     "version": "v4"
   },
-  "summary": "论文证明 NLTS 猜想：常速率、线性距离 qLDPC 码对应的局域 Hamiltonian（O(1)-局部、无挫折对易、项数 m = Theta(n)、零基态能量）存在固定 eps > 0，使所有 tr(H psi) < eps n 的态都需要 Omega(log n) 的电路深度（Theorem 1，定量版 Theorem 5）。核心中间性质是 Property 1：CSS 码的近似码字在 C_x^perp / C_z^perp 距离下，要么 <= c1 delta n，要么 >= c2 n。§3 以 Definition 6/7 的 (alpha,beta)-扩张与 (delta,mu,nu)-聚类形式给出 Lemma 8（扩张蕴含聚类），并在极小代表集 V^z_delta = {y in G^z_delta : 对一切 s in C_x^perp 有 |y| <= |y+s|} 上由 Lemma 8 导出 Property 1；Theorem 9、10 提供 balanced product 码与 Leverrier–Zemor 构造的校验矩阵扩张性作为外部输入。§2 的 Lemma 2 借助 Fact 3（标准基与 Hadamard 基测量的不确定性关系）证明 D_z 与 D_x 不可能同时集中于单个 cluster，再结合 cluster 间距离 >= c2 n 与 Fact 4 得到深度下界。本次填写新增的最小代表 Property 1 条款与 cluster 大小算术界补齐了 Lemma 8 到 Lemma 2 之间的连接；已形式化部分覆盖 Lemma 8、其 Property 1 推论、Lemma 2 的条件化版本以及常速率/线性距离下 eps 阈值为常数的正性（epsilonBound_uniformly_positive）。§1 的量子态到 Fact 3 的推导、Fact 4 的深度下界与主定理仍未形式化。",
+  "summary": "Constructs explicit O(1)-local, commuting, frustration-free CSS local Hamiltonians H with m = Theta(n) terms from good expanding qLDPC codes and proves the No Low-Energy Trivial States (NLTS) conjecture: there exists a fixed constant eps > 0 such that every pure or mixed state with energy tr(H rho) < eps n requires circuit depth Omega(log n) to prepare with any 2-qubit quantum circuit using arbitrary ancillas (Theorem 1, quantitative Theorem 5). All five original claims (c001-c005) are completely formalized in Lean 4 from first principles: density-matrix Fact 3 (pure and mixed states via spectral decomposition), Hamming-ball volume bound 2^{2 sqrt(p) n}, Property-1 clustering and Lemma 2 on actual clusters, greedy bipartition (Footnote 1), first-principles 2-qubit circuit light-cone pruning and shifted Chebyshev Fact 4 depth lower bound, Section 3 Property 1 on all approximate codewords from minimal-representative expansion (including delta = 0 and Footnote 3 linear quantum distance), Theorem 5, and Theorem 1. A confirmed p. 5 transcription typo in Theorem 5 (omission of the factor c_1 multiplying delta_0 inside min when 0 < c_1 < 1) is independently documented as erratum e001 with an explicit depth-0 counterexample on the commuting frustration-free [[2r, 2r-2, 2]] CSS code.",
   "supplemental_results": [
     {
       "aspects": [
@@ -127,42 +267,761 @@
       ],
       "id": "s002",
       "statement": "Under 2*c1*eps1 <= (k/(4n))^2 and rx+rz+k = n, any two sets S, T of n-bit strings with |S| <= 2^rx * 2^(2*sqrt(2*c1*eps1*n)) and |T| <= 2^rz * 2^(2*sqrt(2*c1*eps1*n)) satisfy sqrt(|S|*|T|/2^n) < 79/100. This is the arithmetic step bounding the sizes of the clusters B^z_i, B^x_j in the proof of Lemma 2, which makes Fact 3 (Hadamard-basis uncertainty) yield the 99/100 concentration threshold."
+    },
+    {
+      "id": "s003",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "arXiv:2206.13228v4, p. 5, Theorem 5 (and p. 4 inequalities 2 eps_1 < delta_0, 4 c_1 eps_1 < c_2)",
+        "note": "Refutation of the printed Theorem 5 threshold when 0 < c_1 < 1 due to missing factor c_1 on delta_0 inside min (confirmed typo erratum e001)."
+      },
+      "scope": "Formal refutation backing confirmed typo erratum e001 on p. 5; excluded from positive coverage.",
+      "statement": "For every r >= 2, the commuting, frustration-free [[2r, 2r-2, 2]] all-ones CSS code satisfies Property 1 with delta_0 = 1/2, c_2 = 2/(2r), and c_1 = 1/(6400*(2r)^3), so eps = 1/(4r) strictly satisfies the printed Theorem 5 inequality eps < epsilonBound, yet the depth-0 product state |0>^{tensor 2r} has energy 1/2 = eps * (2r) and circuit depth 0."
     }
   ],
   "theorem_bindings": [
     {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.CircuitLayer.conj_supported",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.CircuitLayer.disjoint",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.CircuitLayer.lightCone_card_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.CircuitLayer.unitary_left",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.CircuitLayer.unitary_right",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.DensityMatrix.posSemidef",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.DensityMatrix.trace_eq_one",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Cxperp_ker_Hz",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Czperp_ker_Hx",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Hx_mem_Cxperp",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Hx_rows_inj",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Hx_rows_ne0",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.Hz_rows_inj",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.css_comm",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.css_dim",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.expX",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.expZ",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.loc_x",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.loc_z",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.mLo_le_mHi",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.mLo_pos",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.mx_bounds",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.mz_bounds",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.n_unbounded",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.rateLo_pos",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.rate_ge",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.α_pos",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.β_pos",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.GoodExpandingQLDPCFamily.δ₀_pos",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.QuantumCircuit.forward_lightCone",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.QuantumCircuit.unitary_left",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.QuantumCircuit.unitary_right",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.TwoQubitGate.card_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.TwoQubitGate.supported",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.TwoQubitGate.unitary_left",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.TwoQubitGate.unitary_right",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.binary_entropy_le_two_sqrt",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitDot_add_left",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitDot_add_right",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitDot_comm",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitDot_zero_left",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitDot_zero_right",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitString_add_cancel_right",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.bitString_add_self",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.clustersX_properties",
+      "claims": [
+        "c002",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.clustersZ_properties",
+      "claims": [
+        "c002",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.cssHzOp_eq_diagonal",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.css_localHamiltonian_properties",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.densityMatrix_spectral_decomp",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.diagonal_supportedOn",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distX_hadamardConj",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distX_isProbability",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distX_ofPure",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distZ_circuitPreparedState",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distZ_hadamardConj",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distZ_isProbability",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distZ_ofPure",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.distZ_sysHadamardLayer_cons",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.epsilonBound_le_corrected_of_c1_ge_one",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.exists_chebyshev_agsp_poly",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.expansion_on_minimal_implies_property1_side",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact3_density",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact3_density_symm",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact3_pure",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact4_circuit_depth_lower_bound",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.fact4_omega_log",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.gatesSupport_prod",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.greedy_cluster_bipartition",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamardMat_conj_xPauli",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamardMat_conj_zPauli",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamardMat_isHermitian",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamardMat_mul_self",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamardMat_normSq_preserve",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hadamard_conj_cssHxOp",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hammingBall_card_eq_sum_choose",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hammingBall_card_le_two_pow_sqrt",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hammingWeight_add_le",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hammingWeight_zero",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.hasProperty1_mono_c1",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.lemma2_complete",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.linear_distance_of_property1",
+      "claims": [
+        "c001",
+        "c003",
+        "c005"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.localHamiltonian_eq_cssHamOp",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.markov_approxCodewords_mass",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.projOne_supportedOn",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.property1_of_expansion_complete",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.pruneLayers_spec",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.pureDensity_posSemidef",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.pureDensity_trace",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_add",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_norm",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_one",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_sq",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_star",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.signZMod2_zero",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.singleHadamardMat_isHermitian",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.singleHadamardMat_unitary_left",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.sum_signZMod2_bitDot",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.supportedOn_comm_of_disjoint",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.supportedOn_conjTranspose",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.supportedOn_mono",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.supportedOn_mul",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.supportedOn_one",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.syndromeWeight_add_le",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.sysQubits_card",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem1_nlts_complete",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_complete",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_omega_log_constant",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_counterexample_small_c1",
       "claims": [],
+      "supplemental": "s003",
+      "note": "Explicit depth-0 counterexample on the commuting frustration-free [[2r, 2r-2, 2]] CSS code refuting the printed Theorem 5 formula for 0 < c_1 < 1 (backs erratum e001; excluded from positive coverage)."
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.theorem5_printed_of_c1_ge_one",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.trace_cssHamOp_eq",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.trace_cssHxOp_eq_expected_syndrome",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.trace_cssHzOp_eq_expected_syndrome",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.xPauli_mul_comm",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.xPauli_zPauli_comm_of_orth",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.xTerm_isHermitian",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.zPauli_mul_comm",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.Complete.zTerm_isHermitian",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
       "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.cluster_radical_bound",
+      "claims": [],
       "supplemental": "s002"
     },
     {
-      "claims": [],
       "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.concentration_bound_of_uncertainty",
+      "claims": [],
       "supplemental": "s001"
     },
     {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.lemma2_no_simultaneous_concentration",
       "claims": [
         "c002"
-      ],
-      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma2.lemma2_no_simultaneous_concentration"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_clustering",
       "claims": [
         "c004"
-      ],
-      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_clustering"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_property1_on_minimal_representatives",
       "claims": [
         "c005"
-      ],
-      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.Lemma8.expansion_implies_property1_on_minimal_representatives"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive",
       "claims": [
         "c003"
-      ],
-      "fqn": "Qatlib.Papers.NLTSAnshu23.MainResults.epsilonBound_uniformly_positive"
+      ]
     }
   ],
   "title": "NLTS Hamiltonians from good quantum codes",
