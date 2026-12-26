@@ -719,11 +719,12 @@
     "claims": 11,
     "file": "metadata/papers/PerfectQEC96.json",
     "modules": [
+      "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
       "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.Construction.SourceSyndromes",
       "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.FiveQubit"
     ],
-    "supplemental_results": 7,
-    "theorems": 25,
+    "supplemental_results": 8,
+    "theorems": 79,
     "title": "Perfect Quantum Error Correction Code",
     "year": "1996"
   },

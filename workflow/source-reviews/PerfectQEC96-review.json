@@ -1,0 +1,488 @@
+{
+  "paper_id": "PerfectQEC96",
+  "source_sha256": "9bdfb28a5bfb69159c2db949befb00242d5e89c4fe3de0bd585feacee9b96c0f",
+  "library_commit": "6124323ea48b0685206e5ed2fe72a61dfe7a5120",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Abstract & decoder: [[5,1,3]] perfect code protecting against general one-qubit errors": [
+        "c001"
+      ],
+      "p. 2, Eq. (5): four-quadrant equal squared-modulus condition": [
+        "c002"
+      ],
+      "pp. 1-2, Eqs. (2)-(3): general qubit-environment interaction Pauli decomposition": [
+        "c003"
+      ],
+      "p. 2, Eq. (4): quantum Hamming bound 2(3n+1) <= 2^n and n = 5 minimality": [
+        "c004"
+      ],
+      "p. 3: |S| >= 8 minimum superposition and impossibility of nonnegative encoding": [
+        "c005"
+      ],
+      "p. 3: Eq. (5) essentially determines the 8-state support up to bit permutations": [
+        "c006"
+      ],
+      "p. 3, Eq. (6): explicit three-qubit Bell-state presentation of |0_L>, |1_L>": [
+        "c007"
+      ],
+      "p. 3: sign-pattern (2 vs 4 minus signs) and gauge-orbit uniqueness": [
+        "c008"
+      ],
+      "p. 4: uniqueness of the 8-state support under unit-modulus + error orthogonality": [
+        "c009"
+      ],
+      "pp. 3-4, Figs. 1a-1b & Table 1: normalized unitary encoder, reversed decoder, 4-bit syndrome recovery": [
+        "c010"
+      ],
+      "pp. 3-4: independent-error fidelity 1 - c p^2 + ... improvement over 1 - p": [
+        "c011"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "One logical qubit encoded in five physical qubits corrects all 16 single-qubit Pauli actions (and hence arbitrary single-qubit CPTP channels) via 32 mutually orthogonal error states.",
+        "circuit": "The normalized unitary Fig. 1a encoder, Fig. 1b reversed decoder, 4-bit syndrome measurement, and Table 1 conditional unitary recovery restore arbitrary pure and mixed logical states identically.",
+        "resource": "Five physical qubits is the minimum saturating the quantum Hamming bound 2(3n+1) <= 2^n, with 16 distinguishable single-qubit alternatives identified by 4 syndrome bits."
+      },
+      "c002": {
+        "math": "Eq. (5) asserts that orthogonality under {I, Z_k, Z_l} implies equal squared-modulus sums over all four (k,l)-bit quadrants, and holds for both Eq. (6) codewords."
+      },
+      "c003": {
+        "math": "Eqs. (2)-(3) assert that any unitary qubit-environment interaction decomposes into I, sigma_z^k, sigma_x^k, -i sigma_y^k coupled identically on |0_L> and |1_L> to |e_+>, |e_->, |e^B_+>, |e^B_->."
+      },
+      "c004": {
+        "math": "Eq. (4) derives 2(3n+1) <= 2^n from 2(3n+1) mutually orthogonal error states in C^{2^n}, satisfied by Shor (n=9) and Steane (n=7) and minimally saturated by n=5.",
+        "resource": "n = 5 is the least physical qubit count saturating 2(3n+1) <= 2^n (32 = 32), improving on Shor's 9 and Steane's 7 qubits."
+      },
+      "c005": {
+        "math": "For unit-modulus encodings on 5 qubits, Eq. (5) forces at least 8 superposed basis states, and no nonnegative real encoding can satisfy all single-qubit error orthogonalities."
+      },
+      "c006": {
+        "math": "Eq. (5) alone determines every 8-element support on 5 qubits uniquely up to wire permutations and bit flips, yielding Laflamme's supportZero and supportOne."
+      },
+      "c007": {
+        "math": "Eq. (6) constructs |0_L> and |1_L> explicitly from the eight unnormalized three-qubit Bell states b1..b8, generating 32 orthonormal error states."
+      },
+      "c008": {
+        "math": "Every valid ±1 sign assignment on (supportZero, supportOne) has 2 minus signs in one codeword and 4 in the other (up to global sign flip 2 <-> 6) and lies in the exact gauge orbit of Eq. (6)."
+      },
+      "c009": {
+        "math": "Under unit modulus and error orthogonality, the 8-state support of the five-qubit code is unique up to bit permutations and bit flips."
+      },
+      "c010": {
+        "math": "The normalized 11-gate Fig. 1a circuit encodes alpha|0>+beta|1> into alpha|0_L>+beta|1_L>, its reverse Fig. 1b is its exact adjoint decoder, and 4-bit syndrome measurement + Table 1 conditional Pauli recovery form a CPTP channel restoring any logical density matrix exactly.",
+        "circuit": "Full normalized unitary Fig. 1a encoder, reversed Fig. 1b adjoint decoder, 16-outcome projective syndrome extraction, and Table 1 conditional unitary correction restore arbitrary 2x2 logical density matrices under arbitrary single-qubit CPTP channels.",
+        "resource": "Four measured ancilla bits (2^4 = 16 distinct syndromes) distinguish all 16 single-qubit alternatives (no error plus 15 single-qubit Pauli errors)."
+      },
+      "c011": {
+        "math": "With independent per-qubit error rate p, the 5-qubit at-most-one-error fidelity is (1-p)^5 + 5p(1-p)^4 = 1 - 10p^2 + 20p^3 - 15p^4 + 4p^5, improving on 1 - p for small p (exact quadratic threshold p < 1/c; p. 4 prints typo c < p recorded in e002).",
+        "resource": "Independent-error logical fidelity 1 - 10p^2 + O(p^3) strictly beats the uncorrected single-qubit fidelity 1 - p throughout 0 < p <= 1/8 (and quadratically whenever p < 1/c)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in Lean 4 from arbitrary single-qubit CPTP channel recovery (recoveryChannel_exact_on_single_qubit_channel) and 32-state orthonormality; e001 records no-defect consistency of the fixed edition.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Proved for arbitrary n qubits (eq5_of_z_orthogonality) and verified on both Eq. (6) codewords (eq6_codewords_satisfy_eq5).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Proved for arbitrary n qubits and arbitrary complex module E (envInteract_pauli_decomp, envInteract_superposition, pauliNegIY_eq_pauliX_comp_pauliZ).",
+        "errata": []
+      },
+      "c004": {
+        "test": "Proved from general linear-independence dimension bound (quantum_hamming_bound) and exact arithmetic minimality of n = 5 (five_is_least_saturating_hamming).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Proved both |S| >= 8 via pigeonhole (eq5_unit_modulus_card_ge_eight) and impossibility of nonnegative encodings via A(5,3) <= 4 (no_nonnegative_encoding).",
+        "errata": []
+      },
+      "c006": {
+        "test": "Proved exact Gram identity, distance profile {2,2,3,3,3,3,4}, and full uniqueness up to wire permutations and bit flips (eq5_support_unique).",
+        "errata": []
+      },
+      "c007": {
+        "test": "Verified Eq. (6) three-qubit Bell-state assembly (eq6_bell_state_presentation) and exact orthonormality of all 32 error states (eq6_32_error_states_orthonormal).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Classified ALL 256x256 ±1 sign pairs on (supportZero, supportOne): exactly 128 valid pairs exist, all with minus counts in {(2,4),(4,2),(4,6),(6,4)} and all in the exact Eq. (6) gauge orbit (sign_pattern_and_gauge_uniqueness).",
+        "errata": []
+      },
+      "c009": {
+        "test": "Proved support uniqueness under Eq. (5) / unit modulus + error orthogonality (eq5_support_unique, supportOne_eq_flip_supportZero).",
+        "errata": []
+      },
+      "c010": {
+        "test": "Verified normalized unitary Fig. 1a encoder, exact reversal Fig. 1b = U_enc†, arbitrary superposition encoding, CPTP completeness of 16 recovery Kraus operators, and exact recovery of any 2x2 density matrix under any single-qubit CPTP noise channel.",
+        "errata": []
+      },
+      "c011": {
+        "test": "Verified exact binomial expansion 1 - 10p^2 + 20p^3 - 15p^4 + 4p^5, strict improvement for 0 < p <= 1/8, and quadratic threshold p < 1/c; confirmed printed p. 4 typo 'c < p' and recorded as confirmed typo erratum e002.",
+        "errata": [
+          "e002"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify all mathematical claims of the five-qubit perfect code: Eqs. (2)-(3) environment interaction, Eq. (4) quantum Hamming bound, Eq. (5) quadrant condition, |S| >= 8 and no nonnegative encoding, support uniqueness, Eq. (6) Bell presentation, sign-pattern and gauge-orbit uniqueness, coherent & CPTP channel recovery, and p. 4 independent-error fidelity expansion.",
+      "boundary": "All eleven claims (c001-c011) are completely formalized in Lean 4 without axioms beyond [propext, Classical.choice, Quot.sound]; confirmed p. 4 printed typo 'c < p' (should be p < 1/c) is independently recorded as erratum e002.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.PerfectQEC96.five_recovers": {
+              "coverage": "partial_support",
+              "note": "Stabilizer recovery for fixed weight-<=1 Pauli errors."
+            },
+            "Qatlib.Papers.PerfectQEC96.five_params": {
+              "coverage": "partial_support",
+              "note": "Stabilizer [[5,1,3]] code parameters."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_32_error_states_orthonormal": {
+              "coverage": "full",
+              "note": "All 32 single-qubit error images of Eq. (6) form an orthonormal basis of C^32."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_arbitrary_superposition": {
+              "coverage": "full",
+              "note": "Normalized Fig. 1a unitary encodes arbitrary logical superposition alpha|0> + beta|1> -> alpha|0_L> + beta|1_L>."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_on_weight1_combination": {
+              "coverage": "full",
+              "note": "Coherent recovery under arbitrary complex linear combination of all 16 weight-<=1 errors."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_exact_on_single_qubit_channel": {
+              "coverage": "full",
+              "note": "Exact recovery of any 2x2 density matrix under any single-qubit CPTP noise channel on any wire."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_of_z_orthogonality": {
+              "coverage": "full",
+              "note": "General n-qubit proof of Eq. (5) from {I, Z_k, Z_l} orthogonality."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_codewords_satisfy_eq5": {
+              "coverage": "full",
+              "note": "Both normalized Eq. (6) codewords satisfy Eq. (5) with weight 1/4 per quadrant."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract_pauli_decomp": {
+              "coverage": "full",
+              "note": "Exact Eqs. (2)-(3) Pauli decomposition for arbitrary n qubits and arbitrary complex environment module E."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract_superposition": {
+              "coverage": "full",
+              "note": "Identical environment coupling on arbitrary logical superpositions alpha|0_L> + beta|1_L>."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY_eq_pauliX_comp_pauliZ": {
+              "coverage": "partial_support",
+              "note": "Identification of -i sigma_y^k with sigma_x^k sigma_z^k."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.orthogonal_nonzero_card_le_dim": {
+              "coverage": "partial_support",
+              "note": "Pairwise orthogonal nonzero vectors in C^{2^n} have card <= 2^n."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quantum_hamming_bound": {
+              "coverage": "full",
+              "note": "Full Eq. (4) bound 2(3n+1) <= 2^n from 2(3n+1) orthogonal single-qubit error states."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.five_is_least_saturating_hamming": {
+              "coverage": "full",
+              "note": "Unique minimality and saturation of n = 5 (with Shor n = 9 and Steane n = 7)."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_unit_modulus_card_ge_eight": {
+              "coverage": "full",
+              "note": "Any nonempty 5-qubit unit-modulus Eq. (5) support has cardinality >= 8."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.hamming_dist_ge3_card_le_four": {
+              "coverage": "partial_support",
+              "note": "Binary distance-3 code bound A(5, 3) <= 4."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.no_nonnegative_encoding": {
+              "coverage": "full",
+              "note": "No nonzero nonnegative real 5-qubit codeword satisfies error orthogonality."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_card8_gram_identity": {
+              "coverage": "partial_support",
+              "note": "Gram identity sum_{y != x} (3 - d(x,y))^2 = 3."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_card8_distance_profile": {
+              "coverage": "partial_support",
+              "note": "Exact distance multiset {2,2,3,3,3,3,4}."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_support_unique": {
+              "coverage": "full",
+              "note": "Every 8-element Eq. (5) support equals supportZero up to wire permutation and bit flip."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOne_eq_flip_supportZero": {
+              "coverage": "partial_support",
+              "note": "Exact bit-flip relation between supportZero and supportOne."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_bell_state_presentation": {
+              "coverage": "full",
+              "note": "Exact Eq. (6) assembly from unnormalized three-qubit Bell states b1..b8."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_32_error_states_orthonormal": {
+              "coverage": "full",
+              "note": "All 32 single-qubit error images of Eq. (6) form an orthonormal basis of C^32."
+            },
+            "Qatlib.Papers.PerfectQEC96.Construction.source_encoder_codewords": {
+              "coverage": "partial_support",
+              "note": "Integer Fig. 1a gate word reproduces Eq. (6)."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.sign_pattern_and_gauge_uniqueness": {
+              "coverage": "full",
+              "note": "Every valid ±1 sign pair on (supportZero, supportOne) has (2,4)/(4,2)/(4,6)/(6,4) minus counts and lies in the exact Eq. (6) gauge orbit."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6Masks_eq_printedCodeword": {
+              "coverage": "partial_support",
+              "note": "Canonical Eq. (6) masks (24, 113)."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_support_unique": {
+              "coverage": "full",
+              "note": "Every 8-element Eq. (5) support equals supportZero up to wire permutation and bit flip."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOne_eq_flip_supportZero": {
+              "coverage": "partial_support",
+              "note": "Exact bit-flip relation between supportZero and supportOne."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_unitary_and_decoder_eq_adjoint": {
+              "coverage": "full",
+              "note": "Normalized Fig. 1a encoder is unitary and Fig. 1b reversed circuit equals U_enc†."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_arbitrary_superposition": {
+              "coverage": "full",
+              "note": "Normalized Fig. 1a unitary encodes arbitrary logical superposition alpha|0> + beta|1> -> alpha|0_L> + beta|1_L>."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_cptp": {
+              "coverage": "full",
+              "note": "CPTP completeness of 16 syndrome-measurement + conditional recovery Kraus operators."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_on_error": {
+              "coverage": "full",
+              "note": "Exact recovery Kraus action on every Table 1 row."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_exact_on_single_qubit_channel": {
+              "coverage": "full",
+              "note": "Exact recovery of any 2x2 density matrix under any single-qubit CPTP noise channel on any wire."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_eq": {
+              "coverage": "full",
+              "note": "Exact 5-qubit binomial expansion 1 - 10p^2 + 20p^3 - 15p^4 + 4p^5."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_improves": {
+              "coverage": "full",
+              "note": "Strict improvement over 1 - p for 0 < p <= 1/8."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadratic_fidelity_improves_iff": {
+              "coverage": "full",
+              "note": "Exact quadratic improvement criterion p < 1/c (with p. 4 printed typo c < p documented in e002)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source states no time, query, gate, sample or space complexity as a function of input size or precision; the p -> 0 fidelity 1 - c p^2 + ... on p. 4 is a physical error/fidelity statement belonging to math/resource, not an algorithmic asymptotic claim.",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "Verify normalized unitary Fig. 1a encoding, exact Fig. 1b reversed adjoint decoding, 4-bit projective syndrome measurement, Table 1 conditional unitary recovery, and full CPTP physical-channel restoration for arbitrary logical states.",
+      "boundary": "All circuit claims (c001, c010) are completely formalized on normalized 32x32 complex unitary matrices and CPTP Kraus channels for arbitrary pure and mixed logical states, retaining all integer-gate Table 1 verification theorems.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_arbitrary_superposition": {
+              "coverage": "full",
+              "note": "Normalized unitary Fig. 1a circuit encodes arbitrary alpha|0> + beta|1>."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_cptp": {
+              "coverage": "full",
+              "note": "CPTP completeness of the 16-outcome measurement-and-correction circuit."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_exact_on_single_qubit_channel": {
+              "coverage": "full",
+              "note": "Full encode -> arbitrary single-qubit CPTP noise -> reverse decode + syndrome correction restores any logical state rho identically."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.PerfectQEC96.Construction.source_encoder_codewords": {
+              "coverage": "partial_support",
+              "note": "Integer Fig. 1a gate word reproduces Eq. (6)."
+            },
+            "Qatlib.Papers.PerfectQEC96.Construction.source_syndrome_table": {
+              "coverage": "partial_support",
+              "note": "Row-by-row Table 1 4-bit syndrome verification."
+            },
+            "Qatlib.Papers.PerfectQEC96.Construction.source_recovery_table": {
+              "coverage": "partial_support",
+              "note": "Row-by-row conditional recovery table."
+            },
+            "Qatlib.Papers.PerfectQEC96.Construction.source_syndromes_distinct": {
+              "coverage": "partial_support",
+              "note": "16 error rows map to 16 distinct 4-bit syndromes."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_unitary_and_decoder_eq_adjoint": {
+              "coverage": "full",
+              "note": "Fig. 1a normalized circuit is unitary and Fig. 1b reversed circuit is its exact adjoint."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_arbitrary_superposition": {
+              "coverage": "full",
+              "note": "Normalized unitary Fig. 1a circuit encodes arbitrary alpha|0> + beta|1>."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_on_error": {
+              "coverage": "full",
+              "note": "Exact Kraus action for all 16 Table 1 rows and 16 syndromes."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_exact_on_single_qubit_channel": {
+              "coverage": "full",
+              "note": "Full encode -> arbitrary single-qubit CPTP noise -> reverse decode + syndrome correction restores any logical state rho identically."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Verify the Eq. (4) physical-qubit lower bound 2(3n+1) <= 2^n and n = 5 minimality/saturation, 4-bit syndrome readout distinguishing all 16 alternatives, and independent-error fidelity improvement.",
+      "boundary": "All resource claims (c001, c004, c010, c011) are completely formalized: general quantum Hamming bound & n = 5 minimality/saturation, 5-qubit [[5,1,3]] realization, 4-bit syndrome bijection across all 16 single-qubit alternatives, and exact independent-error fidelity improvement.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.PerfectQEC96.five_params": {
+              "coverage": "full",
+              "note": "[[5,1,3]] physical qubit count and distance."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_32_error_states_orthonormal": {
+              "coverage": "full",
+              "note": "16 error alternatives x 2 logical states saturate 2^5 = 32 dimensions."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quantum_hamming_bound": {
+              "coverage": "full",
+              "note": "General Eq. (4) bound 2(3n+1) <= 2^n for all n."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.five_is_least_saturating_hamming": {
+              "coverage": "full",
+              "note": "n = 5 uniquely minimizes and saturates 2(3n+1) <= 2^n (vs Shor 9, Steane 7)."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.PerfectQEC96.Construction.source_syndromes_distinct": {
+              "coverage": "full",
+              "note": "Four measured ancilla bits (2^4 = 16 outcomes) uniquely identify all 16 single-qubit alternatives."
+            },
+            "Qatlib.Papers.PerfectQEC96.Construction.source_errors_complete": {
+              "coverage": "partial_support",
+              "note": "All 15 nontrivial single-qubit Pauli errors on 5 wires are accounted for."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_cptp": {
+              "coverage": "full",
+              "note": "16-outcome projective 4-bit syndrome measurement completes the identity on C^32."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_eq": {
+              "coverage": "full",
+              "note": "Exact 5-qubit fidelity 1 - 10p^2 + 20p^3 - 15p^4 + 4p^5."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_improves": {
+              "coverage": "full",
+              "note": "Strictly outperforms uncorrected 1 - p for all 0 < p <= 1/8."
+            },
+            "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadratic_fidelity_improves_iff": {
+              "coverage": "full",
+              "note": "Exact quadratic threshold p < 1/c."
+            }
+          }
+        }
+      }
+    }
+  }
+}

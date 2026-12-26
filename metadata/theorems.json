@@ -12129,6 +12129,891 @@
     "statement": "theorem x_dimension : ∀ {F : Type u_1} {I : Type u_2} {K : Type u_3} {X : Type u_4} {Z : Type u_5} [inst : Field F] [inst_1 : Fintype I]\n  [inst_2 : Fintype K] (c : QatlibQuantumErrorCorrection.Papers.ConcatCss21.Inner F I K Z) (B : Matrix X K F),\n  Module.finrank F ↥(B * c.G).mulVecLin.ker = Fintype.card I - Fintype.card K + Module.finrank F ↥B.mulVecLin.ker",
     "statement_sha256": "81755b84c8de81aad2eec405a39dbe1ddbd2a1670c4d2020b50258d4c5efa771"
   },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bitCard_eq_half": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Half of `S` has bit `k = true` and half has bit `k = false`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem bitCard_eq_half : ∀ {S : Finset (Fin 32)},\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n    ∀ (k : Fin 5) (b : Bool), 2 * {x ∈ S | Qatlib.Papers.PerfectQEC96.Construction.wireBit x k = b}.card = S.card",
+    "statement_sha256": "8c7e4a6c0db3b532c4ab82b0bd3011d31f0890815ba9685f8c984fbc9e76d3fd"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.composeGates_mulVec": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem composeGates_mulVec : ∀ (gs : List (Matrix (Fin 32) (Fin 32) ℂ)) (v : Fin 32 → ℂ),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.composeGates gs).mulVec v = List.foldl (fun u g => g.mulVec u) v gs",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem composeGates_mulVec : ∀ (gs : List (Matrix (Fin 32) (Fin 32) ℂ)) (v : Fin 32 → ℂ),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.composeGates gs).mulVec v = List.foldl (fun u g => g.mulVec u) v gs",
+    "statement_sha256": "84b0abf7eb7fcaf150581880670918e1e6af1fee68dc29a4e9305f6c2f64d1e3"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.corrPauli_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Every conditional Pauli `corrPauli flip phase` is unitary (`Uᴴ U = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem corrPauli_unitary : ∀ (flip phase : Bool),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.corrPauli flip phase).conjTranspose *\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.corrPauli flip phase =\n    1",
+    "statement_sha256": "8f1ae2b8564c41661132efd97e4fa326f1e2d90a815585ec327311bbce243407"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_arbitrary_superposition": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Fig. 1a exact normalized encoding of arbitrary complex superpositions (`c007`, `c010`)**:\nFor EVERY `α, β : ℂ`, applying `encoderUnitary` to `|00⟩ ⊗ (α|0⟩ + β|1⟩) ⊗ |00⟩` produces\nexact `α|0_L⟩ + β|1_L⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem encoderUnitary_arbitrary_superposition : ∀ (α β : ℂ),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary.mulVec\n      (α •\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.ket32\n            (Qatlib.Papers.PerfectQEC96.Construction.withLogical 0 false) +\n        β •\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.ket32\n            (Qatlib.Papers.PerfectQEC96.Construction.withLogical 0 true)) =\n    α • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet false +\n      β • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet true",
+    "statement_sha256": "051c56999dbbf5c762fe2184d25b40df9f462ffa01d3b3d1a7bd45c7b77b8822"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary_unitary_and_decoder_eq_adjoint": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Fig. 1a/1b unitarity and exact reversal (`c010`)**:\n`encoderUnitary` is unitary (`U_encᴴ U_enc = 1`, `U_enc U_encᴴ = 1`), and running the exact\nsame circuit backwards (`decoderUnitary`, Fig. 1b) equals `encoderUnitaryᴴ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem encoderUnitary_unitary_and_decoder_eq_adjoint : QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary.conjTranspose *\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary =\n    1 ∧\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary *\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary.conjTranspose =\n      1 ∧\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.decoderUnitary =\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encoderUnitary.conjTranspose",
+    "statement_sha256": "6f4026048c30ae653fc7efb32730909a2b1a8bbafdacba1a771d6e07f03cb5d1"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract_pauli_decomp": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eqs. (2)–(3) (`c003`)**: Any general interaction of qubit `k` with an arbitrary complex\nenvironment `E` decomposes identically into the four Pauli actions `{I, σ_z^k, σ_x^k, -iσ_y^k}`\ncorrelated with `|e_±⟩ = (|e₀⟩ ± |e₁⟩)/2` and `|e_±^B⟩ = (|e₀^B⟩ ± |e₁^B⟩)/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem envInteract_pauli_decomp : ∀ {n : ℕ} {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E] (k : Fin n) (e₀ e₁ e₀B e₁B : E)\n  (ψ : Fin (2 ^ n) → ℂ),\n  have ePlus := (1 / 2) • (e₀ + e₁);\n  have eMinus := (1 / 2) • (e₀ - e₁);\n  have eBPlus := (1 / 2) • (e₀B + e₁B);\n  have eBMinus := (1 / 2) • (e₀B - e₁B);\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract k e₀ e₁ e₀B e₁B ψ = fun x =>\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliI ψ x • ePlus +\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ x • eMinus +\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliX k ψ x • eBPlus +\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY k ψ x • eBMinus",
+    "statement_sha256": "4c619db36183dd81bebcad9aef1940f9e2aff0dfe615dba8dca8e436306f2579"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract_superposition": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. (3) logical superposition invariance (`c003`)**: On any logical superposition\n`α|0_L⟩ + β|1_L⟩`, the exact same four environment states `|e_±⟩, |e_±^B⟩` couple identically\nto `|0_L⟩` and `|1_L⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem envInteract_superposition : ∀ {n : ℕ} {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℂ E] (k : Fin n) (e₀ e₁ e₀B e₁B : E) (α β : ℂ)\n  (ψ₀ ψ₁ : Fin (2 ^ n) → ℂ),\n  have ePlus := (1 / 2) • (e₀ + e₁);\n  have eMinus := (1 / 2) • (e₀ - e₁);\n  have eBPlus := (1 / 2) • (e₀B + e₁B);\n  have eBMinus := (1 / 2) • (e₀B - e₁B);\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.envInteract k e₀ e₁ e₀B e₁B (α • ψ₀ + β • ψ₁) = fun x =>\n    (α * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliI ψ₀ x +\n              β * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliI ψ₁ x) •\n            ePlus +\n          (α * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ₀ x +\n              β * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ₁ x) •\n            eMinus +\n        (α * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliX k ψ₀ x +\n            β * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliX k ψ₁ x) •\n          eBPlus +\n      (α * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY k ψ₀ x +\n          β * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY k ψ₁ x) •\n        eBMinus",
+    "statement_sha256": "b1063c8ca22b729e486dfff6e4e399cd8d02874a2845834810f09e329bf9bbc0"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_card8_distance_profile": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "From `∑_{y ∈ S \\ {x}} (3 - d(x, y))² = 3` and `∑_{y ∈ S} d(x, y) = 20`, every `x ∈ S`\nhas exactly two elements at distance `2`, four at distance `3`, and one at distance `4`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq5_card8_distance_profile : ∀ {S : Finset (Fin 32)},\n  S.card = 8 →\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n      ∀ {x : Fin 32},\n        x ∈ S →\n          (∀ y ∈ S.erase x,\n              QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 2 ∨\n                QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 3 ∨\n                  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 4) ∧\n            {y ∈ S.erase x | QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 2}.card = 2 ∧\n              {y ∈ S.erase x | QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 3}.card = 4 ∧\n                {y ∈ S.erase x | QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y = 4}.card = 1",
+    "statement_sha256": "b370fdaeb58aa18d45b18594b75138771b2c85d007af12f7b432ac3b2957c836"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_card8_gram_identity": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Gram-matrix distance identity**: For ANY 8-element `S ⊆ Fin 32` satisfying Eq. (5),\nevery `x ∈ S` satisfies `∑_{y ∈ S \\ {x}} (3 - dist5 x y)² = 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq5_card8_gram_identity : ∀ {S : Finset (Fin 32)},\n  S.card = 8 →\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n      ∀ {x : Fin 32},\n        x ∈ S → ∑ y ∈ S.erase x, (3 - ↑(QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y)) ^ 2 = 3",
+    "statement_sha256": "23cbf095c14fff2a63a7573d030169d3d82cb53eec260c914f9bfaf0927b73ce"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_of_z_orthogonality": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. (5) (`c002`)**: For ANY `n`-qubit state `ψ` and any qubit indices `k, l : Fin n`,\nif `ψ` is orthogonal to `S_k ψ`, `S_l ψ`, and `S_k ψ` is orthogonal to `S_l ψ`, then all\nfour `(k, l)` quadrant squared-modulus sums are equal (each equal to `‖ψ‖² / 4`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq5_of_z_orthogonality : ∀ {n : ℕ} (ψ : Fin (2 ^ n) → ℂ) (k l : Fin n),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC ψ\n        (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ) =\n      0 →\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC ψ\n          (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ l ψ) =\n        0 →\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC\n            (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ)\n            (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ l ψ) =\n          0 →\n        have N := ∑ x, Complex.normSq (ψ x);\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum ψ k l false false = N / 4 ∧\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum ψ k l false true = N / 4 ∧\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum ψ k l true false = N / 4 ∧\n              QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum ψ k l true true = N / 4",
+    "statement_sha256": "a5324057bbc895e5643f9ea5eac682e6bb69b5dd7f7444a23935302722989f7c"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_support_unique": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Unique 8-state support (`c006`, `c009`)**: EVERY 8-element support `S ⊆ Fin 32`\nsatisfying Eq. (5) is obtained from Laflamme's canonical support `supportZero` by a bit\npermutation `σ : Equiv.Perm (Fin 5)` and a bit flip `a : Fin 32`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq5_support_unique : ∀ {S : Finset (Fin 32)},\n  S.card = 8 →\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n      ∃ a σ,\n        S =\n          Finset.image (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a)\n            (Finset.image (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires σ)\n              QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportZero)",
+    "statement_sha256": "83767c4d32c6e60e7666ede588d3560d52b81a2d71f1972b549973372372cb6e"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq5_unit_modulus_card_ge_eight": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Minimum 8 states (`c005`, part 1)**: Any nonempty support `S ⊆ Fin 32` satisfying Eq. (5)\nmust have at least 8 basis states (`8 ≤ S.card`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq5_unit_modulus_card_ge_eight : ∀ {S : Finset (Fin 32)},\n  S.Nonempty → QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S → 8 ≤ S.card",
+    "statement_sha256": "4e63b34e91f7ba9872ccf2d40f2307de5edc4b987a65b98b55e73bbb55e98fe5"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6Masks_eq_printedCodeword": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "The canonical masks `eq6Mask0, eq6Mask1` reproduce `printedCodeword` of Eq. (6) verbatim.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007",
+          "c008"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq6Masks_eq_printedCodeword : (∀ (x : Fin 32),\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.signedOnSupport\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportZeroList\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6Mask0 x =\n      Qatlib.Papers.PerfectQEC96.Construction.printedCodeword false x) ∧\n  ∀ (x : Fin 32),\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.signedOnSupport\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOneList\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6Mask1 x =\n      Qatlib.Papers.PerfectQEC96.Construction.printedCodeword true x",
+    "statement_sha256": "8f5040879c7f5ed048262c43a279dca488cca7f3611128811e6c1aaaab502fa2"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_32_error_states_orthonormal": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "All 32 single-qubit error images of `|0_L⟩, |1_L⟩` form an orthonormal basis of `ℂ³²` (`c001`, `c007`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq6_32_error_states_orthonormal : ∀ (r₁ r₂ : Fin 16) (q₁ q₂ : Bool),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC\n      ((QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₁).wire\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₁).bitFlip\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₁).phaseFlip).mulVec\n        (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q₁))\n      ((QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₂).wire\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₂).bitFlip\n            (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r₂).phaseFlip).mulVec\n        (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q₂)) =\n    if r₁ = r₂ ∧ q₁ = q₂ then 1 else 0",
+    "statement_sha256": "8991068e86cf60868c7ce7ccb6f8ae17122f67d66a196301e4c7385f35f9d346"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_bell_state_presentation": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. (6) Bell-state formula (`c007`)**:\n`|0_L⟩ = (|b₁⟩|00⟩ - |b₃⟩|11⟩ + |b₇⟩|10⟩ + |b₅⟩|01⟩) / (2√2)` and\n`|1_L⟩ = (-|b₂⟩|11⟩ - |b₄⟩|00⟩ + |b₈⟩|01⟩ - |b₆⟩|10⟩) / (2√2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq6_bell_state_presentation : (∀ (i : Fin 32),\n    have hi := ⟨↑i / 4, ⋯⟩;\n    have lo := ↑i % 4;\n    Qatlib.Papers.PerfectQEC96.Construction.printedCodeword false i =\n      (((if lo = 0 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 0 hi else 0) -\n            if lo = 3 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 2 hi else 0) +\n          if lo = 2 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 6 hi else 0) +\n        if lo = 1 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 4 hi else 0) ∧\n  ∀ (i : Fin 32),\n    have hi := ⟨↑i / 4, ⋯⟩;\n    have lo := ↑i % 4;\n    Qatlib.Papers.PerfectQEC96.Construction.printedCodeword true i =\n      (((-if lo = 3 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 1 hi else 0) -\n            if lo = 0 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 3 hi else 0) +\n          if lo = 1 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 7 hi else 0) -\n        if lo = 2 then QatlibQuantumErrorCorrection.Papers.PerfectQEC96.bell3 5 hi else 0",
+    "statement_sha256": "803cc3625e4317fa870512f33a0a3ebdaa7a2141b8b2ecd2cef10fd95c62fa1b"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.eq6_codewords_satisfy_eq5": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Both Eq. (6) normalized codewords satisfy Eq. (5) for every `k ≠ l` (`c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem eq6_codewords_satisfy_eq5 : ∀ (q : Bool) (k l : Fin 5),\n  k ≠ l →\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum\n          (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q) k l false false =\n        1 / 4 ∧\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum\n            (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q) k l false true =\n          1 / 4 ∧\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum\n              (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q) k l true false =\n            1 / 4 ∧\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadrantSum\n              (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.codeKet q) k l true true =\n            1 / 4",
+    "statement_sha256": "4fdf209f55e270adb249a90c60b72d55438beca7fcd011923f8e6e5518d2589e"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.erratum_e002_printed_c_lt_p_refutation": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Confirmed Printed Typo `e002` (p. 4 `$c < p$`)**:\nThe source paper prints that `1 - c p² + ...` improves on `1 - p` \"as long as `c < p`\",\nreversing the correct condition `p < 1 / c`:\n1. For `c = 10` (indeed any `c ≥ 1`), `c < p` is impossible for every probability `p ∈ (0, 1)`.\n2. At `p = 1 / 20`, `c < p` is false yet both exact and leading-order fidelities strictly\n   improve upon `1 - p`.\n3. Whenever `1 ≤ c` and `c < p`, the inequality goes the WRONG way (`1 - c p² < 1 - p`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PerfectQEC96",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem erratum_e002_printed_c_lt_p_refutation : (∀ (p : ℝ), 0 < p → p < 1 → ¬10 < p) ∧\n  (1 - 1 / 20 < QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity (1 / 20) ∧\n      1 - 1 / 20 < 1 - 10 * (1 / 20) ^ 2 ∧ ¬10 < 1 / 20) ∧\n    ∀ (c p : ℝ), 1 ≤ c → c < p → 1 - c * p ^ 2 < 1 - p",
+    "statement_sha256": "5e2590fa5fdf2f2a436f0ab761e0334f001b302761ee738ae65d7cca0855b0c0"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.five_is_least_saturating_hamming": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. (4) numerical optimality (`c004`)**: `n = 5` is the unique smallest integer\nsatisfying `2(3n + 1) ≤ 2^n` and saturates it (`32 = 32`); every `n < 5` fails, every\n`n ≥ 6` satisfies it strictly, including Steane (`n = 7`) and Shor (`n = 9`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem five_is_least_saturating_hamming : 2 * (3 * 5 + 1) = 2 ^ 5 ∧\n  (∀ n < 5, 2 ^ n < 2 * (3 * n + 1)) ∧\n    (∀ (n : ℕ), 5 ≤ n → 2 * (3 * n + 1) ≤ 2 ^ n) ∧\n      (∀ (n : ℕ), 6 ≤ n → 2 * (3 * n + 1) < 2 ^ n) ∧ 2 * (3 * 7 + 1) < 2 ^ 7 ∧ 2 * (3 * 9 + 1) < 2 ^ 9",
+    "statement_sha256": "9b14e5a1bfd255ad105e1e1d514d19dee34be5e7ac9012fbfa2c7fe14aedf726"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.flipBit_involutive": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "`flipBit k` is an involution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem flipBit_involutive : ∀ {n : ℕ} (k : Fin n) (x : Fin (2 ^ n)),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.flipBit k\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.flipBit k x) =\n    x",
+    "statement_sha256": "4e8dccceb00842ecf8a55f8f66750bf6a1cfac782f2600fb9c278ab56efccbd2"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.hamming_dist_ge3_card_le_four": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Classical sphere-packing bound `A(5, 3) ≤ 4`: any subset `S ⊆ Fin 32` with pairwise\nHamming distance at least `3` has at most `4` elements.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem hamming_dist_ge3_card_le_four : ∀ {S : Finset (Fin 32)},\n  (∀ x ∈ S, ∀ y ∈ S, x ≠ y → 3 ≤ QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y) → S.card ≤ 4",
+    "statement_sha256": "5c8967648b0da148ca979a0bf69e5b7794928081356e719d897417fa81d4ddc9"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_eq": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. / p. 4 fidelity expansion (`c011`)**:\n`independentErrorFidelity p = 1 - 10 p² + 20 p³ - 15 p⁴ + 4 p⁵` (matching `1 - c p² + ...`\nwith `c = 10`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem independentErrorFidelity_eq : ∀ (p : ℝ),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity p =\n    1 - 10 * p ^ 2 + 20 * p ^ 3 - 15 * p ^ 4 + 4 * p ^ 5",
+    "statement_sha256": "40347da62852b2288e28cbef19fd362abee45b4eff0102303f5e0eae81b140a0"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity_improves": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Fidelity improvement regime (`c011`)**:\nFor every `0 < p ≤ 1 / 8` (in particular for `0 < p < 1 / 10`), the five-qubit code strictly\nimproves upon the uncorrected fidelity `1 - p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem independentErrorFidelity_improves : ∀ {p : ℝ}, 0 < p → p ≤ 1 / 8 → 1 - p < QatlibQuantumErrorCorrection.Papers.PerfectQEC96.independentErrorFidelity p",
+    "statement_sha256": "00935f94cf2ec94f00fc41b399327d3eac0e91357a756034129da541e4e72e0b"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC_applySingleError_self": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Every single-qubit Pauli error preserves `innerC v v` (unitarity).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem innerC_applySingleError_self : ∀ {n : ℕ} (e : QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SingleQubitError n) (ψ : Fin (2 ^ n) → ℂ),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.applySingleError e ψ)\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.applySingleError e ψ) =\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC ψ ψ",
+    "statement_sha256": "fcad0483d6ee6c9340a75a7e8e5fa35f00ea996c51b5d79e4216531092e0ac54"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC_self_eq_zero_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "`⟨v | v⟩ = 0 ↔ v = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem innerC_self_eq_zero_iff : ∀ {n : ℕ} (v : Fin (2 ^ n) → ℂ), QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC v v = 0 ↔ v = 0",
+    "statement_sha256": "ba1d38279be19431ed9747c8bef35c5f25f5d2458c4ae87ecd09273b516b644b"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.liftWire_pauli_decomp": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Exact Pauli decomposition of ANY `2 × 2` operator `K` lifted to physical wire `w : Fin 5`:\n`liftWire w K = c_I I + c_Z Z_w + c_X X_w + c_XZ (X_w Z_w)` with\n`|c_I|² + |c_Z|² + |c_X|² + |c_XZ|² = (1/2) Tr(Kᴴ K)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem liftWire_pauli_decomp : ∀ (w : Fin 5) (K : Matrix (Fin 2) (Fin 2) ℂ),\n  have cI := (K 0 0 + K 1 1) / 2;\n  have cZ := (K 0 0 - K 1 1) / 2;\n  have cX := (K 0 1 + K 1 0) / 2;\n  have cXZ := (K 1 0 - K 0 1) / 2;\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.liftWire w K =\n      cI • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError 0 false false +\n            cZ • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError w false true +\n          cX • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError w true false +\n        cXZ • QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError w true true ∧\n    ↑(Complex.normSq cI) + ↑(Complex.normSq cZ) + ↑(Complex.normSq cX) + ↑(Complex.normSq cXZ) =\n      1 / 2 * (K.conjTranspose * K).trace",
+    "statement_sha256": "33405b65c77ba6529c14feac9ce4b0f0da157677bcb915c1919fd641b9f13c2a"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.no_nonnegative_encoding": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Impossibility of positive/nonnegative encodings (`c005`, part 2)**:\nNo nonzero real state `ψ : Fin 32 → ℝ` with nonnegative amplitudes `ψ x ≥ 0` can satisfy\nboth the single-qubit bit-flip orthogonality (`B_k`, `B_k B_l`) and sign-flip orthogonality\n(`S_k`, `S_k S_l`) conditions on 5 qubits. Thus minus signs or complex phases are essential.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem no_nonnegative_encoding : ∀ (ψ : Fin 32 → ℝ),\n  (∀ (x : Fin 32), 0 ≤ ψ x) →\n    ψ ≠ 0 →\n      (∀ (k : Fin 5), ∑ x, ψ x * ψ (Qatlib.Papers.PerfectQEC96.Construction.flipWire x k) = 0) →\n        (∀ (k l : Fin 5),\n            k ≠ l →\n              ∑ x,\n                  ψ (Qatlib.Papers.PerfectQEC96.Construction.flipWire x k) *\n                    ψ (Qatlib.Papers.PerfectQEC96.Construction.flipWire x l) =\n                0) →\n          (∀ (k : Fin 5),\n              (∑ x, if Qatlib.Papers.PerfectQEC96.Construction.wireBit x k = true then -ψ x ^ 2 else ψ x ^ 2) = 0) →\n            (∀ (k l : Fin 5),\n                k ≠ l →\n                  (∑ x,\n                      if\n                          (Qatlib.Papers.PerfectQEC96.Construction.wireBit x k !=\n                              Qatlib.Papers.PerfectQEC96.Construction.wireBit x l) =\n                            true then\n                        -ψ x ^ 2\n                      else ψ x ^ 2) =\n                    0) →\n              False",
+    "statement_sha256": "62f426119dc59f51f9371c76ae16103411c558c67a0b82a6ffa726b8ed19b8a2"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.orthogonal_nonzero_card_le_dim": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Any family of `m` pairwise orthogonal nonzero vectors in `ℂ^{2^n}` is linearly\nindependent over `ℂ`, hence `m ≤ 2^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem orthogonal_nonzero_card_le_dim : ∀ {n m : ℕ} (v : Fin m → Fin (2 ^ n) → ℂ),\n  (∀ (i : Fin m), v i ≠ 0) →\n    (∀ (i j : Fin m), i ≠ j → QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC (v i) (v j) = 0) → m ≤ 2 ^ n",
+    "statement_sha256": "be45affdf6eab60a34437ab545bacf495a3ff030d6d5021f0ac0212f3f122a91"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY_eq_pauliX_comp_pauliZ": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "`BS_k = -i σ_y^k` equals `σ_x^k ∘ σ_z^k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem pauliNegIY_eq_pauliX_comp_pauliZ : ∀ {n : ℕ} (k : Fin n) (ψ : Fin (2 ^ n) → ℂ),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliNegIY k ψ =\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliX k\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.pauliZ k ψ)",
+    "statement_sha256": "dfff1d08380c244661eb334f9d1b72f5da31ef3d0c81108e48a37d8cf0ca5c3d"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires_injective": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem permWires_injective : ∀ (σ : Equiv.Perm (Fin 5)), Function.Injective (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires σ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem permWires_injective : ∀ (σ : Equiv.Perm (Fin 5)), Function.Injective (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires σ)",
+    "statement_sha256": "834c9c5ae61df200730884e4f3106688038f6d507a24245226abf51b0553b6ee"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadCard_eq_div_four": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Each quadrant cardinality equals `S.card / 4` and `4 ∣ S.card`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem quadCard_eq_div_four : ∀ {S : Finset (Fin 32)},\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n    ∀ {k l : Fin 5},\n      k ≠ l → ∀ (bk bl : Bool), 4 * QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadCard S k l bk bl = S.card",
+    "statement_sha256": "d8abb9bfbe4a5effa7fce01d73cd47621abb39bc085763bcb622fd2b4f63782f"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quadratic_fidelity_improves_iff": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Repaired leading-order threshold (`c011`)**:\nFor `c > 0` and `p > 0`, the leading-order fidelity `1 - c p²` improves on `1 - p`\nif and only if `p < 1 / c` (equivalently `c * p < 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem quadratic_fidelity_improves_iff : ∀ {c p : ℝ}, 0 < c → 0 < p → (1 - p < 1 - c * p ^ 2 ↔ p < 1 / c)",
+    "statement_sha256": "6b692a4d93091ed78abd2555cdd72f22b09e6f306ae8b89d00d970d31a6374df"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.quantum_hamming_bound": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Eq. (4) Quantum Hamming / Subspace-Counting Bound (`c004`)**:\nIf two nonzero logical states `ψ₀, ψ₁ ∈ ℂ^{2^n}` have pairwise orthogonal error descendants\nunder all `3n + 1` single-qubit errors `{I, S_k, B_k, BS_k}`, then `2(3n + 1) ≤ 2^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem quantum_hamming_bound : ∀ {n : ℕ} (ψ₀ ψ₁ : Fin (2 ^ n) → ℂ),\n  ψ₀ ≠ 0 →\n    ψ₁ ≠ 0 →\n      (∀ (q₁ q₂ : Bool) (e₁ e₂ : QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SingleQubitError n),\n          (q₁, e₁) ≠ (q₂, e₂) →\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.innerC\n                (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.applySingleError e₁ (if q₁ = true then ψ₁ else ψ₀))\n                (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.applySingleError e₂ (if q₂ = true then ψ₁ else ψ₀)) =\n              0) →\n        2 * (3 * n + 1) ≤ 2 ^ n",
+    "statement_sha256": "53af619f3b5c55bebb834aee4668668bfa32235315f2802a8559f4a5aebe2810"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_exact_on_single_qubit_channel": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Main Physical Channel Recovery Theorem (`c001`, `c010`)**:\nFor ANY physical wire `w : Fin 5`, ANY finite CPTP single-qubit noise channel `{K_a}`\n(`∑_a K_aᴴ K_a = I₂`, subsuming arbitrary qubit-environment unitary interactions of\nEqs. (2)–(3) after tracing out the environment), and ANY arbitrary `2 × 2` complex matrix\n(pure or mixed logical density matrix) `ρ`, executing:\n  1. Fig. 1a normalized unitary encoding (`encodeIso`),\n  2. Single-qubit CPTP noise channel `{liftWire w (K a)}` on wire `w`,\n  3. Fig. 1b reverse unitary decoding + 4-bit syndrome measurement + Table 1 conditional\n     unitary recovery (`recoveryKraus s`),\nrestores **`ρ` EXACTLY**!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem recoveryChannel_exact_on_single_qubit_channel : ∀ {ι : Type u_1} [inst : Fintype ι] (w : Fin 5) (K : ι → Matrix (Fin 2) (Fin 2) ℂ),\n  ∑ a, (K a).conjTranspose * K a = 1 →\n    ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n      ∑ s,\n          ∑ a,\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s *\n                    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.liftWire w (K a) *\n                  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encodeIso *\n                ρ *\n              (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s *\n                    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.liftWire w (K a) *\n                  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encodeIso).conjTranspose =\n        ρ",
+    "statement_sha256": "a34db6a45fab08ac1f7fdaae203cc0bce1d6543b4d0632f1b176d6ec1b695204"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryChannel_on_weight1_combination": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Coherent multi-wire weight-≤1 error recovery (`c001`, `c010`)**:\nFor ANY complex linear combination `E = ∑ r, c r • E_r` of the 16 weight-≤1 single-qubit\nPaulis (across all 5 wires simultaneously!) and ANY `2 × 2` matrix `ρ`, the syndrome-measurement\n+ conditional-recovery channel yields `(∑ r, |c r|²) • ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem recoveryChannel_on_weight1_combination : ∀ (c : Fin 16 → ℂ) (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  have E :=\n    ∑ r,\n      c r •\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).wire\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).bitFlip\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).phaseFlip;\n  ∑ s,\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s * E *\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encodeIso *\n          ρ *\n        (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s * E *\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encodeIso).conjTranspose =\n    (∑ r, ↑(Complex.normSq (c r))) • ρ",
+    "statement_sha256": "e8f30edf456f99c2ab2c28fc5a986e8772faa73974c306fefe2a1ac6af29f119"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_cptp": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**CPTP completeness of the 16-outcome syndrome-measurement + recovery channel (`c001`, `c010`)**:\n`∑_{s ∈ Fin 16} R_sᴴ R_s = I₃₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem recoveryKraus_cptp : ∑ s,\n    (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s).conjTranspose *\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s =\n  1",
+    "statement_sha256": "41da9fd39944c391f5df8ba3312ff6e662b550b95dd695039521fdf96d22339d"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus_on_error": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Exact Kraus action on every single-qubit error row (`c010`)**:\nFor every row `r : Fin 16` of Table 1 and every measured syndrome `s : Fin 16`,\n`R_s * E_r * ι_enc = (±1) • I₂` when `s = syndrome(r)` and `0` otherwise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem recoveryKraus_on_error : ∀ (r s : Fin 16),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.recoveryKraus s *\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).wire\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).bitFlip\n          (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).phaseFlip *\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.encodeIso =\n    if s = (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).syndrome then\n      (if (Qatlib.Papers.PerfectQEC96.Construction.sourceTable r).negative = true then -1 else 1) • 1\n    else 0",
+    "statement_sha256": "2c7d6f86b90a76bd63acac8cde338674091dd2696f945aff6073ffa99edabf32"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.satisfiesEq5Support_xor_image": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Translating a support `S` by bitwise XOR preserves `SatisfiesEq5Support`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem satisfiesEq5Support_xor_image : ∀ {S : Finset (Fin 32)},\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support S →\n    ∀ (a : Fin 32),\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.SatisfiesEq5Support\n        (Finset.image (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a) S)",
+    "statement_sha256": "c939b718eacec680f4b92a86063c8713331214e12fbdbcd32c507537094a068a"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.sign_pattern_and_gauge_uniqueness": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "**Sign-pattern and gauge-orbit uniqueness (`c008`)**:\nFor EVERY pair of `±1` sign assignments `(m₀, m₁) : Fin 256 × Fin 256` on\n`(supportZero, supportOne)` whose 32 single-qubit error states are mutually orthogonal:\n1. `(minusCount m₀, minusCount m₁)` is one of `(2, 4), (4, 2), (4, 6), (6, 4)` — i.e., up to\n   overall global sign of each logical codeword (`2 ↔ 6`), one logical state ALWAYS has\n   2 minus signs and the other ALWAYS has 4 minus signs!\n2. `(m₀, m₁)` lies in the exact gauge orbit of Eq. (6) generated by a wire permutation\n   `σ : Equiv.Perm (Fin 5)`, a coordinated Z-flip mask `z : Fin 32`, and independent logical\n   global signs `s₀, s₁ : Bool`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem sign_pattern_and_gauge_uniqueness : ∀ (m₀ m₁ : Fin 256),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.IsValidCodePair m₀ m₁ = true →\n    (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₀ = 2 ∧\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₁ = 4 ∨\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₀ = 4 ∧\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₁ = 2 ∨\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₀ = 4 ∧\n              QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₁ = 6 ∨\n            QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₀ = 6 ∧\n              QatlibQuantumErrorCorrection.Papers.PerfectQEC96.minusCount m₁ = 4) ∧\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.InEq6GaugeOrbit m₀ m₁",
+    "statement_sha256": "85143a7ccbbb2a24a296973c7f8ef9f810740c7dfa8315d34353cdf7a04493b4"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOne_eq_flip_supportZero": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "`supportOne` is obtained from `supportZero` by flipping wire 0 (and also by flipping all 5 wires).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem supportOne_eq_flip_supportZero : QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOne =\n    Finset.image (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 16)\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportZero ∧\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportOne =\n    Finset.image (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 31)\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.supportZero",
+    "statement_sha256": "41c7763684166072105649be3896418a7c6641869a24be6df0ddc242b019eae9"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.testBit_flipBit_self": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Testing bit `k` after `flipBit k` negates the bit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem testBit_flipBit_self : ∀ {n : ℕ} (k : Fin n) (x : Fin (2 ^ n)),\n  (↑(QatlibQuantumErrorCorrection.Papers.PerfectQEC96.flipBit k x)).testBit ↑k = !(↑x).testBit ↑k",
+    "statement_sha256": "03d1f9ce0730520f999d162ae6c2622c59328e7e60652b0aa68b610d712724f3"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot_hermitian_and_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Every CNOT (`c ≠ t`) is Hermitian and unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uCnot_hermitian_and_unitary : ∀ {c t : Fin 5},\n  c ≠ t →\n    (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t).conjTranspose =\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t ∧\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t).conjTranspose *\n          QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t =\n        1",
+    "statement_sha256": "d835e625184972b3910300d44021f968946f76dcfd8336411eb3e2642ba6c8dd"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot_mulVec": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem uCnot_mulVec : ∀ (c t : Fin 5) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t).mulVec v i =\n    v\n      (if Qatlib.Papers.PerfectQEC96.Construction.wireBit i c = true then\n        Qatlib.Papers.PerfectQEC96.Construction.flipWire i t\n      else i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uCnot_mulVec : ∀ (c t : Fin 5) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uCnot c t).mulVec v i =\n    v\n      (if Qatlib.Papers.PerfectQEC96.Construction.wireBit i c = true then\n        Qatlib.Papers.PerfectQEC96.Construction.flipWire i t\n      else i)",
+    "statement_sha256": "52dd1a1298703cdabc701d7a04a721489e9f7e68c3f0189e0625f5a9fe858e48"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError_mulVec": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem uError_mulVec : ∀ (w : Fin 5) (b s : Bool) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError w b s).mulVec v i =\n    have k := if b = true then Qatlib.Papers.PerfectQEC96.Construction.flipWire i w else i;\n    if (s && Qatlib.Papers.PerfectQEC96.Construction.wireBit k w) = true then -v k else v k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uError_mulVec : ∀ (w : Fin 5) (b s : Bool) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uError w b s).mulVec v i =\n    have k := if b = true then Qatlib.Papers.PerfectQEC96.Construction.flipWire i w else i;\n    if (s && Qatlib.Papers.PerfectQEC96.Construction.wireBit k w) = true then -v k else v k",
+    "statement_sha256": "cdb789f4b8059f026c49500b07e4a647116ff02067ee9f32f6c302fd9ab8a48f"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard_hermitian_and_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Every single-wire Hadamard gate is Hermitian and unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uHadamard_hermitian_and_unitary : ∀ (w : Fin 5),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w).conjTranspose =\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w ∧\n    (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w).conjTranspose *\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w =\n      1",
+    "statement_sha256": "76b51ed9c3ad18d57d8da9e68814d98e170e20d7339607beabd856f57a39754b"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard_mulVec": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem uHadamard_mulVec : ∀ (w : Fin 5) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w).mulVec v i =\n    ↑(√2)⁻¹ *\n      ((if Qatlib.Papers.PerfectQEC96.Construction.wireBit i w = true then -v i else v i) +\n        v (Qatlib.Papers.PerfectQEC96.Construction.flipWire i w))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uHadamard_mulVec : ∀ (w : Fin 5) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uHadamard w).mulVec v i =\n    ↑(√2)⁻¹ *\n      ((if Qatlib.Papers.PerfectQEC96.Construction.wireBit i w = true then -v i else v i) +\n        v (Qatlib.Papers.PerfectQEC96.Construction.flipWire i w))",
+    "statement_sha256": "ae9237fcb048f386bd4863b46c3199c69ecfc546e0616da1dd732aabf8916a16"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase_hermitian_and_unitary": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Every conditional phase-`π` gate is Hermitian and unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uPhase_hermitian_and_unitary : ∀ (controls : List (Fin 5 × Bool)),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls).conjTranspose =\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls ∧\n    (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls).conjTranspose *\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls =\n      1",
+    "statement_sha256": "163378f8732e8570db07bd8751e854a4b082c436ddbf9997c8eae501f7406216"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase_mulVec": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem uPhase_mulVec : ∀ (controls : List (Fin 5 × Bool)) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls).mulVec v i =\n    if\n        (controls.all fun x =>\n            match x with\n            | (w, b) => Qatlib.Papers.PerfectQEC96.Construction.wireBit i w == b) =\n          true then\n      -v i\n    else v i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem uPhase_mulVec : ∀ (controls : List (Fin 5 × Bool)) (v : Fin 32 → ℂ) (i : Fin 32),\n  (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.uPhase controls).mulVec v i =\n    if\n        (controls.all fun x =>\n            match x with\n            | (w, b) => Qatlib.Papers.PerfectQEC96.Construction.wireBit i w == b) =\n          true then\n      -v i\n    else v i",
+    "statement_sha256": "d67a748cf2905b905eaf46fb2edd07417985cf82c908b55dc9e70f61156db2af"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.walshRow_dot": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "Inner product of two Walsh rows equals `6 - 2 * dist5 x y`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem walshRow_dot : ∀ (x y : Fin 32),\n  ∑ i,\n      QatlibQuantumErrorCorrection.Papers.PerfectQEC96.walshCoord i x *\n        QatlibQuantumErrorCorrection.Papers.PerfectQEC96.walshCoord i y =\n    6 - 2 * ↑(QatlibQuantumErrorCorrection.Papers.PerfectQEC96.dist5 x y)",
+    "statement_sha256": "6db34f90e9fa6a1c0ed6862c27b7a6b73c31d75ff131a22d9b9e2cbf24194953"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.wireBit_permWires": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem wireBit_permWires : ∀ (σ : Equiv.Perm (Fin 5)) (x : Fin 32) (w : Fin 5),\n  Qatlib.Papers.PerfectQEC96.Construction.wireBit (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires σ x) w =\n    Qatlib.Papers.PerfectQEC96.Construction.wireBit x (σ w)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c009"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem wireBit_permWires : ∀ (σ : Equiv.Perm (Fin 5)) (x : Fin 32) (w : Fin 5),\n  Qatlib.Papers.PerfectQEC96.Construction.wireBit (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.permWires σ x) w =\n    Qatlib.Papers.PerfectQEC96.Construction.wireBit x (σ w)",
+    "statement_sha256": "8f971ef2f16813078dc277be58c6b7190149daf3c5089bc7b835598ca91f5c2b"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.wireBit_xor32": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem wireBit_xor32 : ∀ (x y : Fin 32) (w : Fin 5),\n  Qatlib.Papers.PerfectQEC96.Construction.wireBit (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x y) w =\n    (Qatlib.Papers.PerfectQEC96.Construction.wireBit x w != Qatlib.Papers.PerfectQEC96.Construction.wireBit y w)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem wireBit_xor32 : ∀ (x y : Fin 32) (w : Fin 5),\n  Qatlib.Papers.PerfectQEC96.Construction.wireBit (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x y) w =\n    (Qatlib.Papers.PerfectQEC96.Construction.wireBit x w != Qatlib.Papers.PerfectQEC96.Construction.wireBit y w)",
+    "statement_sha256": "5ceccf8a383f61522444f42092baa4b78b02643b4bd55c4049833ceff016dc58"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32_comm": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem xor32_comm : ∀ (x y : Fin 32),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x y =\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 y x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem xor32_comm : ∀ (x y : Fin 32),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x y =\n    QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 y x",
+    "statement_sha256": "87aac7e79919cd8a4ad6488b3485158eb2360bfb4ee8a61f9011ba6e526e477c"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32_involutive": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem xor32_involutive : ∀ (a x : Fin 32),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a x) =\n    x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem xor32_involutive : ∀ (a x : Fin 32),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a\n      (QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 a x) =\n    x",
+    "statement_sha256": "596f8d0d4ed88a0974dd81928dd5be83a5c1b692dd26f35eb1c9eec180e8c118"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32_self": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "theorem xor32_self : ∀ (x : Fin 32), QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x x = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c006"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem xor32_self : ∀ (x : Fin 32), QatlibQuantumErrorCorrection.Papers.PerfectQEC96.xor32 x x = 0",
+    "statement_sha256": "25d3c703a15df009287371707e2d48e51dd02ed76ed90fbd0c214be9a6e78065"
+  },
+  "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.zParity_eq_finset": {
+    "file": "QatlibQuantumErrorCorrection/Papers/PerfectQEC96/CompleteTheory.lean",
+    "module": "QatlibQuantumErrorCorrection.Papers.PerfectQEC96.CompleteTheory",
+    "note": "`zParity` agrees with the `Finset` bit-overlap parity on all `z, x : Fin 32`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "PerfectQEC96"
+      }
+    ],
+    "statement": "theorem zParity_eq_finset : ∀ (z x : Fin 32),\n  QatlibQuantumErrorCorrection.Papers.PerfectQEC96.zParity z x =\n    if\n        {w |\n                (Qatlib.Papers.PerfectQEC96.Construction.wireBit z w &&\n                    Qatlib.Papers.PerfectQEC96.Construction.wireBit x w) =\n                  true}.card %\n            2 =\n          1 then\n      -1\n    else 1",
+    "statement_sha256": "9bc84a9dd2e531f3d9b9045290c2bcc37370dfc28d1cff118f348a846343f8ec"
+  },
   "QatlibQuantumErrorCorrection.Papers.ProductCss22.a3_shor_distance_notation_audit": {
     "file": "QatlibQuantumErrorCorrection/Papers/ProductCss22/ErrataAndAsymmetricExtension.lean",
     "module": "QatlibQuantumErrorCorrection.Papers.ProductCss22.ErrataAndAsymmetricExtension",

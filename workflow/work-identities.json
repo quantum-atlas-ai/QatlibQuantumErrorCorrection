@@ -11,7 +11,7 @@
         {
           "library": "QatlibQuantumErrorCorrection",
           "paper_path": "metadata/papers/ProductCss22.json",
-          "lean_commit": "9cdfc55862636fc1aee02ac276ef31ca4dba0bba",
+          "lean_commit": "cc78fd2a00fd7cb2ad42d53088dfdcef4449569d",
           "rating_source": "paper_record"
         }
       ]
@@ -28,6 +28,20 @@
           "library": "QatlibQuantumErrorCorrection",
           "paper_path": "metadata/papers/ConcatCss21.json",
           "lean_commit": "6a1c7cbf245d5c9738bb90865b264f16435fbb14",
+          "rating_source": "paper_record"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:quant-ph/9612048",
+      "aliases": [],
+      "source_version": "quant-ph/9612048v1",
+      "source_sha256": "f24a9aea7f8cafba66d2e68a4bdaa3f498df0fd7d619bf31e2fc7998bddf0d3c",
+      "implementations": [
+        {
+          "library": "QatlibQuantumErrorCorrection",
+          "paper_path": "metadata/papers/StabClassic96.json",
+          "lean_commit": "98e2c756805b759ecab9d0bf1d1d6e67fc6813e4",
           "rating_source": "paper_record"
         }
       ]
